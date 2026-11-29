@@ -23,7 +23,7 @@ export const textbookBooks = textbookPrivate.table("books", {
   grade: integer("grade").notNull(),
   volume: text("volume").notNull(),
 }, (table) => [
-  check("books_grade_check", sql`${table.grade} between 1 and 12`),
+  check("books_grade_check", sql`${table.grade} between 0 and 12`),
 ]).enableRLS();
 
 export const textbookEditions = textbookPrivate.table("editions", {

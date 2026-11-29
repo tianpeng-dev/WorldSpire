@@ -81,6 +81,9 @@ async function main() {
     throw new Error("需要 --edition、--input、--source-pdf 和 --source-root 参数，使用 --dry-run 仅校验文件");
   }
   const batch = await loadBatch({ edition, input, sourcePdf, sourceRoot }, mode);
+  if (target === "remote" && batch.edition.source_url.startsWith("file:")) {
+    throw new Error("本机文件来源需要登记正式授权存储地址后再导入远程数据库");
+  }
   const { destination, remote } = await authorizedDestination(target, batch.edition, values["storage-evidence"]);
   if (values["dry-run"]) {
     console.log(JSON.stringify({ status: "validated", target, readbackVerified: false, ...summarize(batch) }, null, 2));

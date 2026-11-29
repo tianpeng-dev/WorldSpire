@@ -1,5 +1,5 @@
 import { randomInt } from "node:crypto";
-import { and, desc, eq, gt, inArray, isNotNull, lte, ne, or, sql } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, isNotNull, isNull, lte, ne, or, sql } from "drizzle-orm";
 import { db, type Transaction } from "@/lib/db";
 import { childProfiles, duelAnswers, duelRooms, questions, rateLimits, stages, users } from "@/lib/db/schema";
 import { questionToDto } from "@/lib/child/server";
@@ -214,7 +214,9 @@ export async function operateDuel(identifier: string, playerId: string, operatio
       await update(tx, room, { hostReady, guestReady, ...(host ? { hostSeenAt: new Date(now) } : { guestSeenAt: new Date(now) }) });
       if (operation.kind === "start") {
         if (!room.guestId || !hostReady || !guestReady) throw new AppError("DUEL_PLAYERS_NOT_READY", 409);
-        const questionPlan = sampleQuestions(await tx.select().from(questions));
+        const questionPlan = sampleQuestions(await tx.select({ question: questions }).from(questions)
+          .innerJoin(stages, eq(stages.id, questions.stageId)).where(and(isNull(stages.questionIds), isNull(questions.activity)))
+          .then(rows => rows.map(row => row.question)));
         const started = new Date(await serverNow(tx));
         await update(tx, room, { status: "playing", inviteCode: null, questionPlan, roundStartedAt: started, hostSeenAt: started, guestSeenAt: started });
         return view(tx, room, playerId, [], +started);

@@ -1,0 +1,276 @@
+.activity {
+  --activity-paper: #fffefa;
+  --activity-edge: #b9b1ca;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-radius-large);
+  background: var(--activity-paper);
+  color: var(--ws-foreground);
+}
+
+.header h2 {
+  margin: 0;
+  font-family: var(--ws-font-body);
+  font-size: clamp(1.375rem, 3.5vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.24;
+}
+
+.header p,
+.note,
+.audioStatus {
+  margin: 0;
+  color: var(--ws-muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.header p {
+  margin-top: 6px;
+}
+
+.controls,
+.group {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.controls {
+  gap: 16px;
+}
+
+.group legend {
+  margin: 0 0 7px;
+  padding: 0;
+  font-weight: 750;
+}
+
+.followUp,
+.audioPanel {
+  display: grid;
+  gap: 12px;
+}
+
+.followUp:has(> div:empty),
+.audioStatus:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.audioActions,
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.audioPanel,
+.assembly {
+  padding: 12px;
+  border: 1px dashed var(--activity-edge);
+  border-radius: 12px;
+  background: var(--ws-primary-50);
+}
+
+.assembly {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+}
+
+.prompt,
+.bubble {
+  margin: 0;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: var(--ws-background);
+  color: var(--ws-foreground);
+  font-size: clamp(1.0625rem, 2.5vw, 1.25rem);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.bubble {
+  border-inline-start: 4px solid var(--ws-primary);
+  border-start-start-radius: 3px;
+  border-end-start-radius: 3px;
+  background: var(--ws-primary-50);
+}
+
+.options,
+.frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 9px;
+}
+
+.frames,
+.assembly ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity button {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid var(--activity-edge);
+  border-radius: 10px;
+  background: var(--activity-paper);
+  color: var(--ws-foreground);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.activity button:focus-visible {
+  outline: 3px solid var(--ws-ring);
+  outline-offset: 3px;
+}
+
+.activity button:disabled {
+  border-color: var(--ws-border);
+  background: var(--ws-background);
+  color: var(--ws-muted-foreground);
+  cursor: not-allowed;
+}
+
+.activity button:enabled:hover {
+  border-color: var(--ws-primary);
+  background: var(--ws-primary-50);
+}
+
+.activity button[aria-pressed="true"],
+.activity button.placedTile {
+  border-color: var(--ws-primary);
+  background: var(--ws-primary-100);
+  color: var(--ws-primary);
+}
+
+.activity button:enabled:is(.submit, .audioButton) {
+  border-color: var(--ws-primary);
+  background: var(--ws-primary);
+  color: var(--ws-primary-foreground);
+}
+
+.activity button:enabled:is(.submit, .audioButton):hover {
+  background: var(--ws-foreground);
+}
+
+.activity button.submit {
+  justify-self: stretch;
+  min-height: 48px;
+  font-weight: 800;
+}
+
+.activity button.choice,
+.activity button.frame {
+  width: 100%;
+  justify-content: space-between;
+  text-align: start;
+}
+
+.activity button.frame {
+  position: relative;
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  justify-content: stretch;
+  gap: 8px;
+}
+
+.frameNumber {
+  width: fit-content;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--ws-primary-50);
+  color: var(--ws-primary);
+  font-size: 0.8125rem;
+}
+
+.activity button.frame[aria-pressed="true"] .check {
+  position: absolute;
+  inset-block-start: 9px;
+  inset-inline-end: 12px;
+}
+
+.choiceContent {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.frame .choiceContent {
+  display: grid;
+  align-content: start;
+}
+
+.choiceLabel[lang="en"],
+.prompt[lang="en"],
+.bubble,
+.tiles [lang="en"] {
+  font-family: "Atkinson Hyperlegible Next", "Verdana", var(--ws-font-body);
+}
+
+.visual {
+  flex: none;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.frame .visual {
+  font-size: 1.75rem;
+}
+
+.activity svg {
+  flex-shrink: 0;
+}
+
+.choiceOrder {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ws-primary);
+  color: var(--ws-primary-foreground);
+  font-size: 0.875rem;
+}
+
+.tiles > * {
+  max-width: 100%;
+}
+
+.tile[draggable="true"]:active,
+.placedTile[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+@media (min-width: 640px) {
+  .activity button.submit {
+    justify-self: end;
+    min-width: 145px;
+  }
+}

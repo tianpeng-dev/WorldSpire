@@ -1,7 +1,8 @@
-import { asc, and, eq, gte } from "drizzle-orm";
+import { asc, and, eq, gte, inArray } from "drizzle-orm";
 import { db, type DatabaseExecutor } from "@/lib/db";
-import { attempts, childProfiles, collectionItems, proficiencies, questions, sessions, starWallets, users } from "@/lib/db/schema";
-import type { ChildCourseDTO, ChildOverviewDTO, CollectionDTO, CollectionEntryDTO, CourseUnitDTO, LearningSessionDTO, QuestionDTO, QuestionType, StageSummaryDTO } from "@/types";
+import { attempts, childProfiles, collectionItems, proficiencies, questions, sessions, stages, starWallets, users } from "@/lib/db/schema";
+import type { ChildCourseDTO, ChildOverviewDTO, CollectionDTO, CollectionEntryDTO, CourseUnitDTO, LearningMode, LearningSessionDTO, QuestionDTO, QuestionType, StageSummaryDTO } from "@/types";
+import { storedActivitySchema } from "@/lib/learning/activity";
 import { listCoursePath } from "./course-path";
 import { COLLECTION_SEED, FRUIT_OPTIONS, FRUIT_TRANSLATIONS } from "./seed";
 
@@ -13,7 +14,10 @@ function summarizeStage({ stage, progress, status, prerequisiteTitle }: Awaited<
     unlocked: "可以开始",
     locked: `先完成「${prerequisiteTitle}」`,
   };
-  return { ...stage, status, completedStars, description: descriptions[status] };
+  return {
+    id: stage.id, unitId: stage.unitId, title: stage.title, order: stage.order, pointsReward: stage.pointsReward,
+    passPercent: stage.passPercent ?? undefined, status, completedStars, description: descriptions[status],
+  };
 }
 
 export async function getChildOverview(childProfileId: string): Promise<ChildOverviewDTO> {
@@ -53,7 +57,8 @@ export async function listChildCourses(childProfileId: string): Promise<ChildCou
     }
     let unit = unitsById.get(row.unit.id);
     if (!unit) {
-      unit = { id: row.unit.id, title: row.unit.title, order: row.unit.order, stages: [] };
+      unit = { id: row.unit.id, title: row.unit.title, order: row.unit.order, stages: [],
+        lessons: row.unit.lessonReferences ?? undefined };
       unitsById.set(unit.id, unit);
       course.units.push(unit);
     }
@@ -65,21 +70,40 @@ export async function listChildCourses(childProfileId: string): Promise<ChildCou
 function optionId(label: string): string { return FRUIT_OPTIONS.find(option => option.label === label)?.id ?? label.toLowerCase(); }
 export function questionToDto(question: typeof questions.$inferSelect): QuestionDTO {
   const type = question.type as QuestionType;
+  if (question.activity) {
+    const { view } = storedActivitySchema.parse(question.activity);
+    return { id: question.id, stageId: question.stageId, type, targetWord: "", translation: "",
+      promptAudioUrl: question.promptAudioUrl, options: [], activity: view };
+  }
   const picture = type === "picture_pick";
   return { id: question.id, stageId: question.stageId, type, targetWord: question.targetWord,
     translation: (picture ? FRUIT_TRANSLATIONS[question.targetWord.toLowerCase()]?.translation : undefined) ?? question.targetWord,
     promptAudioUrl: question.promptAudioUrl,
     options: question.options.map(label => ({ id: optionId(label), visual: picture ? FRUIT_TRANSLATIONS[optionId(label)]?.visual ?? "❓" : "", label })) };
 }
-export async function getStageQuestions(stageId: string, executor: DatabaseExecutor = db) {
-  return executor.select().from(questions).where(eq(questions.stageId, stageId)).orderBy(asc(questions.id));
+export async function getQuestionSequence(stageId: string, order: string[] | null, executor: DatabaseExecutor = db) {
+  if (order === null) return executor.select().from(questions).where(eq(questions.stageId, stageId)).orderBy(asc(questions.id));
+  if (!order.length || new Set(order).size !== order.length) throw new Error("关卡题目顺序为空或包含重复记录");
+  const rows = await executor.select().from(questions).where(and(eq(questions.stageId, stageId), inArray(questions.id, order)));
+  const byId = new Map(rows.map(row => [row.id, row]));
+  return order.map(id => {
+    const question = byId.get(id);
+    if (!question) throw new Error("关卡题包缺少题目 " + id);
+    return question;
+  });
+}
+export async function getStageQuestions(stageId: string, executor: DatabaseExecutor = db, mode: LearningMode = "learn") {
+  const [stage] = await executor.select().from(stages).where(eq(stages.id, stageId));
+  if (!stage) return [];
+  return getQuestionSequence(stageId, mode === "review" ? stage.reviewQuestionIds ?? stage.questionIds : stage.questionIds, executor);
 }
 export async function getLearningSession(sessionId: string, childProfileId: string, executor: DatabaseExecutor = db): Promise<LearningSessionDTO | null> {
   const session = (await executor.select().from(sessions).where(and(eq(sessions.id, sessionId), eq(sessions.childProfileId, childProfileId))).limit(1))[0];
   if (!session) return null;
-  const stageQuestions = await getStageQuestions(session.stageId, executor);
+  const stageQuestions = await getQuestionSequence(session.stageId, session.questionIds, executor);
   const current = stageQuestions[session.currentIndex];
   return { id: session.id, stageId: session.stageId, mode: session.mode, currentIndex: session.currentIndex, totalQuestions: session.totalQuestions,
+    passPercent: session.passPercent ?? undefined,
     earnedStars: session.earnedStars, question: current ? questionToDto(current) : null };
 }
 export async function getCollection(childProfileId: string): Promise<CollectionDTO> {

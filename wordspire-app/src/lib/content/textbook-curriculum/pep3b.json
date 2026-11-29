@@ -1,0 +1,541 @@
+{
+  "bookKey": "pep3b",
+  "title": "人教版英语（精通）三年级下册",
+  "units": [
+    {
+      "title": "教室整理日",
+      "lessons": [
+        { "title": "观察教室并描述物品的位置", "pages": [8, 9, 10, 11] },
+        { "title": "认出教室部位并分配清洁任务", "pages": [12, 13] },
+        { "title": "读写整理步骤并练习短元音 a", "pages": [14, 15] },
+        { "title": "介绍桌面设计和日常整理习惯", "pages": [16, 17] },
+        { "title": "阅读合作故事并找出人物的行动", "pages": [18, 19] }
+      ],
+      "terms": [
+        { "word": "desk", "meaning": "课桌", "visual": "" },
+        { "word": "chair", "meaning": "椅子", "visual": "🪑" },
+        { "word": "box", "meaning": "盒子", "visual": "📦" },
+        { "word": "computer", "meaning": "电脑", "visual": "💻" },
+        { "word": "blackboard", "meaning": "黑板", "visual": "" },
+        { "word": "door", "meaning": "门", "visual": "🚪" },
+        { "word": "window", "meaning": "窗户", "visual": "🪟" },
+        { "word": "floor", "meaning": "地板", "visual": "" },
+        { "word": "wall", "meaning": "墙", "visual": "" },
+        { "word": "clean", "meaning": "打扫", "visual": "" },
+        { "word": "under", "meaning": "在……下面", "visual": "" },
+        { "word": "book", "meaning": "书", "visual": "📗" }
+      ],
+      "sentences": [
+        { "text": "The blue box is under my chair.", "meaning": "蓝色盒子在我的椅子下面。" },
+        { "text": "There is a map on the wall.", "meaning": "墙上有一张地图。" },
+        { "text": "Let me clean the blackboard today.", "meaning": "今天让我来擦黑板吧。" },
+        { "text": "I clean my desk before I clean the floor.", "meaning": "我先擦课桌，再打扫地板。" },
+        { "text": "Sam puts a map in his bag.", "meaning": "萨姆把一张地图放进书包里。" },
+        { "text": "My dream desk has a box for books.", "meaning": "我理想中的课桌有一个用来放书的盒子。" },
+        { "text": "Mia helps me open the window.", "meaning": "米娅帮我打开窗户。" }
+      ],
+      "listening": [
+        "Tap the desk, then tap the box.",
+        "Tap the window.",
+        "Tap the blackboard, then tap the door.",
+        "Tap the chair, then tap the computer."
+      ],
+      "dialogue": [
+        {
+          "line": "Where shall I put this book?",
+          "reply": "Put it on my desk, please.",
+          "distractor": "I am eight years old.",
+          "followUp": "Is there room for a second book?",
+          "followReply": "Yes, the desk is wide.",
+          "followDistractor": "The book is my aunt."
+        },
+        {
+          "line": "Our floor is dirty. Can you help me?",
+          "reply": "Yes, I can clean the floor.",
+          "distractor": "There are twelve ducks.",
+          "followUp": "What should we move before we start?",
+          "followReply": "We can move the chairs.",
+          "followDistractor": "We can move the stars."
+        },
+        {
+          "line": "Why does your dream desk have a box?",
+          "reply": "It keeps my books together.",
+          "distractor": "My class is Class Five.",
+          "followUp": "Where will you put the box?",
+          "followReply": "I will put it under the desk.",
+          "followDistractor": "It is sunny today."
+        }
+      ],
+      "story": [
+        {
+          "frames": ["A book slides off Leo's desk.", "It stops under Mia's chair.", "Mia picks it up for Leo."],
+          "question": "书是从谁的课桌上滑下来的？",
+          "answer": "利奥的",
+          "distractor": "米娅的",
+          "evidence": 0
+        },
+        {
+          "frames": ["Nina and Ben tidy the room.", "Nina cleans the blackboard.", "Ben puts the chairs by the desks."],
+          "question": "本把椅子放到了哪里？",
+          "answer": "课桌旁边",
+          "distractor": "门边",
+          "evidence": 2
+        },
+        {
+          "frames": ["Jade makes a model desk.", "Her model has a box for books.", "She shows it to her class."],
+          "question": "模型里的盒子用来放什么？",
+          "answer": "书",
+          "distractor": "鞋子",
+          "evidence": 1
+        }
+      ]
+    },
+    {
+      "title": "班级数字挑战",
+      "lessons": [
+        { "title": "辨认班级与年级并用英语数到六", "pages": [20, 21, 22, 23] },
+        { "title": "听辨七至十二并询问年龄", "pages": [24, 25] },
+        { "title": "读写自我介绍与校园互助行动并练习短元音 e", "pages": [26, 27] },
+        { "title": "制作绿色校园海报并练习手势计数", "pages": [28, 29] },
+        { "title": "用数量线索回答故事问题", "pages": [30, 31] }
+      ],
+      "terms": [
+        { "word": "one", "meaning": "一", "visual": "1️⃣" },
+        { "word": "two", "meaning": "二", "visual": "2️⃣" },
+        { "word": "three", "meaning": "三", "visual": "3️⃣" },
+        { "word": "four", "meaning": "四", "visual": "4️⃣" },
+        { "word": "five", "meaning": "五", "visual": "5️⃣" },
+        { "word": "six", "meaning": "六", "visual": "6️⃣" },
+        { "word": "seven", "meaning": "七", "visual": "7️⃣" },
+        { "word": "eight", "meaning": "八", "visual": "8️⃣" },
+        { "word": "nine", "meaning": "九", "visual": "9️⃣" },
+        { "word": "ten", "meaning": "十", "visual": "🔟" },
+        { "word": "eleven", "meaning": "十一", "visual": "" },
+        { "word": "twelve", "meaning": "十二", "visual": "" },
+        { "word": "class", "meaning": "班级", "visual": "" },
+        { "word": "grade", "meaning": "年级", "visual": "" },
+        { "word": "school", "meaning": "学校", "visual": "🏫" },
+        { "word": "student", "meaning": "学生", "visual": "" }
+      ],
+      "sentences": [
+        { "text": "Class Two meets in this room.", "meaning": "二班在这个教室集合。" },
+        { "text": "Which grade is your cousin in?", "meaning": "你的表亲上几年级？" },
+        { "text": "I will be nine next month.", "meaning": "下个月我就九岁了。" },
+        { "text": "There are twelve name cards on the table.", "meaning": "桌上有十二张姓名卡。" },
+        { "text": "Meg sets her red pen on the desk.", "meaning": "梅格把红笔放在课桌上。" },
+        { "text": "Our school has six classes in Grade Three.", "meaning": "我们学校的三年级有六个班。" },
+        { "text": "Our class uses both sides of the paper.", "meaning": "我们班用纸的正反两面。" },
+        { "text": "I help a new student find our classroom.", "meaning": "我帮新同学找到我们的教室。" }
+      ],
+      "listening": [
+        "Tap the number six, then tap the number two.",
+        "Tap the number eleven.",
+        "Tap the number eight, then tap the number ten.",
+        "Tap the number twelve, then tap the number seven."
+      ],
+      "dialogue": [
+        {
+          "line": "I have a badge for Class Six. Is it yours?",
+          "reply": "Yes, I am in Class Six.",
+          "distractor": "Yes, the badge is a horse.",
+          "followUp": "Which grade are you in?",
+          "followReply": "I am in Grade Three.",
+          "followDistractor": "Put your clothes on the chair."
+        },
+        {
+          "line": "Are you eight or nine this year?",
+          "reply": "I am nine this year.",
+          "distractor": "The classroom is clean.",
+          "followUp": "How many candles should I get for your cake?",
+          "followReply": "Please get nine candles.",
+          "followDistractor": "Please get a window."
+        },
+        {
+          "line": "What green idea goes on our class poster?",
+          "reply": "We can use both sides of the paper.",
+          "distractor": "We can throw clean paper away.",
+          "followUp": "How many tips should we write?",
+          "followReply": "Let us write four tips.",
+          "followDistractor": "Let us draw it in yellow."
+        }
+      ],
+      "story": [
+        {
+          "frames": ["A new student reads two signs.", "Her card says Class Four, Grade Three.", "She waves to the teacher at the right door."],
+          "question": "新同学应该去哪个班？",
+          "answer": "三年级四班",
+          "distractor": "四年级三班",
+          "evidence": 1
+        },
+        {
+          "frames": ["Zoe finds eleven red tickets on the table.", "There is one blue ticket by the door.", "She puts both colours of tickets into a box."],
+          "question": "佐伊找到了多少张红色票？",
+          "answer": "十一张",
+          "distractor": "一张",
+          "evidence": 0
+        },
+        {
+          "frames": ["Max brings his class card to the party.", "He writes eight beside his name.", "His friend brings eight paper stars for him."],
+          "question": "朋友给马克斯带了几颗纸星星？",
+          "answer": "八",
+          "distractor": "九",
+          "evidence": 2
+        }
+      ]
+    },
+    {
+      "title": "家人相册",
+      "lessons": [
+        { "title": "辨认近亲并向同学介绍家人", "pages": [32, 33, 34, 35] },
+        { "title": "认识长辈并询问照片里的人物", "pages": [36, 37] },
+        { "title": "读写家庭介绍并练习短元音 i", "pages": [38, 39] },
+        { "title": "制作家庭关系图并描述亲属关系", "pages": [40, 41] },
+        { "title": "从家庭故事提取人数与关系线索", "pages": [42, 43] },
+        { "title": "综合复习物品位置、班级、年龄和家人", "pages": [44, 45, 46, 47] }
+      ],
+      "terms": [
+        { "word": "father", "meaning": "爸爸", "visual": "" },
+        { "word": "mother", "meaning": "妈妈", "visual": "" },
+        { "word": "brother", "meaning": "兄弟", "visual": "" },
+        { "word": "sister", "meaning": "姐妹", "visual": "" },
+        { "word": "baby", "meaning": "婴儿", "visual": "👶" },
+        { "word": "aunt", "meaning": "姨妈、姑妈等女性长辈", "visual": "" },
+        { "word": "uncle", "meaning": "叔叔、舅舅等男性长辈", "visual": "" },
+        { "word": "grandfather", "meaning": "爷爷或外公", "visual": "👴" },
+        { "word": "grandmother", "meaning": "奶奶或外婆", "visual": "👵" },
+        { "word": "family", "meaning": "家庭", "visual": "👪" },
+        { "word": "daughter", "meaning": "女儿", "visual": "" },
+        { "word": "son", "meaning": "儿子", "visual": "" }
+      ],
+      "sentences": [
+        { "text": "My sister is wearing her new hat.", "meaning": "我姐姐戴着她的新帽子。" },
+        { "text": "Who is that next to your aunt?", "meaning": "你姨妈旁边的人是谁？" },
+        { "text": "My grandfather is at the top of our family tree.", "meaning": "我的爷爷在我们家谱图的最上方。" },
+        { "text": "Tim sits beside his little sister.", "meaning": "蒂姆坐在妹妹旁边。" },
+        { "text": "There are five people in this family photo.", "meaning": "这张家庭照片里有五个人。" },
+        { "text": "My mother and I clean our table together.", "meaning": "我和妈妈一起擦桌子。" }
+      ],
+      "listening": [
+        "Tap the family picture.",
+        "Tap the baby, then tap the grandmother.",
+        "Tap the father, then tap the sister.",
+        "Tap the uncle, then tap the grandfather."
+      ],
+      "dialogue": [
+        {
+          "line": "Who is holding the baby in this photo?",
+          "reply": "That is my mother.",
+          "distractor": "It is under the desk.",
+          "followUp": "Is the baby your brother?",
+          "followReply": "Yes, he is my little brother.",
+          "followDistractor": "Yes, he is a window."
+        },
+        {
+          "line": "Where does your aunt go on your family tree?",
+          "reply": "She goes beside my uncle.",
+          "distractor": "Write Class Six on the door.",
+          "followUp": "Who is in the photo below them?",
+          "followReply": "That is their daughter, Lin.",
+          "followDistractor": "That is a clean floor."
+        },
+        {
+          "line": "Who helps you tidy the table at home?",
+          "reply": "My sister helps me.",
+          "distractor": "The red box is nine years old.",
+          "followUp": "What do you do after dinner?",
+          "followReply": "We wipe the table together.",
+          "followDistractor": "We put the table in a pencil box."
+        }
+      ],
+      "story": [
+        {
+          "frames": ["Ava looks for her grandfather in a photo.", "He stands next to her grandmother.", "Ava draws a circle around them."],
+          "question": "爷爷站在谁旁边？",
+          "answer": "奶奶",
+          "distractor": "弟弟",
+          "evidence": 1
+        },
+        {
+          "frames": ["Milo's aunt holds a baby in a family photo.", "Milo brings the photo to school.", "He tells his class who the baby is."],
+          "question": "照片里是谁抱着婴儿？",
+          "answer": "米洛的姨妈",
+          "distractor": "米洛的爷爷",
+          "evidence": 0
+        },
+        {
+          "frames": ["Hana wants to help at home.", "Her brother puts the books in a box.", "Hana wipes the desk."],
+          "question": "哈娜怎样帮忙？",
+          "answer": "她擦课桌",
+          "distractor": "她把书放进盒子",
+          "evidence": 2
+        }
+      ]
+    },
+    {
+      "title": "衣物整理站",
+      "lessons": [
+        { "title": "辨认衣物并询问失物归属", "pages": [48, 49, 50, 51] },
+        { "title": "区分成对衣物并描述自己能洗的衣物", "pages": [52, 53] },
+        { "title": "读写衣物清洗方法并练习短元音 o", "pages": [54, 55] },
+        { "title": "给衣物分类收纳并认识传统服饰", "pages": [56, 57] },
+        { "title": "阅读洗衣故事并推断衣物变色的原因", "pages": [58, 59] }
+      ],
+      "terms": [
+        { "word": "cap", "meaning": "帽子", "visual": "🧢" },
+        { "word": "coat", "meaning": "外套", "visual": "🧥" },
+        { "word": "shirt", "meaning": "衬衫", "visual": "" },
+        { "word": "sweater", "meaning": "毛衣", "visual": "" },
+        { "word": "T-shirt", "meaning": "短袖汗衫", "visual": "👕" },
+        { "word": "dress", "meaning": "连衣裙", "visual": "👗" },
+        { "word": "shorts", "meaning": "短裤", "visual": "🩳" },
+        { "word": "skirt", "meaning": "半身裙", "visual": "" },
+        { "word": "sock", "meaning": "短袜", "visual": "🧦" },
+        { "word": "trousers", "meaning": "长裤", "visual": "👖" },
+        { "word": "wash", "meaning": "清洗", "visual": "" },
+        { "word": "by hand", "meaning": "用手", "visual": "" },
+        { "word": "hanfu", "meaning": "汉服", "visual": "" }
+      ],
+      "sentences": [
+        { "text": "Is the coat by the door yours?", "meaning": "门边的外套是你的吗？" },
+        { "text": "One sock is still in the bag.", "meaning": "还有一只袜子在包里。" },
+        { "text": "I can wash this shirt by hand.", "meaning": "我会用手洗这件衬衫。" },
+        { "text": "Put the shorts on the shelf above the trousers.", "meaning": "把短裤放在长裤上面一层搁板上。" },
+        { "text": "Tom drops a sock beside the box.", "meaning": "汤姆的一只袜子掉在了盒子旁边。" },
+        { "text": "My red shirt goes in the basket for bright colours.", "meaning": "我的红衬衫放进装鲜艳衣物的筐里。" },
+        { "text": "My sister wears hanfu for the show.", "meaning": "我妹妹穿汉服参加表演。" }
+      ],
+      "listening": [
+        "Tap the cap, then tap the coat.",
+        "Tap the T-shirt.",
+        "Tap the sock, then tap the dress.",
+        "Tap the sweater."
+      ],
+      "dialogue": [
+        {
+          "line": "I found a coat by the door. Is it yours?",
+          "reply": "No, my coat is on my chair.",
+          "distractor": "Yes, I found a sock by the door.",
+          "followUp": "How can we find the owner?",
+          "followReply": "We can look for a name inside it.",
+          "followDistractor": "We can put it in the wash."
+        },
+        {
+          "line": "Can you wash your T-shirt yourself?",
+          "reply": "Yes, I can wash it by hand.",
+          "distractor": "Yes, I can put on my socks myself.",
+          "followUp": "Where can it dry?",
+          "followReply": "Hang it by the open window.",
+          "followDistractor": "Put it in a box with the lid on."
+        },
+        {
+          "line": "Which clothes go on this low shelf?",
+          "reply": "Put the shorts here.",
+          "distractor": "The shelf is brown.",
+          "followUp": "What should we hang beside the coat?",
+          "followReply": "Hang the dress there.",
+          "followDistractor": "The dress is beside the low shelf."
+        }
+      ],
+      "story": [
+        {
+          "frames": ["Lea puts a wool sweater on the top shelf.", "She has two clean T-shirts left.", "She puts the T-shirts in a drawer."],
+          "question": "莱娅把毛衣放在哪一层？",
+          "answer": "最上层",
+          "distractor": "最下层",
+          "evidence": 0
+        },
+        {
+          "frames": ["Omar has a dirty shirt and a dirty coat.", "He washes only the shirt by hand.", "The coat stays in the basket."],
+          "question": "奥马尔用手洗了哪件衣服？",
+          "answer": "衬衫",
+          "distractor": "外套",
+          "evidence": 1
+        },
+        {
+          "frames": ["Rui puts a new blue shirt in the water.", "A white sock is in the water too.", "Blue dye from the shirt stains the sock."],
+          "question": "白袜子为什么染上了蓝色？",
+          "answer": "蓝衬衫的颜色染到了水里",
+          "distractor": "水里加了黄色颜料",
+          "evidence": 2
+        }
+      ]
+    },
+    {
+      "title": "动物观察队",
+      "lessons": [
+        { "title": "辨认农场动物并问答近处的动物", "pages": [60, 61, 62, 63] },
+        { "title": "辨认其他常见动物并描述它们的位置", "pages": [64, 65] },
+        { "title": "读写动物特征并练习短元音 u", "pages": [66, 67] },
+        { "title": "制作动物资料卡并介绍大熊猫的特点", "pages": [68, 69] },
+        { "title": "结合远近、位置与特征理解动物故事", "pages": [70, 71] }
+      ],
+      "terms": [
+        { "word": "chicken", "meaning": "鸡", "visual": "🐔" },
+        { "word": "cow", "meaning": "奶牛", "visual": "🐄" },
+        { "word": "duck", "meaning": "鸭子", "visual": "🦆" },
+        { "word": "horse", "meaning": "马", "visual": "🐎" },
+        { "word": "sheep", "meaning": "绵羊", "visual": "🐑" },
+        { "word": "bee", "meaning": "蜜蜂", "visual": "🐝" },
+        { "word": "bird", "meaning": "鸟", "visual": "🐦" },
+        { "word": "fish", "meaning": "鱼", "visual": "🐟" },
+        { "word": "mouse", "meaning": "老鼠", "visual": "🐁" },
+        { "word": "pig", "meaning": "猪", "visual": "🐖" },
+        { "word": "rabbit", "meaning": "兔子", "visual": "🐇" },
+        { "word": "grass", "meaning": "草", "visual": "" },
+        { "word": "tree", "meaning": "树", "visual": "🌳" },
+        { "word": "panda", "meaning": "大熊猫", "visual": "🐼" }
+      ],
+      "sentences": [
+        { "text": "This chicken walks by the gate.", "meaning": "这只鸡在门边走。" },
+        { "text": "Is that a cow behind the tree?", "meaning": "树后面那是一头奶牛吗？" },
+        { "text": "A little duck swims in the sun.", "meaning": "一只小鸭子在阳光下游水。" },
+        { "text": "The rabbit has long ears and a short tail.", "meaning": "这只兔子长着长耳朵和短尾巴。" },
+        { "text": "I draw dark ears on my panda card.", "meaning": "我在大熊猫资料卡上画出深色耳朵。" },
+        { "text": "The brown horse hides the sheep from view.", "meaning": "棕色的马挡住了绵羊。" }
+      ],
+      "listening": [
+        "Tap the horse, then tap the sheep.",
+        "Tap the bee.",
+        "Tap the fish, then tap the bird.",
+        "Tap the duck, then tap the rabbit."
+      ],
+      "dialogue": [
+        {
+          "line": "What is that by the pond?",
+          "reply": "That is a duck.",
+          "distractor": "I can wash my coat.",
+          "followUp": "What is it doing now?",
+          "followReply": "It is swimming.",
+          "followDistractor": "It is writing its name on a card."
+        },
+        {
+          "line": "Where is the rabbit we just saw?",
+          "reply": "It is under the tree.",
+          "distractor": "Its ears are very long.",
+          "followUp": "What can you see under the tree now?",
+          "followReply": "I can see its white tail.",
+          "followDistractor": "Class Three has nine students."
+        },
+        {
+          "line": "Which animal will you draw on your card?",
+          "reply": "I will draw a giant panda.",
+          "distractor": "The card is under the chair.",
+          "followUp": "What will you draw beside your panda?",
+          "followReply": "I will draw some bamboo.",
+          "followDistractor": "My class is Class Five."
+        }
+      ],
+      "story": [
+        {
+          "frames": ["A tiny bee lands near the gate.", "Maya sees a brown horse behind the gate.", "The horse lowers its head to eat grass."],
+          "question": "什么动物先落到了门边？",
+          "answer": "蜜蜂",
+          "distractor": "小鸟",
+          "evidence": 0
+        },
+        {
+          "frames": ["Finn hears a sound beside the barn.", "He sees long ears and a short white tail.", "A rabbit hops out from under the bench."],
+          "question": "哪一种动物从长凳下跳了出来？",
+          "answer": "兔子",
+          "distractor": "小猪",
+          "evidence": 2
+        },
+        {
+          "frames": ["Liu makes an animal card for class.", "He draws a horse with a dark tail.", "Liu adds some grass near its feet."],
+          "question": "卡片上的动物有什么特征？",
+          "answer": "尾巴是深色的",
+          "distractor": "尾巴是白色的",
+          "evidence": 1
+        }
+      ]
+    },
+    {
+      "title": "花园配色师",
+      "lessons": [
+        { "title": "辨认基本颜色并问答物品颜色", "pages": [72, 73, 74, 75] },
+        { "title": "听辨更多颜色并用英语提出上色要求", "pages": [76, 77] },
+        { "title": "从信件提取颜色信息并练习辅音组合 bl 和 br", "pages": [78, 79] },
+        { "title": "设计彩色花园并介绍彩虹颜色", "pages": [80, 81] },
+        { "title": "阅读多彩故事并根据细节选择证据", "pages": [82, 83] },
+        { "title": "综合复习衣物、动物、颜色和生日礼物", "pages": [84, 85, 86, 87] }
+      ],
+      "terms": [
+        { "word": "blue", "meaning": "蓝色的", "visual": "🟦" },
+        { "word": "brown", "meaning": "棕色的", "visual": "🟫" },
+        { "word": "green", "meaning": "绿色的", "visual": "🟩" },
+        { "word": "pink", "meaning": "粉色的", "visual": "🩷" },
+        { "word": "red", "meaning": "红色的", "visual": "🟥" },
+        { "word": "black", "meaning": "黑色的", "visual": "⬛" },
+        { "word": "orange", "meaning": "橙色的", "visual": "🟧" },
+        { "word": "white", "meaning": "白色的", "visual": "⬜" },
+        { "word": "yellow", "meaning": "黄色的", "visual": "🟨" },
+        { "word": "colour", "meaning": "颜色", "visual": "🎨" },
+        { "word": "draw", "meaning": "画", "visual": "" },
+        { "word": "garden", "meaning": "花园", "visual": "" }
+      ],
+      "sentences": [
+        { "text": "What colour is the kite beside the tree?", "meaning": "树旁边的风筝是什么颜色？" },
+        { "text": "Please colour the garden gate yellow.", "meaning": "请把花园的门涂成黄色。" },
+        { "text": "My blue bag is beside the brown box.", "meaning": "我的蓝色包在棕色盒子旁边。" },
+        { "text": "The black bird stands on a brown branch.", "meaning": "那只黑鸟站在棕色树枝上。" },
+        { "text": "I draw orange flowers next to the white wall.", "meaning": "我在白墙旁画上橙色的花。" },
+        { "text": "The toy horse is a gift for my sister.", "meaning": "玩具马是送给妹妹的礼物。" }
+      ],
+      "listening": [
+        "Tap the blue square, then tap the green square.",
+        "Tap the orange square.",
+        "Tap the yellow square, then tap the black square.",
+        "Tap the white square, then tap the pink square."
+      ],
+      "dialogue": [
+        {
+          "line": "Which cup is mine, the red one or the green one?",
+          "reply": "The green cup is yours.",
+          "distractor": "Your cup is the same as your trousers.",
+          "followUp": "Where is the green cup now?",
+          "followReply": "It is on the desk.",
+          "followDistractor": "The cup is a dark shade of green."
+        },
+        {
+          "line": "What colour shall we make our garden sign?",
+          "reply": "Let us make it yellow.",
+          "distractor": "It will go by the gate.",
+          "followUp": "What can we paint beside the sign?",
+          "followReply": "Let us paint a red flower beside it.",
+          "followDistractor": "The sign is made of paper."
+        },
+        {
+          "line": "What is in this birthday box?",
+          "reply": "There is a toy horse inside.",
+          "distractor": "The box is a gift for my sister.",
+          "followUp": "What colour is the horse?",
+          "followReply": "It is brown with a white tail.",
+          "followDistractor": "It is for her birthday."
+        }
+      ],
+      "story": [
+        {
+          "frames": ["Elif puts a blue sign by the garden gate.", "Her friend hangs a yellow sign near the shed.", "The two friends wait for their visitors."],
+          "question": "花园门旁边的牌子是什么颜色？",
+          "answer": "蓝色",
+          "distractor": "黄色",
+          "evidence": 0
+        },
+        {
+          "frames": ["Arun needs a birthday gift for his sister.", "He picks a toy rabbit with pink ears.", "He puts the rabbit in a green box."],
+          "question": "盒子是什么颜色？",
+          "answer": "绿色",
+          "distractor": "粉色",
+          "evidence": 2
+        },
+        {
+          "frames": ["Luca draws a bird near the garden wall.", "He wants the bird to be easy to see against the white wall.", "He colours the bird black."],
+          "question": "卢卡把鸟涂成了什么颜色？",
+          "answer": "黑色",
+          "distractor": "白色",
+          "evidence": 2
+        }
+      ]
+    }
+  ]
+}

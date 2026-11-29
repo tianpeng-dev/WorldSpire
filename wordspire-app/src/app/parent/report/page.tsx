@@ -3,12 +3,12 @@
 import { CalendarDays } from "lucide-react";
 import { childScopedPath, FamilyError, FamilyLoading, FamilyWorkspace, formatAccuracy, useFamilyRequest } from "@/components/parent/FamilyWorkspace";
 import styles from "@/components/parent/family-workspace.module.css";
-import type { ReportDTO } from "@/types";
+import type { ReportWithAbilityStats } from "@/lib/report/ability-report";
 
 const reportPeriod = "优先展示最近生成的周报。尚无已生成的周报时，展示过去 7 天的记录。";
 
 function ChildReport({ childProfileId }: { childProfileId: string }) {
-  const { state, reload } = useFamilyRequest<{ report: ReportDTO }>(childScopedPath("/api/report", childProfileId));
+  const { state, reload } = useFamilyRequest<{ report: ReportWithAbilityStats }>(childScopedPath("/api/report", childProfileId));
   if (state.status === "loading") return <FamilyLoading>正在加载学习报告…</FamilyLoading>;
   if (state.status === "error") return <FamilyError error={state.error} reload={reload} />;
 
@@ -35,6 +35,7 @@ function ChildReport({ childProfileId }: { childProfileId: string }) {
   }
 
   const { overview, abilities, achievements, summary, totalTimeMin } = report;
+  const abilityRows = report.abilityStats ?? abilities.map(({ key, label, value }) => ({ key, label, independentAccuracy: value }));
   return (
     <>
       <section className={`${styles.panel} ${styles.activity}`} aria-labelledby="report-heading">
@@ -46,25 +47,34 @@ function ChildReport({ childProfileId }: { childProfileId: string }) {
         <dl className={`${styles.metrics} ${styles.reportMetrics}`}>
           <div><dt>学习时长</dt><dd>{totalTimeMin} <span>分钟</span></dd></div>
           <div><dt>新掌握词汇</dt><dd>{overview.newWords} <span>个</span></dd></div>
-          <div><dt>答题正确率</dt><dd>{formatAccuracy(overview.accuracy)}</dd></div>
+          <div><dt>总正确率</dt><dd>{formatAccuracy(overview.accuracy)}</dd></div>
         </dl>
         <p className={styles.summary}>{summary}</p>
-        <p className={styles.muted}>正确率按报告周期内答对次数除以作答次数计算。学习时长以整分钟计。</p>
+        <p className={styles.muted}>总正确率按报告周期内的全部作答计算。学习时长以整分钟计。</p>
       </section>
 
       <section className={styles.panel} aria-labelledby="ability-heading">
         <h2 id="ability-heading">能力表现</h2>
-        {abilities.length === 0 ? (
+        {report.abilityStats && report.abilityStats.length > 0 &&
+          <p className={styles.muted}>分能力正确率按独立作答计算。</p>}
+        {abilityRows.length === 0 ? (
           <p className={styles.muted}>暂无分能力统计，当前数据不足以判断各项能力的掌握情况。</p>
         ) : (
           <ul className={styles.abilityList}>
-            {abilities.map((ability, index) => (
+            {abilityRows.map((ability, index) => (
               <li key={ability.key}>
                 <div className={styles.panelHeading}>
                   <span id={`report-ability-${index}`}>{ability.label}</span>
-                  <strong>{formatAccuracy(ability.value)}</strong>
+                  <strong>{ability.independentAccuracy === null ? "暂无独立作答" : formatAccuracy(ability.independentAccuracy)}</strong>
                 </div>
-                <meter className={styles.meter} value={ability.value} min={0} max={1} aria-labelledby={`report-ability-${index}`} />
+                {ability.independentAccuracy !== null &&
+                  <meter className={styles.meter} value={ability.independentAccuracy} min={0} max={1} aria-labelledby={`report-ability-${index}`} />}
+                {"independentAttemptCount" in ability && (
+                  <p className={styles.muted}>
+                    独立作答 {ability.independentAttemptCount} 次，答对 {ability.independentCorrectCount} 次。
+                    {ability.assistedAttemptCount > 0 && `借助听力文本作答 ${ability.assistedAttemptCount} 次，答对 ${ability.assistedCorrectCount} 次。`}
+                  </p>
+                )}
               </li>
             ))}
           </ul>

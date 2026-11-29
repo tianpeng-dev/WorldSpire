@@ -1,9 +1,15 @@
 import { z } from "zod";
+import { activityAnswerSchema } from "@/lib/learning/activity-contract";
 export const idSchema = z.string().min(1).max(21);
 export const learningModeSchema = z.enum(["learn", "review"]);
 export const startSchema = z.object({ stageId: idSchema, mode: learningModeSchema.optional() });
-export const attemptSchema = z.object({ questionId: idSchema, optionId: z.string().min(1).max(128),
-  latencyMs: z.number().int().min(0).max(120000), idempotencyKey: z.string().min(8).max(160) });
+export const attemptFields = z.object({ questionId: idSchema, latencyMs: z.number().int().min(0).max(120000) });
+export const learningOptionSchema = z.string().min(1).max(128);
+const idempotencyKey = z.string().min(8).max(160);
+export const attemptSchema = z.union([
+  attemptFields.extend({ optionId: learningOptionSchema, idempotencyKey }).strict(),
+  attemptFields.extend({ activityAnswer: activityAnswerSchema, idempotencyKey }).strict(),
+]);
 export const roundSchema = z.object({ battleId: idSchema, questionId: idSchema, optionId: z.string().min(1).max(128),
   latencyMs: z.number().int().min(0).max(120000), roundIndex: z.number().int().min(1).max(3) });
 export const battleSchema = z.discriminatedUnion("action", [

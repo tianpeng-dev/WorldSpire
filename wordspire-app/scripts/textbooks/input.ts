@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { readFile, realpath } from "node:fs/promises";
 import { isAbsolute, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import stableStringify from "fast-json-stable-stringify";
 import { z } from "zod";
 
@@ -12,17 +13,19 @@ export const hash = z.string().regex(/^[a-f0-9]{64}$/);
 const nonnegative = z.int().min(0).max(2_147_483_647);
 const positive = nonnegative.min(1);
 const confidence = z.number().min(0).max(100);
-const sourceUrl = z.httpUrl().refine(value => {
+const sourceUrl = z.url().refine(value => {
   const url = new URL(value);
-  return !url.username && !url.password;
-}, "来源地址不得包含凭据");
+  if (url.username || url.password) return false;
+  if (url.protocol === "file:") return !url.hostname && !url.search && url.pathname.startsWith("/");
+  return ["http:", "https:"].includes(url.protocol);
+}, "来源地址需要 HTTP、HTTPS 或本机文件，且不得包含凭据");
 
 const editionSchema = z.strictObject({
   book_id: identifier,
   title: label,
   series: label,
   publisher: label,
-  grade: z.int().min(1).max(12),
+  grade: z.int().min(0).max(12),
   volume: label,
   edition_key: identifier,
   edition_label: label,
@@ -174,6 +177,11 @@ export async function loadBatch(paths: { edition: string; input: string; sourceP
   ]);
   const edition = parseRecord(editionJson, editionSchema, "册次清单");
   if (edition.source_sha256 !== original.sha256) throw new Error("整册原件 SHA-256 与册次清单不一致");
+  const editionUrl = new URL(edition.source_url);
+  const local = editionUrl.protocol === "file:";
+  if (local && (editionUrl.hash || await realpath(fileURLToPath(editionUrl)) !== await realpath(paths.sourcePdf))) {
+    throw new Error("本机来源地址与指定 PDF 原件不符");
+  }
 
   const rows = pageJsonl.split(/\r?\n/u);
   if (rows.at(-1) === "") rows.pop();
@@ -193,6 +201,12 @@ export async function loadBatch(paths: { edition: string; input: string; sourceP
     }
     seenPdfPages.add(page.pdf_page);
     seenKeys.add(page.page_key);
+    const pageUrl = new URL(page.source.source_url);
+    if (local || pageUrl.protocol === "file:") {
+      const expected = new URL(editionUrl);
+      expected.hash = "page=" + page.pdf_page;
+      if (!local || pageUrl.href !== expected.href) throw new Error("本机来源页码与原始 PDF 不符");
+    }
     const imagePath = await realpath(resolve(sourceRoot, page.source.file));
     const imageRelativePath = relative(sourceRoot, imagePath);
     if (isAbsolute(imageRelativePath) || imageRelativePath === ".." || imageRelativePath.startsWith(`..${sep}`)) {

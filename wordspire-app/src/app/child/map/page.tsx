@@ -279,6 +279,19 @@ function CourseMap({ demo, review, courseId, unitId, stageId }: {
 
           <section className={styles.unit} aria-labelledby="unit-title">
             <h3 id="unit-title" aria-live="polite">{unit.title}</h3>
+            {unit.lessons?.length ? (
+              <details className={styles.lessons}>
+                <summary>查看本单元课时</summary>
+                <ol>
+                  {unit.lessons.map((lesson, index) => (
+                    <li key={index}>
+                      <span>{lesson.title}</span>
+                      <small>教材文件第 {lesson.pages.join("、")} 页</small>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            ) : null}
             {visibleStages?.length ? (
               <ol className={styles.stages} role="list">
                 {visibleStages.map((stage) => {

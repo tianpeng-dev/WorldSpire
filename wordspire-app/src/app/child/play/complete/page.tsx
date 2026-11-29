@@ -7,7 +7,7 @@ import { addDemoQuery, useChildQuery } from "@/components/child/useChildQuery";
 import { apiRequest } from "@/lib/child/api";
 import type { LearningCompletionDTO } from "@/types";
 
-const DEMO_RESULT: LearningCompletionDTO = { stageId: "stage-fruit-2", mode: "learn", score: 80, earnedStars: 5, newWords: 3, rewardVisual: "⭐", rewardName: "通关星星" };
+const DEMO_RESULT: LearningCompletionDTO = { stageId: "stage-fruit-2", mode: "learn", passed: true, score: 80, earnedStars: 5, newWords: 3, rewardVisual: "⭐", rewardName: "通关星星" };
 
 export default function CompletePage() {
   const { ready, demo, params } = useChildQuery();
@@ -45,7 +45,8 @@ export default function CompletePage() {
   return (
     <ChildShell active={review ? "review" : "map"}>
       <section className="complete-page" aria-label="关卡结算">
-        <h1 className="ws-title" style={{ fontSize: "42px" }}>{review ? "复习完成" : "关卡完成"}</h1>
+        <h1 className="ws-title" style={{ fontSize: "42px" }}>{review ? "复习完成" : result.passed ? "关卡完成" : "再练一次"}</h1>
+        {!result.passed && <p role="status">本关达到 {result.passPercent} 分可以解锁下一关。</p>}
         <div className="ws-hero complete-hero">
           <img src="/assets/mascot-word-spirit.jpg" alt="小塔" />
         </div>
