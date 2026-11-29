@@ -29,6 +29,8 @@ node --import tsx scripts/textbooks/import.ts \
 
 使用 `node --import tsx scripts/textbooks/install-curriculum.ts --dry-run` 检查练习配置。实际安装时提供 `WORDSPIRE_CURRICULUM_POSTGRES_URL` 并移除 `--dry-run`，可在本地验收库中打开启蒙教材和三年级上下册的课程。练习使用独立的课时目标及原创题目，课程安装与私有 OCR、章节审计导入分别执行。
 
+Vercel 生产构建通过并完成数据库迁移后，使用生产数据库连接在一个事务内发布三册练习课程。部署日志记录各册的单元、课时、关卡及题目数量。生产课程发布读取版本管理中的练习配置和词汇题素材，只写应用课程、单元、关卡与题目表。教材原件、OCR 和校订稿使用本地私有导入流程。
+
 ## 受限远程存储
 
 远程导入显式指定 `--target remote --storage-evidence PATH`。审批记录须来自负责教材授权的人员，并包含下列字段。

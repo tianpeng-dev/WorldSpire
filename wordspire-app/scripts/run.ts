@@ -13,6 +13,7 @@ try {
   process.exitCode = code ?? 1;
   if (code === 0 && args[0] === "build" && process.env.VERCEL === "1" && process.env.VERCEL_ENV === "production") {
     await import("./migrate");
+    if (process.exitCode === 0) await import("./textbooks/publish-curriculum");
   }
 } finally {
   process.off("SIGINT", stop);
