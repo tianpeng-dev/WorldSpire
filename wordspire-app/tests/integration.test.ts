@@ -574,3 +574,62 @@ test("真实 HTTP：过期会话和数据库认证限流", async () => {
   assert.ok(responses.some(result => result.response.status === 429));
   assert.ok(Number((await db.query("select count(*) from rate_limits")).rows[0].count) > 0);
 });
+
+test("真实 HTTP：老账号可学习新课程，跨单元解锁和复习结算保留奖励", async () => {
+  await db.query(`
+    insert into courses(id, kind, title, unit_ids) values ('test-course', 'vocab', '集成测试课程', '["test-unit-1","test-unit-2"]');
+    insert into units(id, course_id, title, "order", stage_ids) values
+      ('test-unit-1', 'test-course', '第一个单元', 1, '["test-stage-1"]'),
+      ('test-unit-2', 'test-course', '第二个单元', 2, '["test-stage-2"]');
+    insert into stages(id, unit_id, title, "order", points_reward) values
+      ('test-stage-1', 'test-unit-1', '认识文具', 1, 3),
+      ('test-stage-2', 'test-unit-2', '认识动物', 1, 3);
+    insert into questions(id, stage_id, type, difficulty, target_word, options, correct_index) values
+      ('test-book-pencil', 'test-stage-1', 'meaning_match', 1, 'pencil', '["铅笔","尺子"]', 0),
+      ('test-book-panda', 'test-stage-2', 'meaning_match', 1, 'panda', '["小狗","大熊猫"]', 1);
+  `);
+  expectStatus(await client().request("/api/child/courses"), 401);
+  const getCourse = async () => {
+    const catalog = await child.request("/api/child/courses");
+    expectStatus(catalog);
+    return catalog.data.courses.find((course: { id: string }) => course.id === "test-course");
+  };
+  assert.deepEqual((await getCourse()).units.map((unit: { stages: { status: string }[] }) => unit.stages[0].status), ["unlocked", "locked"]);
+  expectStatus(await child.request("/api/learning/sessions", { stageId: "test-stage-2" }), 409);
+  expectStatus(await child.request("/api/learning/sessions", { stageId: "test-stage-1", mode: "review" }), 409);
+  const initial = await child.request("/api/learning/sessions", { stageId: "test-stage-1" });
+  expectStatus(initial, 201);
+  assert.equal(initial.data.session.mode, "learn");
+  assert.equal(initial.data.session.question.type, "meaning_match");
+  assert.equal(initial.data.session.question.translation, "pencil");
+
+  const finish = async (session: { id: string; question: { id: string } }) => {
+    const answer = await child.request(`/api/learning/sessions/${session.id}/attempts`, {
+      questionId: session.question.id, optionId: "铅笔", latencyMs: 1000, idempotencyKey: `${session.id}:pencil`,
+    });
+    expectStatus(answer);
+    assert.equal(answer.data.correct, true);
+    assert.equal(answer.data.translation, "铅笔");
+    const completed = await child.request(`/api/learning/sessions/${session.id}/complete`, {});
+    expectStatus(completed);
+    return completed.data;
+  };
+  const learned = await finish(initial.data.session);
+  assert.equal(learned.earnedStars, 4);
+  assert.deepEqual((await getCourse()).units.map((unit: { stages: { status: string }[] }) => unit.stages[0].status), ["completed", "unlocked"]);
+  const progress = async () => (await db.query("select status, version, completed_stars from stage_progress where child_profile_id=$1 and stage_id='test-stage-1'", [childId])).rows[0];
+  const wallet = async () => (await db.query("select balance, total_earned from star_wallets where child_profile_id=$1", [childId])).rows[0];
+  const beforeProgress = await progress();
+  const beforeWallet = await wallet();
+  const review = await child.request("/api/learning/sessions", { stageId: "test-stage-1", mode: "review" });
+  expectStatus(review, 201);
+  const resumed = await child.request("/api/learning/sessions", { stageId: "test-stage-1", mode: "review" });
+  expectStatus(resumed, 201);
+  assert.equal(resumed.data.session.id, review.data.session.id);
+  const reviewed = await finish(review.data.session);
+  assert.equal(reviewed.mode, "review");
+  assert.equal(reviewed.score, 100);
+  assert.equal(reviewed.earnedStars, 0);
+  assert.deepEqual(await progress(), beforeProgress);
+  assert.deepEqual(await wallet(), beforeWallet);
+});

@@ -39,7 +39,8 @@ export function openApiDocument() {
   path("get", "/api/parent/children", "家长查询 active 绑定的儿童列表");
   path("get", "/api/child/overview", "儿童概况；家长需要 active 绑定", undefined, { childQuery: true });
   path("get", "/api/child/stages", "儿童关卡进度");
-  path("post", "/api/learning/sessions", "创建或继续关卡会话", startSchema, { write: true, created: true });
+  path("get", "/api/child/courses", "儿童课程、单元和关卡进度");
+  path("post", "/api/learning/sessions", "创建或继续关卡会话，复习使用 review 模式", startSchema, { write: true, created: true });
   path("get", "/api/learning/sessions/{id}", "当前儿童学习会话", undefined, { id: true });
   path("post", "/api/learning/sessions/{id}/attempts", "服务端判题并更新掌握度和奖励；idempotencyKey 防止重复写入", attemptSchema, { id: true, write: true });
   path("post", "/api/learning/sessions/{id}/complete", "幂等通关结算", undefined, { id: true, write: true });

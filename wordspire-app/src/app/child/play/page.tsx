@@ -45,6 +45,14 @@ export default function PlayQuestionPage() {
     void apiRequest<LearningSessionDTO | { session: LearningSessionDTO }>(`/api/learning/sessions/${encodeURIComponent(sessionId)}`)
       .then((payload) => {
         const next = "session" in payload ? payload.session : payload;
+        if (!next.question) {
+          if (next.currentIndex >= next.totalQuestions) {
+            router.replace(addQuery("/child/play/complete", { sessionId }));
+          } else {
+            setError("无法读取这一题，请回课程页面继续学习。");
+          }
+          return;
+        }
         setSession(next);
         setQuestion(next.question);
       })
@@ -72,7 +80,7 @@ export default function PlayQuestionPage() {
         setSession({ ...fallbackSession, question: nextQuestion });
         setQuestion(nextQuestion);
       });
-  }, [demo, index, params, ready, sessionId]);
+  }, [demo, index, params, ready, router, sessionId]);
 
   const optionToQuestion = useMemo(() => {
     if (!question) return new Map<string, string>();
@@ -102,7 +110,7 @@ export default function PlayQuestionPage() {
 
     const idempotencyKey = `${sessionId}:${question.id}:${optionId}`;
     const answeredAt = Date.now();
-    const latencyMs = Math.max(0, answeredAt - startedAt);
+    const latencyMs = Math.min(120000, Math.max(0, answeredAt - startedAt));
     try {
       const result = await apiRequest<{
         correct: boolean;
@@ -128,10 +136,16 @@ export default function PlayQuestionPage() {
         translation: result.translation,
         visual: question.options.find((option) => option.id === optionId)?.visual,
         correctVisual: result.correctOption.visual,
+        mode: session?.mode,
         complete: result.sessionComplete ? "1" : undefined,
       }));
     } catch (submitError) {
       if (isNetworkError(submitError) || (typeof navigator !== "undefined" && !navigator.onLine)) {
+        if (question.type && question.type !== "picture_pick") {
+          setAnswering(false);
+          setError("这道题需要联网核对答案。联网后可继续本关。");
+          return;
+        }
         const childProfileId = window.sessionStorage.getItem("ws_child_profile_id");
         if (childProfileId) {
           try {
@@ -173,6 +187,7 @@ export default function PlayQuestionPage() {
               translation: question.translation,
               visual: question.options.find((option) => option.id === optionId)?.visual,
               correctVisual: question.options.find((option) => option.label === question.translation)?.visual,
+              mode: session?.mode,
               offline: "1",
             }));
             return;
@@ -190,14 +205,14 @@ export default function PlayQuestionPage() {
   if (error || !question) return <ChildShell active="map"><ErrorState message={error ?? undefined} /></ChildShell>;
 
   return (
-    <ChildShell active="map">
+    <ChildShell active={session?.mode === "review" ? "review" : "map"}>
       <section className="quiz-question" aria-label="闯关答题">
         <header className="quiz-header">
           <span className="ws-badge">第 {displayIndex} / {totalQuestions} 题</span>
-          <StarBadge>{session?.earnedStars ?? 2} 星</StarBadge>
+          {session?.mode === "review" ? <span className="ws-badge">复习</span> : <StarBadge>{session?.earnedStars ?? 0} 星</StarBadge>}
         </header>
         <WSCard className="quiz-prompt">
-          <p>点击正确的图片</p>
+          <p>{question.type === "meaning_match" ? "选出这个词的意思" : "点击正确的图片"}</p>
           <h2 className="ws-title">{question.targetWord}</h2>
           <AudioButton onClick={() => speak(question.targetWord, question.promptAudioUrl)} />
         </WSCard>

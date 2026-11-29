@@ -11,11 +11,13 @@ import { AppError } from "../http/errors";
 import type { Transaction } from "./index";
 import { getLatestSyncChange } from "./sync-records";
 import { decideSyncVersion } from "./sync-policy";
+import { learningModeSchema } from "../http/contracts";
 
 import { syncSchema } from "../http/sync-contracts";
 export { syncSchema } from "../http/sync-contracts";
 const eventTime = z.number().int().nonnegative().refine(value => value <= Date.now() + 300000, "时间超出允许范围");
-const sessionPayload = z.object({ stageId: z.string().min(1).max(21), startedAt: eventTime.optional(), endedAt: eventTime.nullable().optional() });
+const sessionPayload = z.object({ stageId: z.string().min(1).max(21), mode: learningModeSchema.optional(),
+  startedAt: eventTime.optional(), endedAt: eventTime.nullable().optional() });
 const attemptPayload = z.object({ sessionId: z.string().min(1).max(21), questionId: z.string().min(1).max(21), optionId: z.string().min(1).max(128),
   latencyMs: z.number().int().min(0).max(120000), idempotencyKey: z.string().min(8).max(160).optional() });
 
@@ -65,7 +67,7 @@ async function applyItem(tx: Transaction, item: SyncQueueItem) {
     if (data.endedAt) {
       await completeLearningSession(item.entityId, item.childProfileId, tx);
     } else {
-      await createLearningSession({ childProfileId: item.childProfileId, stageId: data.stageId, id: item.entityId,
+      await createLearningSession({ childProfileId: item.childProfileId, stageId: data.stageId, id: item.entityId, mode: data.mode,
         startedAt: data.startedAt ? new Date(data.startedAt) : undefined }, tx);
     }
   } else if (item.entity === "attempts") {

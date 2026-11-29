@@ -19,7 +19,7 @@ import {
   bigint,
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
-import type { QuestionDTO } from "@/types";
+import type { LearningMode, QuestionDTO } from "@/types";
 
 // ── 用户与关系 ───────────────────────────────────────────────────
 
@@ -199,6 +199,7 @@ export const sessions = pgTable(
     id: varchar("id", { length: 21 }).primaryKey(),
     childProfileId: varchar("child_profile_id", { length: 21 }).notNull().references(() => childProfiles.id),
     stageId: varchar("stage_id", { length: 21 }).notNull().references(() => stages.id),
+    mode: varchar("mode", { length: 8 }).$type<LearningMode>().notNull().default("learn"),
     startedAt: timestamp("started_at").notNull(),
     endedAt: timestamp("ended_at"),
     durationSec: integer("duration_sec").default(0),
@@ -209,6 +210,7 @@ export const sessions = pgTable(
   },
   (table) => ({
     childIdx: index("sessions_child_idx").on(table.childProfileId),
+    modeCheck: check("sessions_mode_check", sql`${table.mode} in ('learn', 'review')`),
     valuesCheck: check("sessions_values_check", sql`${table.durationSec} >= 0 and ${table.currentIndex} >= 0 and ${table.currentIndex} <= ${table.totalQuestions} and ${table.earnedStars} >= 0 and ${table.version} > 0`),
   })
 );
@@ -482,3 +484,5 @@ export const cronAttempts = pgTable("cron_attempts", {
   status: text("status").notNull(), startedAt: timestamp("started_at").notNull().defaultNow(),
   completedAt: timestamp("completed_at"), error: text("error"),
 }, table => [index("cron_attempts_run_idx").on(table.runId), check("cron_attempts_status_check", sql`${table.status} in ('running','completed','failed')`)]);
+
+export * from "./textbook-schema";

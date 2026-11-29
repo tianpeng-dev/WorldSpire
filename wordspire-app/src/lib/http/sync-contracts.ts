@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { learningModeSchema } from "./contracts";
 export const syncItemSchema = z.object({
   id: z.string().min(1).max(256), childProfileId: z.string().min(1).max(21), entity: z.string().min(1).max(48),
   entityId: z.string().min(1).max(160), op: z.enum(["insert", "update"]), version: z.number().int().positive().max(2147483647),
@@ -14,7 +15,7 @@ export const syncResponseSchema = z.object({ accepted: z.number().int().nonnegat
   serverItems: z.array(syncItemSchema.extend({ deviceId: z.string(), cursor: z.number().int().positive(), status: z.literal("synced") })), hasMore: z.boolean() });
 
 const time = z.number().int().nonnegative();
-export const sessionDownlinkSchema = z.object({ stageId: z.string(), startedAt: time, endedAt: time.nullable(),
+export const sessionDownlinkSchema = z.object({ stageId: z.string(), mode: learningModeSchema.optional(), startedAt: time, endedAt: time.nullable(),
   durationSec: z.number().int().nonnegative(), currentIndex: z.number().int().nonnegative(), totalQuestions: z.number().int().nonnegative(), earnedStars: z.number().int().nonnegative() });
 export const attemptDownlinkSchema = z.object({ sessionId: z.string(), questionId: z.string(), correct: z.boolean(), latencyMs: z.number().int().nonnegative(),
   answeredAt: time, selectedIndex: z.number().int().nonnegative(), optionId: z.string().optional(), idempotencyKey: z.string().optional() });

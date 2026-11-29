@@ -1,130 +1,90 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { UserRound } from "lucide-react";
+import { ArrowRight, BarChart3, BookOpen, Shield, Star } from "lucide-react";
 import { useEffect, useState } from "react";
-import {
-  ChildShell,
-  ErrorState,
-  LoadingState,
-  StarBadge,
-  WSCard,
-  WSLinkButton,
-} from "@/components/child/ChildShell";
+import { ChildShell, ErrorState, LoadingState } from "@/components/child/ChildShell";
 import { addDemoQuery, useChildQuery } from "@/components/child/useChildQuery";
 import { apiOrDemo } from "@/lib/child/api";
 import { DEMO_OVERVIEW } from "@/lib/child/catalog";
 import type { ChildOverviewDTO } from "@/types";
-
-function greeting(): string {
-  const hour = new Date().getHours();
-  if (hour < 6) return "夜深了";
-  if (hour < 11) return "早上好";
-  if (hour < 13) return "中午好";
-  if (hour < 18) return "下午好";
-  return "晚上好";
-}
+import styles from "./today.module.css";
 
 export default function ChildHomePage() {
   const { ready, demo } = useChildQuery();
   const [overview, setOverview] = useState<ChildOverviewDTO | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     if (!ready) return;
     setError(null);
-    void apiOrDemo<{ overview?: ChildOverviewDTO } | ChildOverviewDTO>(
-      "/api/child/overview",
-      DEMO_OVERVIEW,
-      demo,
+    const controller = new AbortController();
+    void apiOrDemo<{ overview: ChildOverviewDTO } | ChildOverviewDTO>(
+      "/api/child/overview", DEMO_OVERVIEW, demo, { signal: controller.signal },
     )
-      .then((payload) => {
-        const next = "overview" in payload && payload.overview ? payload.overview : payload as ChildOverviewDTO;
-        if (!next) throw new Error("EMPTY_OVERVIEW");
-        setOverview(next);
+      .then(payload => {
+        if (!controller.signal.aborted) setOverview("overview" in payload ? payload.overview : payload);
       })
-      .catch(() => setError("首页数据暂时没有准备好，请再试一次。"));
-  }, [demo, ready]);
+      .catch(() => {
+        if (!controller.signal.aborted) setError("暂时无法读取学习进度。");
+      });
+    return () => controller.abort();
+  }, [demo, ready, retry]);
 
   if (!ready || (!overview && !error)) {
-    return <ChildShell active="home"><LoadingState label="正在打开词灵塔…" /></ChildShell>;
+    return <ChildShell active="home"><LoadingState label="正在读取学习进度…" /></ChildShell>;
   }
-
   if (error || !overview) {
-    return <ChildShell active="home"><ErrorState message={error ?? undefined} /></ChildShell>;
+    return <ChildShell active="home"><ErrorState message={error ?? undefined} onRetry={() => setRetry(value => value + 1)} /></ChildShell>;
   }
 
-  const { child, wallet, today, weekly } = overview;
-  const mapHref = addDemoQuery("/child/map", demo);
-  const battleHref = addDemoQuery("/child/battle", demo);
-  const reportHref = addDemoQuery("/child/report", demo);
-  const progress = today.total ? today.completed / today.total : 0;
+  const { child, wallet, today, weekly, currentStageId, currentStageTitle, currentStageStatus } = overview;
+  const mapPath = currentStageId ? "/child/map?stageId=" + encodeURIComponent(currentStageId) : "/child/map";
+  const taskLabel = currentStageStatus === "in_progress" ? "继续学习" : "查看课程";
 
   return (
     <ChildShell active="home">
-      <section className="home" aria-label="首页">
-        <header className="home-header">
+      <section className={styles.today} aria-labelledby="today-heading">
+        <header className={styles.header}>
           <div>
-            <p className="home-greeting">{greeting()}，{child.nickname}</p>
-            <h1 className="ws-title home-title">词灵塔</h1>
+            <p className={styles.nickname}>{child.nickname}</p>
+            <h1 id="today-heading">今日学习</h1>
           </div>
-          <div className="home-badges">
-            <StarBadge> {child.streak} 天连胜</StarBadge>
-            <StarBadge> {wallet.balance} 星</StarBadge>
-            <Link href={reportHref} className="home-profile-btn" aria-label="查看学习报告">
-              <UserRound aria-hidden="true" />
+          <Link className={styles.balance} href={addDemoQuery("/child/collection", demo)}>
+            <Star size={19} aria-hidden="true" /> {wallet.balance} 颗星
+          </Link>
+        </header>
+        <section className={styles.lesson} aria-labelledby="lesson-heading">
+          <div className={styles.lessonContent}>
+            <BookOpen aria-hidden="true" size={26} />
+            <h2 id="lesson-heading">{currentStageTitle ?? "跟着课程练英语"}</h2>
+            <p className={styles.dailyCount}>今日练习 {today.completed} / {today.total} 道</p>
+            <progress className={styles.progress} aria-label="今日练习题数" value={today.completed} max={today.total} />
+            <Link className={styles.primary} href={addDemoQuery(mapPath, demo)}>
+              {taskLabel}<ArrowRight size={19} aria-hidden="true" />
             </Link>
           </div>
-        </header>
-
-        <div className="home-mobile-layout">
-          <div className="ws-hero home-hero" data-dom-id="home-hero">
-            <img src="/assets/hero-wordspire-storybook.jpg" alt="词灵塔主题插画" fetchPriority="high" />
+          <div className={styles.art}>
+            <Image src="/assets/hero-wordspire-storybook.jpg" alt="" fill sizes="(max-width: 680px) 100vw, 50vw" priority />
           </div>
-          <div className="home-actions" aria-label="快捷操作">
-            <WSLinkButton href={mapHref}>继续闯关</WSLinkButton>
-            <WSLinkButton href={battleHref} variant="secondary">去对战</WSLinkButton>
-          </div>
+        </section>
+        <div className={styles.quickLinks}>
+          <Link href={addDemoQuery("/child/report", demo)} className={styles.quickLink}>
+            <BarChart3 aria-hidden="true" />
+            <div>
+              <strong>学习报告</strong>
+              <p>本周掌握 {weekly.newWords} 个新词{weekly.accuracy !== null && <> · 答题正确率 {Math.round(weekly.accuracy * 100)}%</>}</p>
+            </div>
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+          <Link href={addDemoQuery("/child/battle", demo)} className={styles.quickLink}>
+            <Shield aria-hidden="true" />
+            <div><strong>去对战</strong><p>与小塔练习，或和好友对战</p></div>
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
-
-        <div className="home-desktop-layout">
-          <div className="ws-hero home-hero" data-dom-id="home-hero-desktop">
-            <img src="/assets/hero-wordspire-storybook.jpg" alt="今日主题" />
-          </div>
-          <WSCard className="home-task-card">
-            <div className="home-task-header">
-              <h2 className="home-task-title">今日任务</h2>
-              <span className="home-task-count">{today.completed}/{today.total} 完成</span>
-            </div>
-            <div className="ws-progress-bar" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="今日任务进度">
-              <div className="fill" style={{ width: `${progress * 100}%` }} />
-            </div>
-            <div className="home-task-actions">
-              <WSLinkButton href={mapHref}>继续闯关</WSLinkButton>
-              <WSLinkButton href={battleHref} variant="secondary">去对战</WSLinkButton>
-            </div>
-          </WSCard>
-          <div className="home-stats">
-            <WSCard>
-              <p className="home-stat-label">本周新词</p>
-              <p className="home-stat-value">{weekly.newWords}</p>
-            </WSCard>
-            <WSCard>
-              <p className="home-stat-label">拼读准确率</p>
-              <p className="home-stat-value">{weekly.accuracy === null ? "暂无记录" : `${Math.round(weekly.accuracy * 100)}%`}</p>
-            </WSCard>
-          </div>
-        </div>
-
-        <WSCard className="home-mobile-task home-task-card">
-          <div className="home-task-header">
-            <h2 className="home-task-title">今日任务</h2>
-            <span className="home-task-count">{today.completed}/{today.total} 完成</span>
-          </div>
-          <div className="ws-progress-bar" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="今日任务进度">
-            <div className="fill" style={{ width: `${progress * 100}%` }} />
-          </div>
-        </WSCard>
       </section>
     </ChildShell>
   );

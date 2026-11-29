@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-29",
+  "series": {
+    "id": "pep-jingtong",
+    "title": "义务教育教科书 英语（精通）（三年级起点）",
+    "publisher": "人民教育出版社",
+    "grades": [3, 4, 5, 6],
+    "volumes_per_grade": 2,
+    "scope_source_url": "https://www.pep.com.cn/rjdt/jqgg/202207/t20220713_1978266.shtml",
+    "revised_series_source_url": "https://www.pep.com.cn/xw/zt/hd/12/djtjc/202409/t20240913_1995515.html",
+    "previous_series_source_url": "https://www.pep.com.cn/xw/zt/ss/70th/sqhd/zwhd/rjr/202008/t20200825_1956549.html",
+    "revised_series_teaching_catalog_url": "https://www.moe.gov.cn/srcsite/A26/s8001/202408/W020250418502592948423.pdf",
+    "selection_note": "本清单记录核查日出版社电子教材目录列出的学生用书。五、六年级下册所列册号对应的版权页版次仍待核对。"
+  },
+  "publisher_catalog": {
+    "url": "https://jc.pep.com.cn/?filed=%E5%B0%8F%E5%AD%A6&subject=%E8%8B%B1%E8%AF%AD",
+    "entry_source_url": "https://www.pep.com.cn/index.html",
+    "book_access": "first_page_verified_from_catalog",
+    "full_book_download": "public_download_option_not_found",
+    "note": "在出版社首页的教材电子版区域进入小学英语，依次选择三、四、五、六年级，在英语（精通）书目卡片点击在线阅读。八册均打开官方阅读器并成功加载第一页。reader_page_count 是阅读器显示的总页数，包含封面等前后页。命令行无来源页直接请求八册地址时均最终返回 403。另一次浏览器直接导航中，五年级上册打开了阅读器，其余七册跳到错误页。"
+  },
+  "alternate_catalog": {
+    "title": "国家中小学智慧教育平台电子教材",
+    "url": "https://basic.smartedu.cn/tchMaterial",
+    "selection": "小学 → 英语 → 人教版（主编：苗兴伟）",
+    "verified": "已逐年级核对该版本清单。三、四年级各有上、下册，五、六年级各有上册，六册均标注根据2022年版课程标准修订。"
+  },
+  "authorization": {
+    "download": "confirmed_by_user",
+    "download_evidence": "用户于 2026-11-29 确认人民教育出版社允许下载。授权原件、各册适用版本及音频适用范围待登记。",
+    "ocr_and_internal_storage": "pending_verification",
+    "production_database_storage": "pending_verification",
+    "adaptation_into_levels": "pending_verification",
+    "public_online_distribution": "pending_verification",
+    "audio_reuse_and_distribution": "pending_verification",
+    "note": "按整册、文字、插图和录音分别核对书面许可，登记获准的处理方式、版本、渠道、地域和期限。",
+    "publisher_copyright_url": "https://www.pep.com.cn/banquan/wzbq/201011/t20101123_973786.shtml",
+    "copyright_law_url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html",
+    "publisher_contact_url": "https://www.pep.com.cn/lxwm/khfw/202409/t20240913_1995517.shtml",
+    "publisher_digital_licensing_url": "https://www.pep.com.cn/products/sz/jjfa/rjszxy/",
+    "publisher_digital_sdk_url": "https://api.mypep.com.cn/api/rjyj/jjfa_szjcdjfa.html",
+    "publisher_digital_client_terms_url": "https://czpt.mypep.cn/pep.html"
+  },
+  "audio_catalog": {
+    "url": "https://www.pep.com.cn/zslth/yyptzy/xyjt/",
+    "publisher_announcement_url": "https://www.pep.com.cn/rjdt/rjdt/202409/t20240905_1994696.shtml",
+    "access": "public_track_playback_and_download",
+    "workbook_audio_url": "https://www.pep.com.cn/jxzy/xzzq/tlcl/tblxcjt/",
+    "note": "按册页面提供单条音频播放和下载按钮。轨道数为官网网页列出的音频条数。使用前逐条核对课次、版本和许可。"
+  },
+  "related_series": [
+    {
+      "title": "义务教育教科书 英语（一年级起点）",
+      "common_name": "人教版新起点",
+      "publisher": "人民教育出版社",
+      "grades_relevant_to_project": [1, 2],
+      "volumes_per_grade": 2,
+      "status": "separate_series",
+      "source_url": "https://www.moe.gov.cn/srcsite/A26/s8001/202110/W020211012571519255950.pdf",
+      "note": "一年级和二年级可单独选用这套教材。人教版《英语（PEP）》另设供地方选用的一、二年级预备级。升级方案中的低龄入门路线为原创内容。",
+      "pep_preparatory_series_source_url": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html"
+    }
+  ],
+  "volumes": [
+    {
+      "book_id": "1212001301244",
+      "title": "义务教育教科书 英语（精通）三年级 上册",
+      "grade": 3,
+      "semester": "上册",
+      "edition": "2022年版课程标准修订版",
+      "reader_url": "https://book.pep.com.cn/1212001301244/",
+      "reader_page_count": 104,
+      "local": {
+        "status": "present",
+        "manifest_path": "materials/textbooks/pep-1212001301244/manifest.json",
+        "source_url": "https://book.pep.com.cn/1212001301244/mobile/index.html",
+        "total_pages": 104
+      },
+      "audio": {
+        "url": "https://www.pep.com.cn/zslth/yyptzy/xyjt/3s/",
+        "listed_tracks": 58
+      }
+    },
+    {
+      "book_id": "1212001302244",
+      "title": "义务教育教科书 英语（精通）三年级 下册",
+      "grade": 3,
+      "semester": "下册",
+      "edition": "2022年版课程标准修订版",
+      "reader_url": "https://book.pep.com.cn/1212001302244/",
+      "reader_page_count": 102,
+      "local": {
+        "status": "present",
+        "manifest_path": "materials/textbooks/pep-1212001302244/manifest.json",
+        "source_url": "https://book.pep.com.cn/1212001302244/mobile/index.html",
+        "total_pages": 102
+      },
+      "audio": {
+        "url": "https://www.pep.com.cn/zslth/yyptzy/xyjt/3x/",
+        "listed_tracks": 66
+      }
+    },
+    {
+      "book_id": "1212001401254",
+      "title": "义务教育教科书 英语（精通）四年级 上册",
+      "grade": 4,
+      "semester": "上册",
+      "edition": "2022年版课程标准修订版",
+      "reader_url": "https://book.pep.com.cn/1212001401254/",
+      "reader_page_count": 102,
+      "local": {
+        "status": "missing"
+      },
+      "audio": {
+        "url": "https://www.pep.com.cn/zslth/yyptzy/xyjt/4s/",
+        "listed_tracks": 66
+      }
+    },
+    {
+      "book_id": "1212001402254",
+      "title": "义务教育教科书 英语（精通）四年级 下册",
+      "grade": 4,
+      "semester": "下册",
+      "edition": "2022年版课程标准修订版",
+      "reader_url": "https://book.pep.com.cn/1212001402254/",
+      "reader_page_count": 100,
+      "local": {
+        "status": "missing"
+      },
+      "audio": {
+        "url": "https://www.pep.com.cn/zslth/yyptzy/xyjt/4x/",
+        "listed_tracks": 66
+      }
+    },
+    {
+      "book_id": "1212001501264",
+      "title": "义务教育教科书 英语（精通）五年级 上册",
+      "grade": 5,
+      "semester": "上册",
+      "edition": "2022年版课程标准修订版",
+      "reader_url": "https://book.pep.com.cn/1212001501264/",
+      "reader_page_count": 100,
+      "local": {
+        "status": "missing"
+      },
+      "audio": {
+        "url": "https://www.pep.com.cn/zslth/yyptzy/xyjt/5s/",
+        "listed_tracks": 68
+      }
+    },
+    {
+      "book_id": "1212001502144",
+      "title": "义务教育教科书 英语（精通）五年级 下册",
+      "grade": 5,
+      "semester": "下册",
+      "edition": "官网目录所列册次，课程标准版本及版权页版次待核对",
+      "reader_url": "https://book.pep.com.cn/1212001502144/",
+      "reader_page_count": 100,
+      "local": {
+        "status": "missing"
+      },
+      "audio": {
+        "status": "student_textbook_audio_not_found"
+      }
+    },
+    {
+      "book_id": "1212001601264",
+      "title": "义务教育教科书 英语（精通）六年级 上册",
+      "grade": 6,
+      "semester": "上册",
+      "edition": "2022年版课程标准修订版",
+      "reader_url": "https://book.pep.com.cn/1212001601264/",
+      "reader_page_count": 98,
+      "local": {
+        "status": "missing"
+      },
+      "audio": {
+        "url": "https://www.pep.com.cn/zslth/yyptzy/xyjt/6s/",
+        "listed_tracks": 69
+      }
+    },
+    {
+      "book_id": "1212001602144",
+      "title": "义务教育教科书 英语（精通）六年级 下册",
+      "grade": 6,
+      "semester": "下册",
+      "edition": "官网目录所列册次，课程标准版本及版权页版次待核对",
+      "reader_url": "https://book.pep.com.cn/1212001602144/",
+      "reader_page_count": 74,
+      "local": {
+        "status": "missing"
+      },
+      "audio": {
+        "status": "student_textbook_audio_not_found"
+      }
+    }
+  ]
+}

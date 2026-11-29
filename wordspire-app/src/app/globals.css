@@ -3,22 +3,22 @@
 @tailwind utilities;
 
 :root {
-  --ws-brand: 99 102 241;
+  --ws-brand: 75 56 150;
   --ws-gold: #f4c542;
-  --ws-ink: #3e2723;
-  --ws-muted: #f5e6d3;
-  --ws-background: #fff8e7;
-  --ws-foreground: #3e2723;
+  --ws-ink: #262139;
+  --ws-muted: #f2eef9;
+  --ws-background: #fbf9f4;
+  --ws-foreground: #262139;
   --ws-card: #ffffff;
-  --ws-card-foreground: #3e2723;
-  --ws-primary: #e85d4c;
+  --ws-card-foreground: #262139;
+  --ws-primary: #4b3896;
   --ws-primary-foreground: #ffffff;
-  --ws-primary-50: #fdf2f0;
-  --ws-primary-100: #fadbd7;
-  --ws-primary-200: #f5b7ae;
-  --ws-muted-foreground: #6d4c41;
-  --ws-border: rgba(62, 39, 35, 0.12);
-  --ws-ring: #e85d4c;
+  --ws-primary-50: #f7f4ff;
+  --ws-primary-100: #eee9fc;
+  --ws-primary-200: #d9d0f4;
+  --ws-muted-foreground: #625b72;
+  --ws-border: rgba(38, 33, 57, 0.16);
+  --ws-ring: #4b3896;
   --ws-sage: #7db9a8;
   --ws-success: #10b981;
   --ws-warning: #f59e0b;
@@ -52,7 +52,7 @@ a { -webkit-tap-highlight-color: transparent; }
 
 button:focus-visible,
 a:focus-visible {
-  outline: 4px solid rgba(232, 93, 76, 0.35);
+  outline: 3px solid var(--ws-ring);
   outline-offset: 3px;
 }
 
@@ -135,7 +135,7 @@ a:focus-visible {
   border: 0;
   border-radius: var(--ws-radius-large);
   background: var(--ws-primary);
-  box-shadow: 0 4px 0 rgba(181, 58, 44, 0.55);
+  box-shadow: 0 4px 0 rgb(var(--ws-brand) / 0.25);
   color: var(--ws-primary-foreground);
   cursor: pointer;
   font-family: var(--ws-font-body);
@@ -147,7 +147,7 @@ a:focus-visible {
 }
 
 .ws-button:hover { filter: brightness(1.04); }
-.ws-button:active { transform: translateY(2px) scale(0.98); box-shadow: 0 2px 0 rgba(181, 58, 44, 0.55); }
+.ws-button:active { transform: translateY(2px) scale(0.98); box-shadow: 0 2px 0 rgb(var(--ws-brand) / 0.25); }
 .ws-button:disabled { cursor: not-allowed; filter: grayscale(0.4); opacity: 0.6; }
 .ws-button-secondary { background: var(--ws-muted); box-shadow: 0 4px 0 rgba(62, 39, 35, 0.12); color: var(--ws-foreground); }
 .ws-button-secondary:active { box-shadow: 0 2px 0 rgba(62, 39, 35, 0.12); }

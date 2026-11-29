@@ -1,0 +1,372 @@
+.page {
+  --ink: var(--ws-foreground);
+  --muted: var(--ws-muted-foreground);
+  --brand: var(--ws-primary);
+  --brand-strong: #30246e;
+  --brand-soft: var(--ws-primary-100);
+  --line: var(--ws-border);
+  --panel: #fffefa;
+  display: grid;
+  gap: 18px;
+  color: var(--ink);
+  font-family: "Atkinson Hyperlegible Next", var(--ws-font-body);
+}
+
+.page :is(a, button, select):focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.preview {
+  justify-self: start;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.selector {
+  display: grid;
+  gap: 8px;
+  align-items: center;
+}
+
+.selector label {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.selector select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 9px 11px;
+  border: 1px solid #8b849e;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+}
+
+.course {
+  display: grid;
+  gap: 18px;
+  padding: clamp(18px, 4vw, 28px);
+  border-radius: 16px;
+  background: var(--brand-strong);
+  color: #fff;
+}
+
+.courseHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.book {
+  display: grid;
+  flex: 0 0 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 10px;
+  background: #fff2;
+}
+
+.course h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.25rem, 3vw, 1.625rem);
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.courseProgress {
+  display: grid;
+  max-width: 440px;
+  gap: 7px;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.courseProgress progress {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: 6px;
+  background: #7064a2;
+  color: #e4dcff;
+}
+
+.courseProgress progress::-webkit-progress-bar {
+  background: #7064a2;
+}
+
+.courseProgress progress::-webkit-progress-value {
+  border-radius: 6px;
+  background: #e4dcff;
+}
+
+.courseProgress progress::-moz-progress-bar {
+  border-radius: 6px;
+  background: #e4dcff;
+}
+
+.path {
+  display: grid;
+  align-items: start;
+  gap: 20px;
+}
+
+.units h3,
+.unit h3 {
+  margin: 0 0 10px;
+  font-size: 1.125rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.units ul,
+.stages {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.units ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.units a {
+  display: flex;
+  min-height: 48px;
+  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.units a:hover,
+.units a[aria-current] {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+.units a[aria-current] {
+  font-weight: 750;
+}
+
+.units svg,
+.stageMeta svg,
+.action svg {
+  flex-shrink: 0;
+}
+
+.stages {
+  gap: 12px;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 10px;
+}
+
+.stage:not(:last-child)::after {
+  position: absolute;
+  inset: 38px auto -14px 17px;
+  border-left: 2px solid var(--line);
+  content: "";
+}
+
+.marker {
+  z-index: 1;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  margin-top: 10px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 750;
+}
+
+.stage[data-status="completed"] .marker {
+  border-color: var(--brand-soft);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+.stage[data-status="in_progress"] .marker {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+.stageBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.stage[data-status="in_progress"] .stageBody {
+  border-color: #9b90c2;
+  background: #f6f3ff;
+}
+
+.stage[data-target] .stageBody {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.stage[data-target]:focus {
+  outline: none;
+}
+
+.stageDetails {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.stageDetails h4 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 750;
+}
+
+.stageMeta,
+.hint {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.stageMeta,
+.stars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.stars {
+  margin-inline-start: 5px;
+  color: #704313;
+}
+
+.action,
+.stageError button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--brand);
+  border-radius: 9px;
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.action:hover {
+  background: var(--brand-strong);
+}
+
+.stage[data-status="completed"] .action,
+.stageError button {
+  background: var(--panel);
+  color: var(--brand-strong);
+}
+
+.stage[data-status="completed"] .action:hover,
+.stageError button:hover {
+  background: var(--brand-soft);
+}
+
+.page [aria-disabled="true"] {
+  cursor: wait;
+}
+
+.stageError {
+  grid-column: 2;
+  margin-top: 6px;
+  color: #83282d;
+}
+
+.stageError p {
+  margin: 6px 0;
+}
+
+.emptyReview {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.emptyReview p {
+  margin: 0 0 12px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .selector {
+    grid-template-columns: auto minmax(0, 440px);
+    gap: 14px;
+  }
+
+  .path {
+    grid-template-columns: minmax(135px, 1fr) minmax(0, 3fr);
+    gap: 24px;
+  }
+
+  .units ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -57,6 +57,20 @@
       "when": 1795936176631,
       "tag": "0007_duel_rematch_lobby",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795937119291,
+      "tag": "0008_learning_review_mode",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795937393988,
+      "tag": "0009_private_textbook_staging",
+      "breakpoints": true
     }
   ]
 }

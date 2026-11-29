@@ -7,8 +7,8 @@ import {
   ArrowLeft,
   Home,
   Library,
-  Map,
-  Shield,
+  BookOpen,
+  RotateCcw,
   Sparkles,
   Star,
   Volume2,
@@ -17,9 +17,9 @@ import type { ButtonHTMLAttributes, ComponentProps, HTMLAttributes, ReactNode } 
 import { addDemoQuery, useChildQuery } from "./useChildQuery";
 
 const NAV_ITEMS: Array<{ key: string; label: string; href: string; icon: LucideIcon }> = [
-  { key: "home", label: "首页", href: "/child", icon: Home },
-  { key: "map", label: "闯关", href: "/child/map", icon: Map },
-  { key: "battle", label: "对战", href: "/child/battle", icon: Shield },
+  { key: "home", label: "今日", href: "/child", icon: Home },
+  { key: "map", label: "课程", href: "/child/map", icon: BookOpen },
+  { key: "review", label: "复习", href: "/child/map?view=review", icon: RotateCcw },
   { key: "collection", label: "收藏", href: "/child/collection", icon: Library },
 ];
 
@@ -121,5 +121,8 @@ export function AudioButton({ onClick, label = "再听一遍" }: { onClick: () =
 }
 
 export function OptionCard({ visual, label, onClick, disabled = false }: { visual: string; label: string; onClick: () => void; disabled?: boolean }) {
-  return <button type="button" className="ws-option-card" onClick={onClick} disabled={disabled}><span className="ws-option-visual" aria-hidden="true">{visual}</span><span>{label}</span></button>;
+  return <button type="button" className="ws-option-card" onClick={onClick} disabled={disabled}>
+    {visual && <span className="ws-option-visual" aria-hidden="true">{visual}</span>}
+    <span>{label}</span>
+  </button>;
 }

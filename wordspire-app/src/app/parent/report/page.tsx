@@ -1,9 +1,94 @@
-// 家长端 · 报告页（占位）
+"use client";
+
+import { CalendarDays } from "lucide-react";
+import { childScopedPath, FamilyError, FamilyLoading, FamilyWorkspace, formatAccuracy, useFamilyRequest } from "@/components/parent/FamilyWorkspace";
+import styles from "@/components/parent/family-workspace.module.css";
+import type { ReportDTO } from "@/types";
+
+const reportPeriod = "优先展示最近生成的周报。尚无已生成的周报时，展示过去 7 天的记录。";
+
+function ChildReport({ childProfileId }: { childProfileId: string }) {
+  const { state, reload } = useFamilyRequest<{ report: ReportDTO }>(childScopedPath("/api/report", childProfileId));
+  if (state.status === "loading") return <FamilyLoading>正在加载学习报告…</FamilyLoading>;
+  if (state.status === "error") return <FamilyError error={state.error} reload={reload} />;
+
+  const { report } = state.data;
+  if (report.status === "empty") {
+    return (
+      <section className={styles.state}>
+        <h2>报告周期内还没有学习记录</h2>
+        <p>孩子完成练习并同步记录后，可以回来查看学习报告。</p>
+        <p className={styles.muted}>{reportPeriod}</p>
+        <button className={styles.button} type="button" onClick={reload}>重新加载</button>
+      </section>
+    );
+  }
+
+  if (report.status === "generating") {
+    return (
+      <section className={styles.state}>
+        <h2>报告正在生成</h2>
+        <p>请稍后重新加载，查看生成结果。</p>
+        <button className={styles.button} type="button" onClick={reload}>重新加载</button>
+      </section>
+    );
+  }
+
+  const { overview, abilities, achievements, summary, totalTimeMin } = report;
+  return (
+    <>
+      <section className={`${styles.panel} ${styles.activity}`} aria-labelledby="report-heading">
+        <div className={styles.panelHeading}>
+          <h2 id="report-heading">周报摘要</h2>
+          <span className={styles.sectionIcon}><CalendarDays size={22} aria-hidden="true" /></span>
+        </div>
+        <p className={styles.muted}>{reportPeriod}</p>
+        <dl className={`${styles.metrics} ${styles.reportMetrics}`}>
+          <div><dt>学习时长</dt><dd>{totalTimeMin} <span>分钟</span></dd></div>
+          <div><dt>新掌握词汇</dt><dd>{overview.newWords} <span>个</span></dd></div>
+          <div><dt>答题正确率</dt><dd>{formatAccuracy(overview.accuracy)}</dd></div>
+        </dl>
+        <p className={styles.summary}>{summary}</p>
+        <p className={styles.muted}>正确率按报告周期内答对次数除以作答次数计算。学习时长以整分钟计。</p>
+      </section>
+
+      <section className={styles.panel} aria-labelledby="ability-heading">
+        <h2 id="ability-heading">能力表现</h2>
+        {abilities.length === 0 ? (
+          <p className={styles.muted}>暂无分能力统计，当前数据不足以判断各项能力的掌握情况。</p>
+        ) : (
+          <ul className={styles.abilityList}>
+            {abilities.map((ability, index) => (
+              <li key={ability.key}>
+                <div className={styles.panelHeading}>
+                  <span id={`report-ability-${index}`}>{ability.label}</span>
+                  <strong>{formatAccuracy(ability.value)}</strong>
+                </div>
+                <meter className={styles.meter} value={ability.value} min={0} max={1} aria-labelledby={`report-ability-${index}`} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {achievements.length > 0 && (
+        <section className={styles.panel} aria-labelledby="achievements-heading">
+          <h2 id="achievements-heading">最近成就</h2>
+          <ul className={styles.achievementList}>
+            {achievements.map(achievement => (
+              <li key={achievement.key}><span aria-hidden="true">{achievement.visual}</span> {achievement.label}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+}
+
 export default function ReportPage() {
   return (
-    <main className="max-w-2xl mx-auto p-6">
-      <h1 className="text-xl font-bold text-ink-900 mb-4">学习报告</h1>
-      <p className="text-sm text-ink-500">MVP 阶段占位，不含业务逻辑</p>
-    </main>
+    <FamilyWorkspace page="report" description="查看所选学习档案的周报和能力表现。">
+      {child => <ChildReport childProfileId={child.id} />}
+    </FamilyWorkspace>
   );
 }

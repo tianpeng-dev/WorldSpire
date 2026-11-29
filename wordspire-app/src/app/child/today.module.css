@@ -1,0 +1,124 @@
+.today {
+  display: grid;
+  gap: 1.45rem;
+  max-width: 58rem;
+  margin-inline: auto;
+}
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 850;
+  line-height: 1.16;
+}
+.nickname {
+  margin: 0 0 0.38rem;
+  color: var(--ws-muted-foreground);
+  overflow-wrap: anywhere;
+}
+.balance {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  color: #503715;
+  background: #fbefcc;
+  border-radius: 999px;
+  font-weight: 800;
+}
+.lesson {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  overflow: hidden;
+  border: 1px solid var(--ws-border);
+  border-radius: 26px;
+  background: var(--ws-primary-50);
+}
+.lessonContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1.4rem, 4vw, 2.5rem);
+  color: var(--ws-primary);
+}
+.lessonContent h2 {
+  margin: 0.65rem 0 0;
+  color: var(--ws-ink);
+  font-size: clamp(1.45rem, 4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.dailyCount {
+  margin: 1.05rem 0 0.35rem;
+  color: var(--ws-muted-foreground);
+  font-size: 0.94rem;
+}
+.progress {
+  width: min(100%, 14rem);
+  height: 0.65rem;
+  accent-color: var(--ws-primary);
+}
+.primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  background: var(--ws-primary);
+  color: var(--ws-primary-foreground);
+  font-weight: 800;
+}
+.art {
+  position: relative;
+  min-height: 16rem;
+  background: var(--ws-primary-100);
+}
+.art img {
+  object-fit: cover;
+  object-position: center 52%;
+}
+.quickLinks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.8rem;
+}
+.quickLink {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--ws-border);
+  border-radius: 15px;
+  background: var(--ws-card);
+  color: var(--ws-primary);
+}
+.quickLink:hover {
+  background: var(--ws-primary-50);
+}
+.quickLink strong {
+  color: var(--ws-ink);
+}
+.quickLink p {
+  margin: 0.18rem 0 0;
+  color: var(--ws-muted-foreground);
+  font-size: 0.88rem;
+}
+@media (max-width: 680px) {
+  .lesson, .quickLinks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .art {
+    display: none;
+  }
+}

@@ -1,6 +1,7 @@
 import { z } from "zod";
 export const idSchema = z.string().min(1).max(21);
-export const startSchema = z.object({ stageId: idSchema });
+export const learningModeSchema = z.enum(["learn", "review"]);
+export const startSchema = z.object({ stageId: idSchema, mode: learningModeSchema.optional() });
 export const attemptSchema = z.object({ questionId: idSchema, optionId: z.string().min(1).max(128),
   latencyMs: z.number().int().min(0).max(120000), idempotencyKey: z.string().min(8).max(160) });
 export const roundSchema = z.object({ battleId: idSchema, questionId: idSchema, optionId: z.string().min(1).max(128),

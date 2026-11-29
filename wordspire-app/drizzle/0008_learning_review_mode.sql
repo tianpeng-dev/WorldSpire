@@ -1,0 +1,2 @@
+ALTER TABLE "sessions" ADD COLUMN "mode" varchar(8) DEFAULT 'learn' NOT NULL;--> statement-breakpoint
+ALTER TABLE "sessions" ADD CONSTRAINT "sessions_mode_check" CHECK ("sessions"."mode" in ('learn', 'review'));

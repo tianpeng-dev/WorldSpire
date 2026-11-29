@@ -136,6 +136,7 @@ export interface Session {
   id: string;
   childProfileId: string;
   stageId?: string;
+  mode?: LearningMode;
   startedAt: number;
   endedAt: number | null;
   durationSec: number;
@@ -298,6 +299,8 @@ export interface ChildOverviewDTO {
     accuracy: number | null;
   };
   currentStageId: string | null;
+  currentStageTitle?: string;
+  currentStageStatus?: "unlocked" | "in_progress";
 }
 
 export interface StageSummaryDTO {
@@ -310,6 +313,21 @@ export interface StageSummaryDTO {
   description: string;
 }
 
+export interface CourseUnitDTO {
+  id: string;
+  title: string;
+  order: number;
+  stages: StageSummaryDTO[];
+}
+
+export interface ChildCourseDTO {
+  id: string;
+  title: string;
+  units: CourseUnitDTO[];
+}
+
+export type LearningMode = "learn" | "review";
+
 export interface QuestionOptionDTO {
   id: string;
   visual: string;
@@ -319,6 +337,7 @@ export interface QuestionOptionDTO {
 export interface QuestionDTO {
   id: string;
   stageId: string;
+  type?: QuestionType;
   targetWord: string;
   translation: string;
   promptAudioUrl: string | null;
@@ -328,10 +347,21 @@ export interface QuestionDTO {
 export interface LearningSessionDTO {
   id: string;
   stageId: string;
+  mode?: LearningMode;
   currentIndex: number;
   totalQuestions: number;
   earnedStars: number;
   question: QuestionDTO | null;
+}
+
+export interface LearningCompletionDTO {
+  stageId: string;
+  mode: LearningMode;
+  score: number;
+  earnedStars: number;
+  newWords: number;
+  rewardVisual: string;
+  rewardName: string;
 }
 
 export interface AttemptResultDTO {

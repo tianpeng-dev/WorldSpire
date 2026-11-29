@@ -1,14 +1,19 @@
 import { asc, and, eq, gte } from "drizzle-orm";
 import { db, type DatabaseExecutor } from "@/lib/db";
-import { attempts, childProfiles, collectionItems, proficiencies, questions, sessions, stages, stageProgress, starWallets, users } from "@/lib/db/schema";
-import type { ChildOverviewDTO, CollectionDTO, CollectionEntryDTO, LearningSessionDTO, QuestionDTO, StageStatus, StageSummaryDTO } from "@/types";
+import { attempts, childProfiles, collectionItems, proficiencies, questions, sessions, starWallets, users } from "@/lib/db/schema";
+import type { ChildCourseDTO, ChildOverviewDTO, CollectionDTO, CollectionEntryDTO, CourseUnitDTO, LearningSessionDTO, QuestionDTO, QuestionType, StageSummaryDTO } from "@/types";
+import { listCoursePath } from "./course-path";
 import { COLLECTION_SEED, FRUIT_OPTIONS, FRUIT_TRANSLATIONS } from "./seed";
 
-function stageDescription(status: StageStatus, order: number, completedStars: number): string {
-  if (status === "completed") return `已完成 · 获得 ${completedStars} 星`;
-  if (status === "in_progress") return "进行中 · 点击继续";
-  if (status === "unlocked") return "已解锁 · 点击开始";
-  return `未解锁 · 通关第 ${Math.max(1, order - 1)} 关开启`;
+function summarizeStage({ stage, progress, status, prerequisiteTitle }: Awaited<ReturnType<typeof listCoursePath>>[number]): StageSummaryDTO {
+  const completedStars = progress?.completedStars ?? 0;
+  const descriptions = {
+    completed: `已完成 · 获得 ${completedStars} 星`,
+    in_progress: "进行中",
+    unlocked: "可以开始",
+    locked: `先完成「${prerequisiteTitle}」`,
+  };
+  return { ...stage, status, completedStars, description: descriptions[status] };
 }
 
 export async function getChildOverview(childProfileId: string): Promise<ChildOverviewDTO> {
@@ -23,31 +28,48 @@ export async function getChildOverview(childProfileId: string): Promise<ChildOve
   const todayRows = await db.select({ id: attempts.id }).from(attempts).where(and(eq(attempts.childProfileId, childProfileId), gte(attempts.answeredAt, todayStart)));
   const weekRows = await db.select({ correct: attempts.correct }).from(attempts).where(and(eq(attempts.childProfileId, childProfileId), gte(attempts.answeredAt, weekStart)));
   const newWords = await db.select({ id: proficiencies.id }).from(proficiencies).where(and(eq(proficiencies.childProfileId, childProfileId), gte(proficiencies.firstMasteredAt, weekStart)));
-  const progressRows = await db.select({ progress: stageProgress }).from(stageProgress).innerJoin(stages, eq(stages.id, stageProgress.stageId))
-    .where(eq(stageProgress.childProfileId, childProfileId)).orderBy(asc(stages.order));
-  const current = progressRows.find(({ progress }) => progress.status === "in_progress" || progress.status === "unlocked")?.progress;
+  const path = await listCoursePath(db, childProfileId);
+  const current = path.find(row => row.status === "in_progress") ?? path.find(row => row.status === "unlocked");
   return { child: { id: row.profile.id, nickname: row.user.nickname, level: row.profile.level, wordCount: row.profile.wordCount,
     streak: row.profile.streak, status: row.profile.status as ChildOverviewDTO["child"]["status"] },
     wallet: { balance: wallet.balance, totalEarned: wallet.totalEarned }, today: { completed: Math.min(todayRows.length, 5), total: 5 },
     weekly: { newWords: newWords.length, accuracy: weekRows.length ? weekRows.filter(item => item.correct).length / weekRows.length : null },
-    currentStageId: current?.stageId ?? null };
+    currentStageId: current?.stage.id ?? null, currentStageTitle: current?.stage.title,
+    currentStageStatus: current?.status === "in_progress" ? "in_progress" : current ? "unlocked" : undefined };
 }
 
 export async function listChildStages(childProfileId: string): Promise<StageSummaryDTO[]> {
-  const rows = await db.select({ stage: stages, progress: stageProgress }).from(stages)
-    .leftJoin(stageProgress, and(eq(stageProgress.stageId, stages.id), eq(stageProgress.childProfileId, childProfileId))).orderBy(asc(stages.order));
-  return rows.map(({ stage, progress }) => {
-    const status = (progress?.status ?? "locked") as StageStatus;
-    return { ...stage, status, completedStars: progress?.completedStars ?? 0, description: stageDescription(status, stage.order, progress?.completedStars ?? 0) };
-  });
+  return (await listCoursePath(db, childProfileId)).map(summarizeStage);
+}
+
+export async function listChildCourses(childProfileId: string): Promise<ChildCourseDTO[]> {
+  const catalog = new Map<string, ChildCourseDTO>();
+  const unitsById = new Map<string, CourseUnitDTO>();
+  for (const row of await listCoursePath(db, childProfileId)) {
+    let course = catalog.get(row.course.id);
+    if (!course) {
+      course = { id: row.course.id, title: row.course.title, units: [] };
+      catalog.set(course.id, course);
+    }
+    let unit = unitsById.get(row.unit.id);
+    if (!unit) {
+      unit = { id: row.unit.id, title: row.unit.title, order: row.unit.order, stages: [] };
+      unitsById.set(unit.id, unit);
+      course.units.push(unit);
+    }
+    unit.stages.push(summarizeStage(row));
+  }
+  return [...catalog.values()];
 }
 
 function optionId(label: string): string { return FRUIT_OPTIONS.find(option => option.label === label)?.id ?? label.toLowerCase(); }
 export function questionToDto(question: typeof questions.$inferSelect): QuestionDTO {
-  return { id: question.id, stageId: question.stageId, targetWord: question.targetWord,
-    translation: FRUIT_TRANSLATIONS[question.targetWord.toLowerCase()]?.translation ?? question.targetWord,
+  const type = question.type as QuestionType;
+  const picture = type === "picture_pick";
+  return { id: question.id, stageId: question.stageId, type, targetWord: question.targetWord,
+    translation: (picture ? FRUIT_TRANSLATIONS[question.targetWord.toLowerCase()]?.translation : undefined) ?? question.targetWord,
     promptAudioUrl: question.promptAudioUrl,
-    options: question.options.map(label => ({ id: optionId(label), visual: FRUIT_TRANSLATIONS[optionId(label)]?.visual ?? "❓", label })) };
+    options: question.options.map(label => ({ id: optionId(label), visual: picture ? FRUIT_TRANSLATIONS[optionId(label)]?.visual ?? "❓" : "", label })) };
 }
 export async function getStageQuestions(stageId: string, executor: DatabaseExecutor = db) {
   return executor.select().from(questions).where(eq(questions.stageId, stageId)).orderBy(asc(questions.id));
@@ -57,7 +79,7 @@ export async function getLearningSession(sessionId: string, childProfileId: stri
   if (!session) return null;
   const stageQuestions = await getStageQuestions(session.stageId, executor);
   const current = stageQuestions[session.currentIndex];
-  return { id: session.id, stageId: session.stageId, currentIndex: session.currentIndex, totalQuestions: session.totalQuestions,
+  return { id: session.id, stageId: session.stageId, mode: session.mode, currentIndex: session.currentIndex, totalQuestions: session.totalQuestions,
     earnedStars: session.earnedStars, question: current ? questionToDto(current) : null };
 }
 export async function getCollection(childProfileId: string): Promise<CollectionDTO> {
