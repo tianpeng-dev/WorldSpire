@@ -1,0 +1,999 @@
+{
+  "book_id": "1212001302245",
+  "title": "义务教育教科书 英语 （PEP） 三年级 下册",
+  "grade": 3,
+  "semester": "下册",
+  "publisher": "人民教育出版社",
+  "school_system": "义务教育（六三学制）",
+  "source_url": "https://book.pep.com.cn/1212001302245/",
+  "config_url": "https://book.pep.com.cn/1212001302245/mobile/javascript/config.js",
+  "total_pages": 98,
+  "pages": [
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/1.jpg",
+      "sha256": "9f2e2fdceec6a9e16979a18c68878070f261e852b9af8ce805f25dcab221ee41",
+      "viewer_page": 1,
+      "pdf_page": 1,
+      "file": "pages/001.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 652161
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/2.jpg",
+      "sha256": "84b50acce91fab32e0fa8f08dc565a0d4afd6880184181f35000f6bf13655160",
+      "viewer_page": 2,
+      "pdf_page": 2,
+      "file": "pages/002.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 86141
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/3.jpg",
+      "sha256": "4326a578e6f30b7878b9517a972bd27baca4b68f3ab457a61b73888b4a48ca14",
+      "viewer_page": 3,
+      "pdf_page": 3,
+      "file": "pages/003.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 252665
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/4.jpg",
+      "sha256": "433614ca7c1341ca991e2f9d18c75ab3536fcfb7a1ce632d0f9e1a8c6dcea16a",
+      "viewer_page": 4,
+      "pdf_page": 4,
+      "file": "pages/004.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 171831
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/5.jpg",
+      "sha256": "278ec7c5d9196170f400d56704be710acc873dd8701f128b6a3038feef525e86",
+      "viewer_page": 5,
+      "pdf_page": 5,
+      "file": "pages/005.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 512310
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/6.jpg",
+      "sha256": "d59daf1f00d664ccc1b019079d687ddc72b7799d8adb3283ede9f8a6831fdec6",
+      "viewer_page": 6,
+      "pdf_page": 6,
+      "file": "pages/006.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 455893
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/7.jpg",
+      "sha256": "f596bf828159835c751322eaab0e28e6fa2c44993d5da4deff4ea7b640ffeef2",
+      "viewer_page": 7,
+      "pdf_page": 7,
+      "file": "pages/007.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 428573
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/8.jpg",
+      "sha256": "c4747e06e3c16e95270235a29ac69a7ad323f5c825e28404bab59f34ac2a8c01",
+      "viewer_page": 8,
+      "pdf_page": 8,
+      "file": "pages/008.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 482556
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/9.jpg",
+      "sha256": "d3c6e9c8c8782eb3934942ceae6f4b1911616d2d3f3269d2f7aac8a71b055322",
+      "viewer_page": 9,
+      "pdf_page": 9,
+      "file": "pages/009.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 454709
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/10.jpg",
+      "sha256": "a950234c27b31526015dcfffd00ee81bf0e68f0b887a634bb057414357b1c5b3",
+      "viewer_page": 10,
+      "pdf_page": 10,
+      "file": "pages/010.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 434270
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/11.jpg",
+      "sha256": "c44cf159114fc0ea7ecc6c4d974dff73af43464ae0c105b33f9b9beff28417ad",
+      "viewer_page": 11,
+      "pdf_page": 11,
+      "file": "pages/011.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 507287
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/12.jpg",
+      "sha256": "7eb2c4723b7ae357921ee89b556f66addf8e42873004c919286e43d71a938c67",
+      "viewer_page": 12,
+      "pdf_page": 12,
+      "file": "pages/012.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 401435
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/13.jpg",
+      "sha256": "4660dc41c7bba90e2ef86fdbc0001ef3f2a39073cd71321fa65d3f7aeb92aad8",
+      "viewer_page": 13,
+      "pdf_page": 13,
+      "file": "pages/013.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 424165
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/14.jpg",
+      "sha256": "764c07e125b09c5daf11a9092d79838e25f7657c3176027a74bce76d90674e8c",
+      "viewer_page": 14,
+      "pdf_page": 14,
+      "file": "pages/014.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 488838
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/15.jpg",
+      "sha256": "b47b429fd8551f4f57f7ca5768c86f0b56668a0cb00be505f7f31c913508ea66",
+      "viewer_page": 15,
+      "pdf_page": 15,
+      "file": "pages/015.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 534337
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/16.jpg",
+      "sha256": "ae94b76e673ce3d91cef4a6efca05c18ea78fe8dd75aa2f4e03df34b70827fc0",
+      "viewer_page": 16,
+      "pdf_page": 16,
+      "file": "pages/016.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 486869
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/17.jpg",
+      "sha256": "f7731252a10db8be1d1e3937c765a560c922c8b77faf4ecaa83c16f14900e144",
+      "viewer_page": 17,
+      "pdf_page": 17,
+      "file": "pages/017.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 517066
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/18.jpg",
+      "sha256": "b95fe5557baf9fddde65b64b9f04617b3bc2bb00e2307048b3292bd46a6050e7",
+      "viewer_page": 18,
+      "pdf_page": 18,
+      "file": "pages/018.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 706541
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/19.jpg",
+      "sha256": "74becfb511cc3899957d62130bc3f57b88fc41b5e65aa5dc0f99e2c98a5edeef",
+      "viewer_page": 19,
+      "pdf_page": 19,
+      "file": "pages/019.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 840368
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/20.jpg",
+      "sha256": "ca4e397b7e70a675701cc4a86eafe7cb69365868696456c1b6560843f6855cfe",
+      "viewer_page": 20,
+      "pdf_page": 20,
+      "file": "pages/020.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 654970
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/21.jpg",
+      "sha256": "315533149907751286d97aae845e428cde7f8e84cebe72d94312f9da02ecfc3c",
+      "viewer_page": 21,
+      "pdf_page": 21,
+      "file": "pages/021.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 503537
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/22.jpg",
+      "sha256": "ab90bbeb181fc1c811310f53ed39e811262999c6c05729056e2be632493a64e6",
+      "viewer_page": 22,
+      "pdf_page": 22,
+      "file": "pages/022.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 497351
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/23.jpg",
+      "sha256": "fbaa0a41618f3956c1e1556d923fd37a5d3e506b7b61c8794efc55e1192bd50b",
+      "viewer_page": 23,
+      "pdf_page": 23,
+      "file": "pages/023.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 412694
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/24.jpg",
+      "sha256": "cb52b0617c28fed876224499571994d5bf2ed0cd229afb5472be621650e9cbf9",
+      "viewer_page": 24,
+      "pdf_page": 24,
+      "file": "pages/024.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 360384
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/25.jpg",
+      "sha256": "0013b704dd517c22331ca11640f33b9b97a941f942bbd2083ff501f75f61eb55",
+      "viewer_page": 25,
+      "pdf_page": 25,
+      "file": "pages/025.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 513479
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/26.jpg",
+      "sha256": "a570f63dd3f41ee6d2a85cc8e11bbb4cbc2bc78f97a7723329e95ee0c51342c4",
+      "viewer_page": 26,
+      "pdf_page": 26,
+      "file": "pages/026.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 472135
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/27.jpg",
+      "sha256": "b78d093c7dd53b385ee46f2fb21ebd2af59256eeace6dea14471a15ea9bf9cc7",
+      "viewer_page": 27,
+      "pdf_page": 27,
+      "file": "pages/027.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 486434
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/28.jpg",
+      "sha256": "538d890a679a69e75693992de04f2c756dc270dd8653081c3d75df81368d27b8",
+      "viewer_page": 28,
+      "pdf_page": 28,
+      "file": "pages/028.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 465246
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/29.jpg",
+      "sha256": "82ecd06572f5a408c220a9793c4c69847a32d546a6a732134f1667f8565bf678",
+      "viewer_page": 29,
+      "pdf_page": 29,
+      "file": "pages/029.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 376138
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/30.jpg",
+      "sha256": "4d91f4427823f0e7b262cad1d21f78b58a7fe9bd6fa0978a0647bbac6261537c",
+      "viewer_page": 30,
+      "pdf_page": 30,
+      "file": "pages/030.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 504627
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/31.jpg",
+      "sha256": "83568dd5c3ff2e38e8d4a6706e4311f94d3d78d7893e15ff1081bc62892e2141",
+      "viewer_page": 31,
+      "pdf_page": 31,
+      "file": "pages/031.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 459234
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/32.jpg",
+      "sha256": "d9b9a1eb33889584779c8b75569ebd54e41692a873b3a30f1416e1cf6f284b34",
+      "viewer_page": 32,
+      "pdf_page": 32,
+      "file": "pages/032.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 725516
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/33.jpg",
+      "sha256": "95479db632850291d23916747344ec0a3447f4bfbc55f958f127228049cb25aa",
+      "viewer_page": 33,
+      "pdf_page": 33,
+      "file": "pages/033.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 756240
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/34.jpg",
+      "sha256": "604968e888a473a2e1b963b87ed46cdcb14221595fb210f477188024fe4681a1",
+      "viewer_page": 34,
+      "pdf_page": 34,
+      "file": "pages/034.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 458167
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/35.jpg",
+      "sha256": "d3e08af5556f816740372930696e1b88f4b080336e513e65026a248b6c97a151",
+      "viewer_page": 35,
+      "pdf_page": 35,
+      "file": "pages/035.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 463768
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/36.jpg",
+      "sha256": "e6a593d6bef68bd5050523cb189bfc0e1e6fa6f9f6c1e7a7b420b1c9faf252ae",
+      "viewer_page": 36,
+      "pdf_page": 36,
+      "file": "pages/036.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 381249
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/37.jpg",
+      "sha256": "b444136b0950851706399341d1860b9814c3d3cbcb53a6a8c4a9776ba759af45",
+      "viewer_page": 37,
+      "pdf_page": 37,
+      "file": "pages/037.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 426408
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/38.jpg",
+      "sha256": "923f2b1f596b312bab14ede5d6ea13120eec2b587ca9789dd5851f155445456f",
+      "viewer_page": 38,
+      "pdf_page": 38,
+      "file": "pages/038.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 477581
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/39.jpg",
+      "sha256": "a3abbf15edad4642f6a6ef4b613c5b7426486a66def23383c851c31830651d98",
+      "viewer_page": 39,
+      "pdf_page": 39,
+      "file": "pages/039.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 467767
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/40.jpg",
+      "sha256": "cc3112027c6ec58a6a67290797dd4cbac36a1c48188a3b874c34e12d924bf324",
+      "viewer_page": 40,
+      "pdf_page": 40,
+      "file": "pages/040.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 463794
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/41.jpg",
+      "sha256": "f4802755a9d4384f26ae70a2bf42afd1bb2b58516824813423f039d9c52b369d",
+      "viewer_page": 41,
+      "pdf_page": 41,
+      "file": "pages/041.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 454751
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/42.jpg",
+      "sha256": "d597c72de1f7c8263d943c01ffcc85f86c009c572d318ad4777f77fd5f00c1ae",
+      "viewer_page": 42,
+      "pdf_page": 42,
+      "file": "pages/042.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 591280
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/43.jpg",
+      "sha256": "45e152570fa9d1787d04a96ec0bcf50ecb57962437032fa1f462e593228d2f40",
+      "viewer_page": 43,
+      "pdf_page": 43,
+      "file": "pages/043.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 755782
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/44.jpg",
+      "sha256": "989d91ce7396f61ebf9460e77353e274af5dd152ea2151af6c62228711a1ac65",
+      "viewer_page": 44,
+      "pdf_page": 44,
+      "file": "pages/044.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 807302
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/45.jpg",
+      "sha256": "dd7a0ee49da3464361238f75d1dd85c845d2f3400f1b13aa74329dffa87a679d",
+      "viewer_page": 45,
+      "pdf_page": 45,
+      "file": "pages/045.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 553694
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/46.jpg",
+      "sha256": "74df023da9d831c61b52e01595140b77ce4781804246689b8e1cb0e248bbd208",
+      "viewer_page": 46,
+      "pdf_page": 46,
+      "file": "pages/046.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 451285
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/47.jpg",
+      "sha256": "6812f5d178ebe3816c25bb1236c4623ba56a64349e9945c193d04daf2a5d7a7f",
+      "viewer_page": 47,
+      "pdf_page": 47,
+      "file": "pages/047.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 429629
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/48.jpg",
+      "sha256": "fcf8440cd567f8b5ce823d49401f6b64dc169c0e41e99b21afef797daa55f540",
+      "viewer_page": 48,
+      "pdf_page": 48,
+      "file": "pages/048.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 385744
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/49.jpg",
+      "sha256": "a777edce019dbbede1b9072ea518c37bcdd49d032ad13b5d2c4149446714c68a",
+      "viewer_page": 49,
+      "pdf_page": 49,
+      "file": "pages/049.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 489216
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/50.jpg",
+      "sha256": "38a734ef0b9fc0595737f90fc6b52cf9f5d0f0d1579a122ebe44da0126e69575",
+      "viewer_page": 50,
+      "pdf_page": 50,
+      "file": "pages/050.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 517472
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/51.jpg",
+      "sha256": "51119a9a66e10e63aa5184b27d327fe268090687d85b362af62cca7153f81685",
+      "viewer_page": 51,
+      "pdf_page": 51,
+      "file": "pages/051.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 419156
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/52.jpg",
+      "sha256": "a841965bd83cbc399d023d7a08a54a59af9f2fcf46367b6f66c5a2a645bb110b",
+      "viewer_page": 52,
+      "pdf_page": 52,
+      "file": "pages/052.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 512341
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/53.jpg",
+      "sha256": "0106c6c3c795fff7d070693fcd056d8e7661798c43af189c2ea71d9f509ad47d",
+      "viewer_page": 53,
+      "pdf_page": 53,
+      "file": "pages/053.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 407899
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/54.jpg",
+      "sha256": "9fcbd298fd5f645c0ab4123d87cced3f5a48dfb6cac40254a6164c73a330d011",
+      "viewer_page": 54,
+      "pdf_page": 54,
+      "file": "pages/054.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 669352
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/55.jpg",
+      "sha256": "0227075757dccedf5171eab63921f7d2c9332fb63db52d9a5510425797bb39e3",
+      "viewer_page": 55,
+      "pdf_page": 55,
+      "file": "pages/055.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 602197
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/56.jpg",
+      "sha256": "7ad1b9237a5638f68c99cdcad4f6daf2d2b3e2e51c90c743cf45c07bb9600805",
+      "viewer_page": 56,
+      "pdf_page": 56,
+      "file": "pages/056.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 484169
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/57.jpg",
+      "sha256": "1de1161a37a3ef264525d59146c6e9e961b5703c828cf4956e215b9ffca9c4ba",
+      "viewer_page": 57,
+      "pdf_page": 57,
+      "file": "pages/057.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 341973
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/58.jpg",
+      "sha256": "ef0ae42fe0c4654a5ee4aed1b9f92bcd4d0c27ec66df011273b6bbd6cc93b4c9",
+      "viewer_page": 58,
+      "pdf_page": 58,
+      "file": "pages/058.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 510345
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/59.jpg",
+      "sha256": "edb3d2dc718b4e28f8b7183b7bd25aa377501b4187c085392176ea1adcb4dfd0",
+      "viewer_page": 59,
+      "pdf_page": 59,
+      "file": "pages/059.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 431883
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/60.jpg",
+      "sha256": "b1d7292aad20d8aec8d2299c5a8ee19625e2a79c5dde01533e036e57340b117b",
+      "viewer_page": 60,
+      "pdf_page": 60,
+      "file": "pages/060.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 435488
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/61.jpg",
+      "sha256": "befa9fcaf9a5fde3a6b616ef69347a23b4930f718ff114d12a53b39025159b10",
+      "viewer_page": 61,
+      "pdf_page": 61,
+      "file": "pages/061.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 467307
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/62.jpg",
+      "sha256": "bac069605894368cd903f3d848e9001a60f1b6ef676a7133f27269218fc6d078",
+      "viewer_page": 62,
+      "pdf_page": 62,
+      "file": "pages/062.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 458888
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/63.jpg",
+      "sha256": "331caabd3298341fc1bfbdd45d03c79f32c952ab90bcb12a879bb3811e36846c",
+      "viewer_page": 63,
+      "pdf_page": 63,
+      "file": "pages/063.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 402936
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/64.jpg",
+      "sha256": "ac86b5a1babeb657c60d134790091b0644794b76dc6ae350b4139ab83cd8a6bd",
+      "viewer_page": 64,
+      "pdf_page": 64,
+      "file": "pages/064.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 419169
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/65.jpg",
+      "sha256": "de16bf41da17d3c45edc5717995e44c7b11c79940caba2e43dcaabe1f0152f69",
+      "viewer_page": 65,
+      "pdf_page": 65,
+      "file": "pages/065.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 460979
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/66.jpg",
+      "sha256": "498bac469e2dd0ae51b7199cf523755c30fadf183e75e8dc4476fae99cc141f9",
+      "viewer_page": 66,
+      "pdf_page": 66,
+      "file": "pages/066.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 574816
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/67.jpg",
+      "sha256": "5a13c48a7b7b027a9eee5acb24744142a9cfcd0f505374abb05224734d9275a6",
+      "viewer_page": 67,
+      "pdf_page": 67,
+      "file": "pages/067.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 894913
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/68.jpg",
+      "sha256": "1dc9696e5b64a3ac068c5ac8cf964b3fb5528b3de6e1422f6f081384d67d030b",
+      "viewer_page": 68,
+      "pdf_page": 68,
+      "file": "pages/068.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 878481
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/69.jpg",
+      "sha256": "45d52d74bbd62ca319e18ef8f8f9c192ce7f4762fc6dccc5e2e5db97c089d7a2",
+      "viewer_page": 69,
+      "pdf_page": 69,
+      "file": "pages/069.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 595853
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/70.jpg",
+      "sha256": "da80e3beb4049a4bf968c1b6af7917d6b6e7eaee0cb5a8b7b4c9cac9c673fba8",
+      "viewer_page": 70,
+      "pdf_page": 70,
+      "file": "pages/070.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 449370
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/71.jpg",
+      "sha256": "12e7e29268917b7b2b6eb44634f90c8642f7814033e706b2bf8e218de7662d37",
+      "viewer_page": 71,
+      "pdf_page": 71,
+      "file": "pages/071.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 381544
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/72.jpg",
+      "sha256": "bbd2bd01a73cea58b4fcf92a7ff312c4e97a2c5e57233d652fc0d54c9aa344d6",
+      "viewer_page": 72,
+      "pdf_page": 72,
+      "file": "pages/072.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 530680
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/73.jpg",
+      "sha256": "d9b6b8b6588e2eaa98c2580d3d6acf01adfb2a1a790b1c5b48be0dd2929be4ae",
+      "viewer_page": 73,
+      "pdf_page": 73,
+      "file": "pages/073.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 530100
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/74.jpg",
+      "sha256": "1d86faa71b83284915e1319b491acd7cb26669f596f6e98060935c21f1ffe81c",
+      "viewer_page": 74,
+      "pdf_page": 74,
+      "file": "pages/074.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 423485
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/75.jpg",
+      "sha256": "ce93682cdcdc2574a530f5e1630b7bd2a7746bf6fd2551e012ae04534edb6daa",
+      "viewer_page": 75,
+      "pdf_page": 75,
+      "file": "pages/075.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 509947
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/76.jpg",
+      "sha256": "a2bd1c42a1a4188e578ad6a65f8d463501bb8f6c34d6676e9304db1a4169703e",
+      "viewer_page": 76,
+      "pdf_page": 76,
+      "file": "pages/076.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 462039
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/77.jpg",
+      "sha256": "bdeac8776f4639f4568da904f9c4d0670005cc14fc5220e26bbd09c4172b0cf3",
+      "viewer_page": 77,
+      "pdf_page": 77,
+      "file": "pages/077.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 436444
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/78.jpg",
+      "sha256": "e3549d8627cb14358a7d1867f0d332aec176507d6e3ee9a02c7be38ab2774fe2",
+      "viewer_page": 78,
+      "pdf_page": 78,
+      "file": "pages/078.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 568796
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/79.jpg",
+      "sha256": "a2c8ea0094c8bf691c6d1d497b223d8efeda0bc456147ebfda0caf0403c1ee8e",
+      "viewer_page": 79,
+      "pdf_page": 79,
+      "file": "pages/079.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 546919
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/80.jpg",
+      "sha256": "2b06d17315faa719f2d89c2cedca113fee05e34153a3a23599bb35420ca5ce61",
+      "viewer_page": 80,
+      "pdf_page": 80,
+      "file": "pages/080.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 513306
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/81.jpg",
+      "sha256": "9f6bbeba12a90fac29a935329eb9180b385013ca94c068107e7e1794ac18252a",
+      "viewer_page": 81,
+      "pdf_page": 81,
+      "file": "pages/081.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 612713
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/82.jpg",
+      "sha256": "25fee8341ea95f025b449b4e84318f7e951dc27b539375440ec95cb0906d08bd",
+      "viewer_page": 82,
+      "pdf_page": 82,
+      "file": "pages/082.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 487651
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/83.jpg",
+      "sha256": "7f56d38a76d91f5332776317e287080c42b8d3cf58f5468110a85dcc9cf21c7f",
+      "viewer_page": 83,
+      "pdf_page": 83,
+      "file": "pages/083.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 435146
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/84.jpg",
+      "sha256": "d2ce9512398c79d994aa92f525dab81dcd1ae3ff212b7ea61c260a20705cb571",
+      "viewer_page": 84,
+      "pdf_page": 84,
+      "file": "pages/084.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 517177
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/85.jpg",
+      "sha256": "8c744d6eaa67f41834e597266b1b208ad47207718dfb2dce02261fe1d925024d",
+      "viewer_page": 85,
+      "pdf_page": 85,
+      "file": "pages/085.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 453985
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/86.jpg",
+      "sha256": "950018add54ea4365c24abf7ce8428b311bd6b69d5054bd23f16db34a9c9daa2",
+      "viewer_page": 86,
+      "pdf_page": 86,
+      "file": "pages/086.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 568565
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/87.jpg",
+      "sha256": "76c09243d46d39d272075d427f7295687466a529efd8eb5e5f822dbefc96821f",
+      "viewer_page": 87,
+      "pdf_page": 87,
+      "file": "pages/087.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 566609
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/88.jpg",
+      "sha256": "d961e0eeb78cee0d30edb4f3e9086c90da2fe601203b062d78650b1ce094ddd8",
+      "viewer_page": 88,
+      "pdf_page": 88,
+      "file": "pages/088.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 282443
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/89.jpg",
+      "sha256": "7f95925ed4d140cb6d8b3a770e63c2823aeccf5f36404349ba38dd04aa14b0bf",
+      "viewer_page": 89,
+      "pdf_page": 89,
+      "file": "pages/089.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 468462
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/90.jpg",
+      "sha256": "dd3f9a1506703ef0c0982c8d23dd3d73b2b90e8f245b88f8e30a0e764c88a38e",
+      "viewer_page": 90,
+      "pdf_page": 90,
+      "file": "pages/090.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 424080
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/91.jpg",
+      "sha256": "f36f23821b906c7eb1cd856ffe1ab73ed2697f6ef1d7e26501959021315d6e36",
+      "viewer_page": 91,
+      "pdf_page": 91,
+      "file": "pages/091.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 479396
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/92.jpg",
+      "sha256": "fc4fa763aae5c2a461aa80312c75b00df547e9508fbd425cec80b87e6a2e480f",
+      "viewer_page": 92,
+      "pdf_page": 92,
+      "file": "pages/092.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 156921
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/93.jpg",
+      "sha256": "0dbf95c570f683126b197c3f41bc516faa4166e4343e9e5377e09051e99f6f59",
+      "viewer_page": 93,
+      "pdf_page": 93,
+      "file": "pages/093.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 426575
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/94.jpg",
+      "sha256": "cf651b70ac88b6e25845eb7d4219072f76c6fb21d6850b916a91080bbd713486",
+      "viewer_page": 94,
+      "pdf_page": 94,
+      "file": "pages/094.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 424153
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/95.jpg",
+      "sha256": "e8c535cb606cdfff21267d0ea5b658565694d1543ab67d458f4d6b1983fc795a",
+      "viewer_page": 95,
+      "pdf_page": 95,
+      "file": "pages/095.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 270685
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/96.jpg",
+      "sha256": "fd86b48600a76066eeaec7f820cb70c685ba151a0384dc9be7b9fef44d3cdbd0",
+      "viewer_page": 96,
+      "pdf_page": 96,
+      "file": "pages/096.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 360992
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/97.jpg",
+      "sha256": "fdf71b969103b5d7e3d3df931f574d2266463dc26a1228781a68642ec2682199",
+      "viewer_page": 97,
+      "pdf_page": 97,
+      "file": "pages/097.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 370382
+    },
+    {
+      "source_url": "https://book.pep.com.cn/1212001302245/files/mobile/98.jpg",
+      "sha256": "727951284d908f6fa8433ef8058db8e435c5ff257f8b659e2aac2e51a7c3a808",
+      "viewer_page": 98,
+      "pdf_page": 98,
+      "file": "pages/098.jpg",
+      "width_px": 1274,
+      "height_px": 1800,
+      "bytes": 311881
+    }
+  ],
+  "pdf": {
+    "file": "人教版英语3年级下册.pdf",
+    "pages": 98,
+    "bytes": 59498860,
+    "sha256": "566c666a397de80827a353cb68a5382ce28e71b6ff98f8fb3847055e333b7095"
+  }
+}

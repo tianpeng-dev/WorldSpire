@@ -1,0 +1,28 @@
+{
+  "publisher": "人民教育出版社",
+  "school_system": "义务教育（六三学制）",
+  "subject": "英语",
+  "catalog_url": "https://jc.pep.com.cn/",
+  "checked_on": "2026-11-29",
+  "primary_series": "英语（PEP）（三年级起点）",
+  "junior_secondary_series": "义务教育教科书 英语",
+  "primary_series_reference": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/xx/202409/t20240920_1995564.html",
+  "junior_secondary_series_reference": "https://www.pep.com.cn/xw/zt/hd/12/xjcjs/cz/202510/t20251024_2004130.html",
+  "national_catalog_url": "https://basic.smartedu.cn/tchMaterial",
+  "volumes": [
+    { "grade": 3, "semester": "上册", "reader_url": "https://book.pep.com.cn/1212001301245/" },
+    { "grade": 3, "semester": "下册", "reader_url": "https://book.pep.com.cn/1212001302245/" },
+    { "grade": 4, "semester": "上册", "reader_url": "https://book.pep.com.cn/1212001401255/" },
+    { "grade": 4, "semester": "下册", "reader_url": "https://book.pep.com.cn/1212001402255/" },
+    { "grade": 5, "semester": "上册", "reader_url": "https://book.pep.com.cn/1212001501255/" },
+    { "grade": 5, "semester": "下册", "reader_url": "https://book.pep.com.cn/1212001502255/" },
+    { "grade": 6, "semester": "上册", "reader_url": "https://book.pep.com.cn/1212001601265/" },
+    { "grade": 6, "semester": "下册", "reader_url": "https://book.pep.com.cn/1212001602145/", "cover_approval_year": 2013 },
+    { "grade": 7, "semester": "上册", "reader_url": "https://book.pep.com.cn/1312001101241/" },
+    { "grade": 7, "semester": "下册", "reader_url": "https://book.pep.com.cn/1312001102241/" },
+    { "grade": 8, "semester": "上册", "reader_url": "https://book.pep.com.cn/1312001201251/" },
+    { "grade": 8, "semester": "下册", "reader_url": "https://book.pep.com.cn/1312001202251/" },
+    { "grade": 9, "semester": "上册", "reader_url": "https://book.pep.com.cn/1312001301261/" },
+    { "grade": 9, "semester": "下册", "reader_url": null, "catalog_status": "未在人教社和国家中小学智慧教育平台找到新版电子教材" }
+  ]
+}
