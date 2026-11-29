@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowLeft,
@@ -15,7 +14,6 @@ import {
   Volume2,
 } from "lucide-react";
 import type { ButtonHTMLAttributes, ComponentProps, HTMLAttributes, ReactNode } from "react";
-import { useOfflineSync } from "@/hooks/use-offline-sync";
 import { addDemoQuery, useChildQuery } from "./useChildQuery";
 
 const NAV_ITEMS: Array<{ key: string; label: string; href: string; icon: LucideIcon }> = [
@@ -37,12 +35,8 @@ export function ChildShell({
   className?: string;
 }) {
   const pathname = usePathname();
-  const { ready, demo } = useChildQuery();
+  const { demo } = useChildQuery();
   const current = active ?? pathname?.split("/")[2] ?? "home";
-  const [childProfileId] = useState<string | undefined>(() => (
-    typeof window === "undefined" ? undefined : window.sessionStorage.getItem("ws_child_profile_id") ?? undefined
-  ));
-  useOfflineSync(ready && !demo ? childProfileId : undefined);
 
   return (
     <main className={`ws-shell ${className}`} data-style="storybook">

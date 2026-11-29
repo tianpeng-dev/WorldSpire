@@ -22,8 +22,10 @@ function client() {
   const fetch = makeFetchCookie(globalThis.fetch, jar);
   const deviceId = randomUUID();
   return { jar, deviceId, async request(path: string, body?: unknown) {
+    const headers = new Headers({ "Content-Type": "application/json", Origin: base });
+    if (!path.startsWith("/api/battle/duel")) headers.set("X-WordSpire-Device-Id", deviceId);
     const response = await fetch(`${base}${path}`, { method: body === undefined ? "GET" : "POST",
-      headers: { "Content-Type": "application/json", Origin: base, "X-WordSpire-Device-Id": deviceId }, body: body === undefined ? undefined : JSON.stringify(body) });
+      headers, body: body === undefined ? undefined : JSON.stringify(body) });
     assert.match(response.headers.get("content-type") ?? "", /application\/json/, `${path} 返回 ${response.status}，请检查 HTTP 服务日志。`);
     const data = await response.json();
     return { response, data };
@@ -162,7 +164,11 @@ test("真实 HTTP：角色检查、主力设备写入限制和页面权限", asy
   for (const cookie of await child.jar.getCookies(base)) await clone.jar.setCookie(cookie.toString(), base);
   expectStatus(await clone.request("/api/child/overview"));
   expectStatus(await clone.request("/api/learning/sessions", { stageId: "stage-fruit-1" }), 403);
-  expectStatus(await clone.request("/api/sync", { childProfileId: childId, deviceId: clone.deviceId, items: [], lastSyncVersion: 0 }), 403);
+  const sync = await clone.request("/api/sync", { childProfileId: childId, deviceId: clone.deviceId, items: [], lastSyncVersion: 0 });
+  expectStatus(sync, 403);
+  assert.equal(sync.data.error, "PRIMARY_DEVICE_REQUIRED");
+  expectStatus(await client().request("/api/battle/duel", { stageId: "stage-fruit-1" }), 401);
+  expectStatus(await guardian.request("/api/battle/duel", { stageId: "stage-fruit-1" }), 403);
   const forged = await fetch(`${base}/api/child/overview`, { headers: { Cookie: "wordspire.session_token=forged", "x-wordspire-public-page": "1" } });
   assert.equal(forged.status, 401);
   const page = await makeFetchCookie(globalThis.fetch, guardian.jar)(`${base}/child`, { redirect: "manual", headers: { "x-wordspire-public-page": "1" } });

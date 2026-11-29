@@ -7,7 +7,7 @@ import { route } from "@/lib/http/route";
 export const runtime = "nodejs";
 const operations = z.enum(["join", "ready", "presence", "leave"]);
 export const POST = route(async (request, context) => {
-  const { childProfileId } = await requireChildSession(request, true);
+  const { childProfileId } = await requireChildSession(request);
   const params = await context.params;
   const id = idSchema.parse(params.id);
   const kind = operations.parse(params.operation);

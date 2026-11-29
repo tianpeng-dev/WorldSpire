@@ -19,7 +19,8 @@ type RequestOptions = Omit<RequestInit, "body"> & {
 export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const headers = new Headers(options.headers);
   headers.set("Accept", "application/json");
-  if (typeof window !== "undefined" && (options.method ?? "GET").toUpperCase() === "POST" && !path.startsWith("/api/auth/sign-")) {
+  const duel = path === "/api/battle/duel" || path.startsWith("/api/battle/duel/");
+  if (typeof window !== "undefined" && (options.method ?? "GET").toUpperCase() === "POST" && !duel && !path.startsWith("/api/auth/sign-")) {
     headers.set("X-WordSpire-Device-Id", await getDeviceId());
   }
   if (options.body !== undefined) headers.set("Content-Type", "application/json");

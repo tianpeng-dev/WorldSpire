@@ -110,9 +110,25 @@ export interface LocalDB {
 
 export async function initLocalDB(): Promise<void> {
   if (typeof window !== "undefined" && !hasIndexedDB()) throw new Error("IndexedDB 不可用，无法保存设备标识和学习记录。");
-  if (hasIndexedDB()) (await openDatabase()).close();
-  const deviceId = await getMeta("deviceId", "");
-  if (!deviceId) await setMeta("deviceId", createDeviceId());
+  if (hasIndexedDB()) {
+    const database = await openDatabase();
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const transaction = database.transaction("meta", "readwrite");
+        const store = transaction.objectStore("meta");
+        const request = store.get("deviceId");
+        request.onsuccess = () => {
+          if (!request.result?.value) store.put({ key: "deviceId", value: createDeviceId() });
+        };
+        transaction.oncomplete = () => resolve();
+        transaction.onabort = () => reject(transaction.error ?? new Error("IDB_DEVICE_TRANSACTION_ABORTED"));
+      });
+    } finally {
+      database.close();
+    }
+  } else if (!memory.meta.deviceId) {
+    memory.meta.deviceId = createDeviceId();
+  }
   const lastSyncVersion = await getMeta("lastSyncVersion", 0);
   if (typeof lastSyncVersion !== "number") await setMeta("lastSyncVersion", 0);
 }
@@ -218,6 +234,12 @@ export async function flushSync(childProfileId: string): Promise<SyncResponse | 
   finally { syncFlights.delete(childProfileId); }
 }
 
+export class SyncRequestError extends Error {
+  constructor(public status: number, code: string) {
+    super(code);
+  }
+}
+
 async function performSync(childProfileId: string): Promise<SyncResponse | null> {
   if (typeof window === "undefined" || !navigator.onLine) return null;
   await initLocalDB();
@@ -239,7 +261,12 @@ async function performSync(childProfileId: string): Promise<SyncResponse | null>
       headers: { "Content-Type": "application/json", Accept: "application/json", "X-WordSpire-Device-Id": deviceId },
       body: JSON.stringify({ deviceId, childProfileId, items: batch, lastSyncVersion }),
     });
-    if (!response.ok) throw new Error(`SYNC_${response.status}`);
+    if (!response.ok) {
+      const body: unknown = response.headers.get("content-type")?.includes("application/json") ? await response.json() : null;
+      const code = body && typeof body === "object" && "error" in body && typeof body.error === "string"
+        ? body.error : `SYNC_${response.status}`;
+      throw new SyncRequestError(response.status, code);
+    }
     const result = syncResponseSchema.parse(await response.json());
     if (result.hasMore && result.serverVersion <= lastSyncVersion) throw new Error("SYNC_CURSOR_NOT_ADVANCING");
     await markSynced(result.acknowledgements.filter(item => item.status === "accepted").map(item => item.id));

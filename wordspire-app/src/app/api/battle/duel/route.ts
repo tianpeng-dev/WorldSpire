@@ -5,7 +5,7 @@ import { readJson, route } from "@/lib/http/route";
 
 export const runtime = "nodejs";
 export const POST = route(async request => {
-  const { childProfileId } = await requireChildSession(request, true);
+  const { childProfileId } = await requireChildSession(request);
   const { stageId } = await readJson(request, duelCreateSchema);
   return Response.json(await createDuel(childProfileId, stageId), { status: 201 });
 });
