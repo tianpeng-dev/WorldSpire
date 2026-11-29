@@ -311,21 +311,36 @@ test("真实 HTTP：真人房间双人就绪、固定十回合、服务端验答
   const stageId = "stage-fruit-1";
   const created = await child.request("/api/battle/duel", { stageId });
   expectStatus(created, 201);
+  assert.match(created.data.inviteCode, /^[0-9]{4}$/);
   const path = `/api/battle/duel/${created.data.id}`;
+  const invite = `/api/battle/duel/${created.data.inviteCode}/join`;
+  expectStatus(await child.request(`${path}/start`, {}), 409);
   const hostReady = await child.request(`${path}/ready`, {});
   expectStatus(hostReady);
   assert.equal(hostReady.data.status, "waiting");
   assert.equal(hostReady.data.question, null);
-  const joined = await secondChild.request(`${path}/join`, {});
+  const joined = await secondChild.request(invite, {});
   expectStatus(joined);
   assert.equal(joined.data.status, "waiting");
-  assert.equal(joined.data.opponentReady, true);
-  expectStatus(await outsider.request(`${path}/join`, {}), 409);
+  assert.equal(joined.data.id, created.data.id);
+  assert.equal(joined.data.isHost, false);
+  assert.equal(joined.data.host.ready, true);
+  assert.equal(joined.data.guest.ready, false);
+  assert.ok(joined.data.host.nickname);
+  assert.ok(joined.data.guest.nickname);
+  assert.equal(joined.data.host.avatarUrl, null);
+  expectStatus(await outsider.request(invite, {}), 409);
   expectStatus(await outsider.request(`${path}/presence`, {}), 404);
   expectStatus(await child.request(`${path}/answer`, { roundIndex: 1, optionId: "apple" }), 409);
   const guestReady = await secondChild.request(`${path}/ready`, {});
   expectStatus(guestReady);
-  assert.equal(guestReady.data.status, "playing");
+  assert.equal(guestReady.data.status, "waiting");
+  assert.equal(guestReady.data.guest.ready, true);
+  expectStatus(await secondChild.request(`${path}/start`, {}), 403);
+  const started = await child.request(`${path}/start`, {});
+  expectStatus(started);
+  assert.equal(started.data.status, "playing");
+  expectStatus(await outsider.request(invite, {}), 404);
 
   const questions = (await db.query("select id, options, correct_index from questions where stage_id = $1 order by id", [stageId])).rows;
   const roomId = created.data.id;
@@ -377,11 +392,16 @@ test("真实 HTTP：真人对战恢复连接、离线关闭、主动离开和等
   async function room() {
     const created = await child.request("/api/battle/duel", { stageId: "stage-fruit-1" });
     expectStatus(created, 201);
-    return { id: created.data.id, path: `/api/battle/duel/${created.data.id}` };
+    return { id: created.data.id, path: `/api/battle/duel/${created.data.id}`,
+      invite: `/api/battle/duel/${created.data.inviteCode}/join` };
   }
   const playing = await room();
-  expectStatus(await secondChild.request(`${playing.path}/join`, {}));
+  expectStatus(await secondChild.request(playing.invite, {}));
   await Promise.all([child, secondChild].map(async player => expectStatus(await player.request(`${playing.path}/ready`, {}))));
+  await db.query("update duel_rooms set guest_seen_at = clock_timestamp() - interval '46 seconds' where id=$1", [playing.id]);
+  expectStatus(await child.request(`${playing.path}/start`, {}), 409);
+  expectStatus(await secondChild.request(`${playing.path}/ready`, {}));
+  expectStatus(await child.request(`${playing.path}/start`, {}));
   await db.query("update duel_rooms set guest_seen_at = clock_timestamp() - interval '15 seconds' where id=$1", [playing.id]);
   const resumed = await secondChild.request(`${playing.path}/presence`, {});
   expectStatus(resumed);
@@ -394,7 +414,7 @@ test("真实 HTTP：真人对战恢复连接、离线关闭、主动离开和等
   const abandoned = await room();
   const left = await child.request(`${abandoned.path}/leave`, {});
   assert.equal(left.data.endedReason, "left");
-  expectStatus(await secondChild.request(`${abandoned.path}/join`, {}), 409);
+  expectStatus(await secondChild.request(abandoned.invite, {}), 404);
   const waiting = await room();
   await db.query("update duel_rooms set expires_at = clock_timestamp() where id=$1", [waiting.id]);
   const expired = await child.request(`${waiting.path}/presence`, {});

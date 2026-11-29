@@ -78,11 +78,13 @@ export default function BattleLobbyPage() {
         {!demo && <WSCard className="battle-lobby-card">
           <div className="battle-card-visual"><Swords aria-hidden="true" size={72} strokeWidth={1.7} /></div>
           <h2>真人 1v1</h2>
-          <p>创建房间邀请好友，两人就绪后开始十回合对战。</p>
+          <p>用四位房间码邀请好友，进行十回合对战。</p>
           <WSButton type="button" onClick={() => void openDuel(false)} disabled={starting || !lobby.aiStageId}>创建房间</WSButton>
           <form onSubmit={event => { event.preventDefault(); void openDuel(true); }}>
-            <label>好友的房间码 <input className="ws-input" value={roomCode} onChange={event => setRoomCode(event.target.value)} maxLength={21} required /></label>
-            <WSButton type="submit" disabled={starting || !roomCode.trim()}>加入房间</WSButton>
+            <label>好友的房间码 <input className="ws-input" value={roomCode}
+              onChange={event => setRoomCode(event.target.value.replace(/[^0-9]/g, "").slice(0, 4))}
+              inputMode="numeric" pattern="[0-9]{4}" maxLength={4} autoComplete="off" required /></label>
+            <WSButton type="submit" disabled={starting || roomCode.length !== 4}>加入房间</WSButton>
           </form>
           {duelError && <p role="alert">{duelError}</p>}
         </WSCard>}

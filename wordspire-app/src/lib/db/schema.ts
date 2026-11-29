@@ -300,6 +300,7 @@ export const battleRounds = pgTable(
 
 export const duelRooms = pgTable("duel_rooms", {
   id: varchar("id", { length: 21 }).primaryKey(),
+  inviteCode: varchar("invite_code", { length: 4 }),
   hostId: varchar("host_id", { length: 21 }).notNull().references(() => childProfiles.id),
   guestId: varchar("guest_id", { length: 21 }).references(() => childProfiles.id),
   hostReady: boolean("host_ready").notNull().default(false),
@@ -315,6 +316,8 @@ export const duelRooms = pgTable("duel_rooms", {
   roundStartedAt: timestamp("round_started_at"),
   winnerId: varchar("winner_id", { length: 21 }).references(() => childProfiles.id),
 }, table => ({
+  inviteCodeUnique: uniqueIndex("duel_rooms_invite_code_unq").on(table.inviteCode),
+  inviteCodeCheck: check("duel_rooms_invite_code_check", sql`${table.inviteCode} ~ '^[0-9]{4}$'`),
   participantsCheck: check("duel_rooms_participants_check", sql`${table.hostId} <> ${table.guestId}`),
   statusCheck: check("duel_rooms_status_check", sql`${table.status} in ('waiting','playing','finished','closed')`),
   roundCheck: check("duel_rooms_round_check", sql`${table.roundIndex} between 1 and 10`),
