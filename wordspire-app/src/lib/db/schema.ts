@@ -301,6 +301,8 @@ export const battleRounds = pgTable(
 export const duelRooms = pgTable("duel_rooms", {
   id: varchar("id", { length: 21 }).primaryKey(),
   inviteCode: varchar("invite_code", { length: 4 }),
+  isPublic: boolean("is_public").notNull().default(false),
+  matchNumber: integer("match_number").notNull().default(1),
   hostId: varchar("host_id", { length: 21 }).notNull().references(() => childProfiles.id),
   guestId: varchar("guest_id", { length: 21 }).references(() => childProfiles.id),
   hostReady: boolean("host_ready").notNull().default(false),
@@ -317,6 +319,7 @@ export const duelRooms = pgTable("duel_rooms", {
   winnerId: varchar("winner_id", { length: 21 }).references(() => childProfiles.id),
 }, table => ({
   inviteCodeUnique: uniqueIndex("duel_rooms_invite_code_unq").on(table.inviteCode),
+  publicHostSeen: index("duel_rooms_public_host_seen_idx").on(table.hostSeenAt).where(sql`${table.isPublic}`),
   inviteCodeCheck: check("duel_rooms_invite_code_check", sql`${table.inviteCode} ~ '^[0-9]{4}$'`),
   participantsCheck: check("duel_rooms_participants_check", sql`${table.hostId} <> ${table.guestId}`),
   statusCheck: check("duel_rooms_status_check", sql`${table.status} in ('waiting','playing','finished','closed')`),
@@ -325,13 +328,14 @@ export const duelRooms = pgTable("duel_rooms", {
 
 export const duelAnswers = pgTable("duel_answers", {
   roomId: varchar("room_id", { length: 21 }).notNull().references(() => duelRooms.id, { onDelete: "cascade" }),
+  matchNumber: integer("match_number").notNull().default(1),
   playerId: varchar("player_id", { length: 21 }).notNull().references(() => childProfiles.id),
   roundIndex: integer("round_index").notNull(),
   optionId: text("option_id").notNull(),
   latencyMs: integer("latency_ms").notNull(),
   score: integer("score").notNull(),
 }, table => ({
-  uniqueAnswer: uniqueIndex("duel_answers_player_round_unq").on(table.roomId, table.roundIndex, table.playerId),
+  uniqueAnswer: uniqueIndex("duel_answers_player_round_unq").on(table.roomId, table.matchNumber, table.roundIndex, table.playerId),
   valuesCheck: check("duel_answers_values_check", sql`${table.roundIndex} between 1 and 10 and ${table.latencyMs} between 0 and 9999 and ${table.score} >= 0`),
 }));
 

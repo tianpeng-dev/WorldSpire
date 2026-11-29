@@ -49,11 +49,14 @@ export function openApiDocument() {
   path("post", "/api/battle", "AI 对战、提交回合和结算；亲子异步对战返回 501", battleSchema, { write: true });
   path("get", "/api/battle/{id}", "对战详情；家长需要 active 绑定", undefined, { id: true });
   path("post", "/api/battle/duel", "使用儿童登录会话创建真人对战房间", duelCreateSchema, { created: true });
+  path("get", "/api/battle/duel", "查询在线公开真人房间");
   path("post", "/api/battle/duel/{id}/join", "此路径的 id 为四位数字邀请码", undefined, { id: true });
+  path("post", "/api/battle/duel/{id}/join-public", "从大厅加入在线公开房间", undefined, { id: true });
   path("post", "/api/battle/duel/{id}/ready", "当前玩家确认准备", undefined, { id: true });
   path("post", "/api/battle/duel/{id}/start", "双方准备后由房主开局", undefined, { id: true });
+  path("post", "/api/battle/duel/{id}/rematch", "以 match 查询参数指定已结束的局数，让双方回到原房间重新准备", undefined, { id: true });
   path("post", "/api/battle/duel/{id}/presence", "报告在线状态并获取当前回合或结果", undefined, { id: true });
-  path("post", "/api/battle/duel/{id}/answer", "提交当前回合的选项；由服务端校验身份、题目和截止时间", duelAnswerSchema, { id: true });
+  path("post", "/api/battle/duel/{id}/answer", "提交当前回合的选项，match 查询参数指定局数，缺省为第一局", duelAnswerSchema, { id: true });
   path("post", "/api/battle/duel/{id}/leave", "离开并关闭未结束的房间", undefined, { id: true });
   path("get", "/api/report", "真实学习统计；无依据的能力和成就列表为空", undefined, { childQuery: true });
   path("get", "/api/notify", "当前账号的站内通知");

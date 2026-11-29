@@ -41,14 +41,19 @@ function DuelRoom({ id }: { id: string }) {
   const revision = useRef(0);
   const deadline = useRef(0);
 
-  const request = useCallback(async (operation: "presence" | "ready" | "start" | "leave" | "answer", body?: { roundIndex: number; optionId: string }) => {
+  const request = useCallback(async (
+    operation: "presence" | "ready" | "start" | "leave" | "answer" | "rematch",
+    body?: { roundIndex: number; optionId: string },
+    matchNumber?: number,
+  ) => {
     const presence = operation === "presence";
     if (actionInFlight.current || (presence && presenceInFlight.current)) return;
     if (presence) presenceInFlight.current = true;
     else { actionInFlight.current = true; revision.current++; setPending(true); setNotice(null); }
     const currentRevision = revision.current;
     try {
-      const next = await apiRequest<DuelState>(`/api/battle/duel/${encodeURIComponent(id)}/${operation}`, {
+      const query = matchNumber === undefined ? "" : `?match=${matchNumber}`;
+      const next = await apiRequest<DuelState>(`/api/battle/duel/${encodeURIComponent(id)}/${operation}${query}`, {
         method: "POST", body, signal: AbortSignal.timeout(5000),
       });
       if (currentRevision !== revision.current) return;
@@ -74,7 +79,7 @@ function DuelRoom({ id }: { id: string }) {
 
   const status = state?.status;
   useEffect(() => {
-    if (unavailable || status === "closed" || status === "finished") return;
+    if (unavailable || status === "closed") return;
     void request("presence");
     const poll = window.setInterval(() => void request("presence"), 750);
     const clock = window.setInterval(() => setSeconds(Math.max(0, Math.ceil((deadline.current - performance.now()) / 1000))), 100);
@@ -89,6 +94,7 @@ function DuelRoom({ id }: { id: string }) {
     {state?.status === "waiting" && <WSCard className="battle-prompt">
       {state.inviteCode && <p>房间码 <code className="text-2xl font-bold tracking-widest">{state.inviteCode}</code></p>}
       {!state.inviteCode && !state.guest && <p>请重新创建房间以获取四位房间码。</p>}
+      {state.matchNumber > 1 && <p>第 {state.matchNumber} 局，请重新准备。</p>}
       <div className="battle-header" aria-label="玩家准备状态">
         <PlayerCard player={state.host} label={state.isHost ? "房主（你）" : "房主"} />
         <PlayerCard player={state.guest} label={state.isHost ? "好友" : "好友（你）"} />
@@ -111,7 +117,7 @@ function DuelRoom({ id }: { id: string }) {
       <div className="battle-options" aria-label="对战答案选项">
         {state.question.options.map(option => <OptionCard key={option.id} visual={option.visual} label={option.label}
           disabled={pending || state.answered || seconds === 0 || Boolean(error)}
-          onClick={() => void request("answer", { roundIndex: state.roundIndex, optionId: option.id })} />)}
+          onClick={() => void request("answer", { roundIndex: state.roundIndex, optionId: option.id }, state.matchNumber)} />)}
       </div>
       {(state.answered || seconds === 0) && <p role="status">等待下一回合…</p>}
     </>}
@@ -119,9 +125,10 @@ function DuelRoom({ id }: { id: string }) {
       <h2>{state.result === "win" ? "你赢了！" : state.result === "loss" ? "好友获胜" : "平局"}</h2>
       <p>我的得分：{state.score}　好友得分：{state.opponentScore}</p>
       <p>赢下更多回合的一方获胜。</p>
+      <WSButton type="button" disabled={pending || Boolean(error)} onClick={() => void request("rematch", undefined, state.matchNumber)}>再来一局</WSButton>
     </WSCard>}
     {state?.status === "closed" && <p role="status">{closedMessages[state.endedReason ?? ""] ?? "房间已关闭。"}</p>}
-    {state && !unavailable && (state.status === "waiting" || state.status === "playing")
+    {state && !unavailable && state.status !== "closed"
       ? <WSButton type="button" disabled={pending} onClick={() => void request("leave")}>离开房间</WSButton>
       : <Link href="/child/battle">返回对战大厅</Link>}
   </section>;

@@ -305,7 +305,7 @@ test("真实 HTTP：对战在服务端判题，提前结算及未实现能力返
   assert.equal(resumed.data.botConfig.level, "normal");
 });
 
-test("真实 HTTP：真人房间双人就绪、固定十回合、服务端验答和胜负结算", async () => {
+test("真实 HTTP：真人房间双人就绪、全题库抽题、十回合结算和原房间再战", async () => {
   const outsider = client();
   expectStatus(await outsider.request("/api/auth", { action: "guest-signup", deviceId: outsider.deviceId }));
   const stageId = "stage-fruit-1";
@@ -342,7 +342,8 @@ test("真实 HTTP：真人房间双人就绪、固定十回合、服务端验答
   assert.equal(started.data.status, "playing");
   expectStatus(await outsider.request(invite, {}), 404);
 
-  const questions = (await db.query("select id, options, correct_index from questions where stage_id = $1 order by id", [stageId])).rows;
+  const questions = (await db.query("select id, options, correct_index from questions")).rows;
+  const seen = new Set<string>();
   const roomId = created.data.id;
   expectStatus(await outsider.request(`${path}/answer`, { roundIndex: 1, optionId: "apple" }), 404);
   expectStatus(await child.request(`${path}/answer`, { roundIndex: 1, optionId: "apple", latencyMs: 1 }), 400);
@@ -351,10 +352,15 @@ test("真实 HTTP：真人房间双人就绪、固定十回合、服务端验答
   assert.equal((await db.query("select count(*)::int as count from duel_answers where room_id=$1", [roomId])).rows[0].count, 0);
 
   for (let roundIndex = 1; roundIndex <= 10; roundIndex++) {
-    const expected = questions[(roundIndex - 1) % questions.length];
+    const [host, guest] = await Promise.all([child.request(`${path}/presence`, {}), secondChild.request(`${path}/presence`, {})]);
+    const expected = questions.find(question => question.id === host.data.question.id);
+    assert.ok(expected);
+    if (roundIndex <= questions.length) {
+      assert.equal(seen.has(expected.id), false);
+      seen.add(expected.id);
+    }
     const correct = FRUIT_OPTIONS.find(option => option.label === expected.options[expected.correct_index])!.id;
     const wrong = FRUIT_OPTIONS.find(option => option.label === expected.options[(expected.correct_index + 1) % expected.options.length])!.id;
-    const [host, guest] = await Promise.all([child.request(`${path}/presence`, {}), secondChild.request(`${path}/presence`, {})]);
     for (const result of [host, guest]) {
       expectStatus(result);
       assert.equal(result.data.roundIndex, roundIndex);
@@ -386,6 +392,62 @@ test("真实 HTTP：真人房间双人就绪、固定十回合、服务端验答
   const saved = await db.query("select player_id, latency_ms, score from duel_answers where room_id=$1", [roomId]);
   assert.equal(saved.rowCount, 19);
   assert.ok(saved.rows.filter(row => row.player_id === childId).every(row => row.latency_ms >= 0 && row.latency_ms < 10000 && row.score >= 100));
+  assert.equal(seen.size, questions.length);
+
+  const rematches = await Promise.all([child, secondChild].map(player => player.request(`${path}/rematch?match=1`, {})));
+  for (const next of rematches) {
+    expectStatus(next);
+    assert.equal(next.data.id, roomId);
+    assert.equal(next.data.matchNumber, 2);
+    assert.equal(next.data.status, "waiting");
+    assert.equal(next.data.host.ready, false);
+    assert.equal(next.data.guest.ready, false);
+    assert.equal(next.data.score, 0);
+    assert.equal(next.data.result, null);
+  }
+  expectStatus(await child.request(`${path}/start`, {}), 409);
+  expectStatus(await child.request(`${path}/ready`, {}));
+  expectStatus(await child.request(`${path}/start`, {}), 409);
+  expectStatus(await secondChild.request(`${path}/ready`, {}));
+  const newMatch = await child.request(`${path}/start`, {});
+  expectStatus(newMatch);
+  assert.equal(newMatch.data.roundIndex, 1);
+  const currentAnswer = { roundIndex: 1, optionId: newMatch.data.question.options[0].id };
+  const stale = await child.request(`${path}/answer?match=1`, currentAnswer);
+  expectStatus(stale, 409);
+  assert.equal(stale.data.error, "DUEL_MATCH_CHANGED");
+  expectStatus(await child.request(`${path}/answer?match=2`, currentAnswer));
+  const history = await db.query("select match_number, count(*)::int as count from duel_answers where room_id=$1 group by match_number order by match_number", [roomId]);
+  assert.deepEqual(history.rows, [{ match_number: 1, count: 19 }, { match_number: 2, count: 1 }]);
+});
+
+test("真实 HTTP：公开大厅只列在线公开房间，并发加入只录取一人", async () => {
+  const visitor = client();
+  expectStatus(await visitor.request("/api/auth", { action: "guest-signup", deviceId: visitor.deviceId }));
+  const root = "/api/battle/duel";
+  const create = async (isPublic: boolean) => {
+    const result = await child.request(root, { stageId: "stage-fruit-1", isPublic });
+    expectStatus(result, 201);
+    return result.data.id;
+  };
+  const open = await create(true);
+  const offline = await create(true);
+  const privateRoom = await create(false);
+  await db.query("update duel_rooms set host_seen_at=clock_timestamp() - interval '46 seconds' where id=$1", [offline]);
+  const listing = await visitor.request(root);
+  expectStatus(listing);
+  assert.deepEqual(listing.data.rooms.map((room: { id: string }) => room.id), [open]);
+  assert.equal(listing.data.rooms[0].canJoin, true);
+  assert.equal("inviteCode" in listing.data.rooms[0], false);
+  expectStatus(await visitor.request(`${root}/${privateRoom}/join-public`, {}), 404);
+  expectStatus(await visitor.request(`${root}/${offline}/join-public`, {}), 409);
+  const joined = await Promise.all([visitor, secondChild].map(player => player.request(`${root}/${open}/join-public`, {})));
+  assert.deepEqual(joined.map(result => result.response.status).sort(), [200, 409]);
+  const occupied = await visitor.request(root);
+  assert.equal(occupied.data.rooms[0].playerCount, 2);
+  assert.equal(occupied.data.rooms[0].canJoin, false);
+  expectStatus(await child.request(`${root}/${open}/leave`, {}));
+  assert.deepEqual((await visitor.request(root)).data.rooms, []);
 });
 
 test("真实 HTTP：真人对战恢复连接、离线关闭、主动离开和等待过期", async () => {
