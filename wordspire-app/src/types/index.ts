@@ -4,6 +4,8 @@
 // 所有实体以 TypeScript interface 形式描述，不包含实现逻辑
 // ================================================================
 
+import type { ActivityAnswer, ActivityFeedback, ActivityKind, PublicActivity } from "@/lib/learning/activity-contract";
+
 // ── 枚举 ──────────────────────────────────────────────────────────
 
 export type UserRole = "child" | "guardian";
@@ -16,7 +18,8 @@ export type QuestionType =
   | "meaning_match"
   | "letter_sound"
   | "cvc"
-  | "blend";
+  | "blend"
+  | ActivityKind;
 
 export type DifficultyLevel = 1 | 2 | 3 | 4 | 5;
 
@@ -156,6 +159,7 @@ export interface Attempt {
   answeredAt: number;
   selectedIndex?: number;
   optionId?: string;
+  activityAnswer?: ActivityAnswer;
   idempotencyKey?: string;
   syncStatus: SyncStatus;
 }
@@ -305,12 +309,19 @@ export interface ChildOverviewDTO {
 
 export interface StageSummaryDTO {
   id: string;
+  unitId?: string;
   title: string;
   order: number;
   pointsReward: number;
   status: StageStatus;
   completedStars: number;
   description: string;
+  passPercent?: number;
+}
+
+export interface LessonReference {
+  title: string;
+  pages: number[];
 }
 
 export interface CourseUnitDTO {
@@ -318,6 +329,7 @@ export interface CourseUnitDTO {
   title: string;
   order: number;
   stages: StageSummaryDTO[];
+  lessons?: LessonReference[];
 }
 
 export interface ChildCourseDTO {
@@ -342,12 +354,14 @@ export interface QuestionDTO {
   translation: string;
   promptAudioUrl: string | null;
   options: QuestionOptionDTO[];
+  activity?: PublicActivity;
 }
 
 export interface LearningSessionDTO {
   id: string;
   stageId: string;
   mode?: LearningMode;
+  passPercent?: number;
   currentIndex: number;
   totalQuestions: number;
   earnedStars: number;
@@ -357,6 +371,8 @@ export interface LearningSessionDTO {
 export interface LearningCompletionDTO {
   stageId: string;
   mode: LearningMode;
+  passed: boolean;
+  passPercent?: number;
   score: number;
   earnedStars: number;
   newWords: number;
@@ -369,7 +385,8 @@ export interface AttemptResultDTO {
   questionId: string;
   targetWord: string;
   translation: string;
-  correctOption: QuestionOptionDTO;
+  correctOption?: QuestionOptionDTO;
+  activityFeedback?: ActivityFeedback;
   earnedStars: number;
   sessionComplete: boolean;
   nextQuestion: QuestionDTO | null;

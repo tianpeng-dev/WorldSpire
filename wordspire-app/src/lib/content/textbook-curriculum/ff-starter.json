@@ -1,0 +1,411 @@
+{
+  "bookKey": "ff-starter",
+  "title": "英语启蒙·家庭与朋友 Starter",
+  "units": [
+    {
+      "title": "见面打招呼",
+      "lessons": [
+        { "title": "听出见面和道别用语", "pages": [5] },
+        { "title": "听名字并开口介绍自己", "pages": [6] },
+        { "title": "认读 Aa 并听出 apple 的首音", "pages": [7] },
+        { "title": "数出一个和两个物品", "pages": [8] },
+        { "title": "认读 Bb 并听出 boy 的首音", "pages": [9] },
+        { "title": "听故事辨认问候者并分角色练习自我介绍", "pages": [10] }
+      ],
+      "terms": [
+        { "word": "hello", "meaning": "你好", "visual": "🙋" },
+        { "word": "goodbye", "meaning": "再见", "visual": "👋" },
+        { "word": "name", "meaning": "名字", "visual": "" },
+        { "word": "apple", "meaning": "苹果", "visual": "🍎" },
+        { "word": "boy", "meaning": "男孩", "visual": "👦" },
+        { "word": "ball", "meaning": "球", "visual": "⚽" },
+        { "word": "one", "meaning": "一", "visual": "1️⃣" },
+        { "word": "two", "meaning": "二", "visual": "2️⃣" }
+      ],
+      "sentences": [
+        { "text": "Hello, I'm Mia.", "meaning": "你好，我是米娅。" },
+        { "text": "My name is Ben.", "meaning": "我叫本。" },
+        { "text": "I see one apple.", "meaning": "我看见一个苹果。" },
+        { "text": "I see two balls.", "meaning": "我看见两个球。" }
+      ],
+      "listening": ["Point to one apple.", "Tap two balls."],
+      "dialogue": [
+        { "line": "Hello! I'm Kit.", "reply": "Hi, Kit!", "distractor": "Two balls!", "followUp": "What's your name?", "followReply": "I'm Mia.", "followDistractor": "An apple." },
+        { "line": "One apple or two?", "reply": "Two, please.", "distractor": "I'm Ben.", "followUp": "Here are two apples.", "followReply": "Thank you!", "followDistractor": "I'm Kit." }
+      ],
+      "story": [
+        { "frames": ["Mia opens the gate.", "Ben says hello.", "Mia waves to Ben."], "question": "谁先开口打招呼？", "answer": "本", "distractor": "米娅", "evidence": 1 },
+        { "frames": ["Kit has a small bag.", "Kit takes two apples.", "The bag is full."], "question": "基特拿了几个苹果？", "answer": "两个", "distractor": "一个", "evidence": 1 }
+      ]
+    },
+    {
+      "title": "给物品找颜色",
+      "lessons": [
+        { "title": "听出并指出常见颜色", "pages": [11] },
+        { "title": "询问物品颜色并用颜色词回答", "pages": [12] },
+        { "title": "认读 Cc 并辨听 cat 和 car 的首音", "pages": [13] },
+        { "title": "按颜色分组并数到四", "pages": [14] },
+        { "title": "认读 Dd 并辨听 dog 和 duck 的首音", "pages": [15] },
+        { "title": "听故事辨认物品颜色并分角色问答", "pages": [16] }
+      ],
+      "terms": [
+        { "word": "red", "meaning": "红色", "visual": "🔴" },
+        { "word": "green", "meaning": "绿色", "visual": "🟢" },
+        { "word": "blue", "meaning": "蓝色", "visual": "🔵" },
+        { "word": "black", "meaning": "黑色", "visual": "⚫" },
+        { "word": "white", "meaning": "白色", "visual": "⚪" },
+        { "word": "yellow", "meaning": "黄色", "visual": "🟡" },
+        { "word": "cat", "meaning": "猫", "visual": "🐱" },
+        { "word": "car", "meaning": "小汽车", "visual": "🚗" },
+        { "word": "dog", "meaning": "狗", "visual": "🐶" },
+        { "word": "duck", "meaning": "鸭子", "visual": "🦆" },
+        { "word": "three", "meaning": "三", "visual": "3️⃣" },
+        { "word": "four", "meaning": "四", "visual": "4️⃣" }
+      ],
+      "sentences": [
+        { "text": "My car is red.", "meaning": "我的小汽车是红色的。" },
+        { "text": "The duck is yellow.", "meaning": "鸭子是黄色的。" },
+        { "text": "I see three blue cars.", "meaning": "我看见三辆蓝色小汽车。" },
+        { "text": "Draw four green dots.", "meaning": "画四个绿色圆点。" },
+        { "text": "My cat is black.", "meaning": "我的猫是黑色的。" },
+        { "text": "The dog is white.", "meaning": "这只狗是白色的。" }
+      ],
+      "listening": ["Tap the red car.", "Point to four ducks."],
+      "dialogue": [
+        { "line": "What colour is my car?", "reply": "It's blue.", "distractor": "It's a duck.", "followUp": "Can I have it, please?", "followReply": "Here you are.", "followDistractor": "Four cats." },
+        { "line": "What colour is this dog?", "reply": "It's yellow.", "distractor": "I'm Kit.", "followUp": "Shall we colour the next dog?", "followReply": "Yes, let's colour it blue.", "followDistractor": "Good night, Mum." }
+      ],
+      "story": [
+        { "frames": ["Ben draws a pond.", "He colours one duck blue.", "Mia draws a boat."], "question": "本把鸭子涂成了什么颜色？", "answer": "蓝色", "distractor": "黄色", "evidence": 1 },
+        { "frames": ["Kit opens the toy box.", "Four red cars roll out.", "Kit gets a green pen."], "question": "滚出来的小汽车有几辆？", "answer": "四辆", "distractor": "三辆", "evidence": 1 }
+      ]
+    },
+    {
+      "title": "认一认书包里的物品",
+      "lessons": [
+        { "title": "听辨桌椅、蜡笔和其他学习用品", "pages": [17] },
+        { "title": "问这是什么并说出一种学习用品", "pages": [18] },
+        { "title": "认读 Ee 并辨听 egg 和 elephant 的首音", "pages": [19] },
+        { "title": "数五件和六件物品并认数字", "pages": [20] },
+        { "title": "认读 Ff 并辨听 fish 和 farm 的首音", "pages": [21] },
+        { "title": "听故事找出学习用品并分角色辨认物品", "pages": [22] }
+      ],
+      "terms": [
+        { "word": "pencil", "meaning": "铅笔", "visual": "✏️" },
+        { "word": "desk", "meaning": "书桌", "visual": "" },
+        { "word": "chair", "meaning": "椅子", "visual": "🪑" },
+        { "word": "crayon", "meaning": "蜡笔", "visual": "" },
+        { "word": "pen", "meaning": "钢笔或圆珠笔", "visual": "🖊️" },
+        { "word": "book", "meaning": "书", "visual": "📘" },
+        { "word": "bag", "meaning": "包", "visual": "🎒" },
+        { "word": "notebook", "meaning": "笔记本", "visual": "📓" },
+        { "word": "egg", "meaning": "蛋", "visual": "🥚" },
+        { "word": "elephant", "meaning": "大象", "visual": "🐘" },
+        { "word": "fish", "meaning": "鱼", "visual": "🐟" },
+        { "word": "five", "meaning": "五", "visual": "5️⃣" },
+        { "word": "six", "meaning": "六", "visual": "6️⃣" }
+      ],
+      "sentences": [
+        { "text": "This is my pencil.", "meaning": "这是我的铅笔。" },
+        { "text": "It's a blue bag.", "meaning": "这是一个蓝色的包。" },
+        { "text": "I have five pens.", "meaning": "我有五支笔。" },
+        { "text": "The crayon is on the desk.", "meaning": "蜡笔在书桌上。" }
+      ],
+      "listening": ["Touch the crayon and the chair.", "Count six notebooks."],
+      "dialogue": [
+        { "line": "What's in your bag?", "reply": "A red notebook.", "distractor": "I'm eight.", "followUp": "Can I see it?", "followReply": "Here it is.", "followDistractor": "Six elephants." },
+        { "line": "What's this by the book?", "reply": "It's a pencil.", "distractor": "It's sunny.", "followUp": "Can I use your pencil?", "followReply": "Yes, here you are.", "followDistractor": "It's my mum." }
+      ],
+      "story": [
+        { "frames": ["Mia looks in her bag.", "Her pencil is on the desk.", "She picks up the pencil."], "question": "米娅的铅笔在哪里？", "answer": "在桌上", "distractor": "在书包里", "evidence": 1 },
+        { "frames": ["Ben opens a small box.", "There are five pens inside.", "He puts the box away."], "question": "盒子里有几支笔？", "answer": "五支", "distractor": "六支", "evidence": 1 }
+      ]
+    },
+    {
+      "title": "猜猜玩具是什么",
+      "lessons": [
+        { "title": "按听到的名称找到对应玩具", "pages": [23] },
+        { "title": "猜测玩具名称并用肯定或否定回答", "pages": [24] },
+        { "title": "认读 Gg 并辨听 girl 和 guitar 的首音", "pages": [25] },
+        { "title": "数七件和八件玩具", "pages": [26] },
+        { "title": "认读 Hh 和 Ii 并把起始音与物品图匹配", "pages": [27] },
+        { "title": "听故事找出对应玩具并演一演猜物问答", "pages": [28] }
+      ],
+      "terms": [
+        { "word": "plane", "meaning": "飞机", "visual": "✈️" },
+        { "word": "puppet", "meaning": "手偶", "visual": "" },
+        { "word": "robot", "meaning": "机器人", "visual": "🤖" },
+        { "word": "balloon", "meaning": "气球", "visual": "🎈" },
+        { "word": "ball", "meaning": "球", "visual": "⚽" },
+        { "word": "doll", "meaning": "玩偶", "visual": "🪆" },
+        { "word": "teddy", "meaning": "泰迪熊", "visual": "🧸" },
+        { "word": "guitar", "meaning": "吉他", "visual": "🎸" },
+        { "word": "horse", "meaning": "马", "visual": "🐴" },
+        { "word": "insect", "meaning": "昆虫", "visual": "🐞" },
+        { "word": "seven", "meaning": "七", "visual": "7️⃣" },
+        { "word": "eight", "meaning": "八", "visual": "8️⃣" }
+      ],
+      "sentences": [
+        { "text": "Is this your teddy?", "meaning": "这是你的泰迪熊吗？" },
+        { "text": "This is a red plane.", "meaning": "这是一架红色的飞机。" },
+        { "text": "My ball is under the chair.", "meaning": "我的球在椅子下面。" },
+        { "text": "I can count eight balloons.", "meaning": "我能数出八个气球。" },
+        { "text": "The puppet sits by the robot.", "meaning": "手偶坐在机器人旁边。" }
+      ],
+      "listening": ["Touch letters H and I.", "Point to seven planes."],
+      "dialogue": [
+        { "line": "Is it a ball?", "reply": "No, it's a teddy.", "distractor": "I'm six.", "followUp": "Is the teddy yours?", "followReply": "Yes, it is.", "followDistractor": "I'm cold." },
+        { "line": "Is this a toy horse?", "reply": "Yes, it is.", "distractor": "Two apples, please.", "followUp": "What colour is it?", "followReply": "It's brown.", "followDistractor": "Hello, Kit." }
+      ],
+      "story": [
+        { "frames": ["Mia hears a bump.", "Her ball rolls out.", "Her plane stays in the box."], "question": "哪件玩具滚出来了？", "answer": "球", "distractor": "玩具飞机", "evidence": 1 },
+        { "frames": ["Kit has a green shelf.", "He puts eight teddies on it.", "One teddy has a blue hat."], "question": "基特往架子上放了几只泰迪熊？", "answer": "八只", "distractor": "七只", "evidence": 1 }
+      ]
+    },
+    {
+      "title": "介绍家里的人",
+      "lessons": [
+        { "title": "听辨常见家人称呼并匹配人物", "pages": [33] },
+        { "title": "用一句英语介绍一位家人", "pages": [34] },
+        { "title": "认读 Jj 并辨听 jug 和 juice 的首音", "pages": [35] },
+        { "title": "数九件和十件物品", "pages": [36] },
+        { "title": "认读 Kk 和 Ll 并用 key 和 lion 练习首音", "pages": [37] },
+        { "title": "听故事辨认家人并分角色做介绍", "pages": [38] }
+      ],
+      "terms": [
+        { "word": "mum", "meaning": "妈妈", "visual": "👩" },
+        { "word": "dad", "meaning": "爸爸", "visual": "👨" },
+        { "word": "brother", "meaning": "哥哥或弟弟", "visual": "👦" },
+        { "word": "sister", "meaning": "姐姐或妹妹", "visual": "👧" },
+        { "word": "grandma", "meaning": "奶奶或外婆", "visual": "👵" },
+        { "word": "grandpa", "meaning": "爷爷或外公", "visual": "👴" },
+        { "word": "juice", "meaning": "果汁", "visual": "🧃" },
+        { "word": "key", "meaning": "钥匙", "visual": "🔑" },
+        { "word": "lion", "meaning": "狮子", "visual": "🦁" },
+        { "word": "nine", "meaning": "九", "visual": "9️⃣" },
+        { "word": "ten", "meaning": "十", "visual": "🔟" }
+      ],
+      "sentences": [
+        { "text": "Meet my sister, Ada.", "meaning": "来认识一下我的姐姐艾达。" },
+        { "text": "This is my grandpa Leo.", "meaning": "这是我的爷爷利奥。" },
+        { "text": "My dad has a key.", "meaning": "我的爸爸有一把钥匙。" },
+        { "text": "Mum pours ten cups of juice.", "meaning": "妈妈倒了十杯果汁。" }
+      ],
+      "listening": ["Point to Dad in the photo.", "Count nine keys."],
+      "dialogue": [
+        { "line": "Who's next to you?", "reply": "This is my brother, Kit.", "distractor": "It's a lion.", "followUp": "Hello, Kit!", "followReply": "Hi!", "followDistractor": "Nine keys." },
+        { "line": "Who is in this photo?", "reply": "That's my grandma.", "distractor": "Ten cups, please.", "followUp": "Is that your grandpa too?", "followReply": "Yes, it is.", "followDistractor": "It's sunny." }
+      ],
+      "story": [
+        { "frames": ["Kit finds a family photo.", "His sister is by the tree.", "His dad is by the car."], "question": "谁在树旁边？", "answer": "基特的姐姐", "distractor": "基特的爸爸", "evidence": 1 },
+        { "frames": ["Mia gets two cups.", "Grandma brings some juice.", "Mia gives Grandma a cup."], "question": "谁拿来了果汁？", "answer": "奶奶", "distractor": "米娅", "evidence": 1 }
+      ]
+    },
+    {
+      "title": "用英语说出感受",
+      "lessons": [
+        { "title": "把表情和冷热等感受配对", "pages": [39] },
+        { "title": "用 he 和 she 描述人物的感受", "pages": [40] },
+        { "title": "认读 Mm 并从图词中辨听 mango 的首音", "pages": [41] },
+        { "title": "联系数字和数量，数到十二", "pages": [42] },
+        { "title": "用 nose 和 octopus 练习 Nn 和 Oo 的首音", "pages": [43] },
+        { "title": "听故事找出人物的感受并演一演", "pages": [44] }
+      ],
+      "terms": [
+        { "word": "happy", "meaning": "开心的", "visual": "😊" },
+        { "word": "sad", "meaning": "难过的", "visual": "😢" },
+        { "word": "hungry", "meaning": "饿的", "visual": "" },
+        { "word": "thirsty", "meaning": "口渴的", "visual": "" },
+        { "word": "hot", "meaning": "热的", "visual": "🥵" },
+        { "word": "cold", "meaning": "冷的", "visual": "🥶" },
+        { "word": "mango", "meaning": "芒果", "visual": "🥭" },
+        { "word": "nose", "meaning": "鼻子", "visual": "👃" },
+        { "word": "octopus", "meaning": "章鱼", "visual": "🐙" },
+        { "word": "eleven", "meaning": "十一", "visual": "" },
+        { "word": "twelve", "meaning": "十二", "visual": "" }
+      ],
+      "sentences": [
+        { "text": "He's cold by the door.", "meaning": "他在门边觉得冷。" },
+        { "text": "She's happy with her kite.", "meaning": "她拿着风筝很开心。" },
+        { "text": "Ben feels hot today.", "meaning": "本今天觉得热。" },
+        { "text": "I can count twelve mangoes.", "meaning": "我能数出十二个芒果。" },
+        { "text": "She's thirsty after the game.", "meaning": "她玩完游戏觉得口渴。" }
+      ],
+      "listening": ["Tap the sad face.", "Point to eleven mangoes."],
+      "dialogue": [
+        { "line": "How is Ada?", "reply": "She's cold.", "distractor": "She's a pen.", "followUp": "Can she have my scarf?", "followReply": "Yes, please.", "followDistractor": "It's a mango." },
+        { "line": "Look at Ben. Is he sad?", "reply": "No, he's happy.", "distractor": "It's on the desk.", "followUp": "Shall we play with him?", "followReply": "Yes, let's play.", "followDistractor": "Eleven." }
+      ],
+      "story": [
+        { "frames": ["Kit waits for the bus.", "His hands feel cold.", "He puts on his gloves."], "question": "基特的手怎么了？", "answer": "觉得冷", "distractor": "觉得热", "evidence": 1 },
+        { "frames": ["Ada looks for her kite.", "Mia finds it on a bench.", "Ada smiles. She's happy."], "question": "找到风筝后，艾达感觉怎样？", "answer": "开心", "distractor": "难过", "evidence": 2 }
+      ]
+    },
+    {
+      "title": "数数动物园里的伙伴",
+      "lessons": [
+        { "title": "听辨动物名称并找到对应的动物", "pages": [45] },
+        { "title": "询问一组动物的名称并用复数回答", "pages": [46] },
+        { "title": "认读 Pp 并用 panda 和 pen 练习首音", "pages": [47] },
+        { "title": "数十三只和十四只动物并辨认数字", "pages": [48] },
+        { "title": "认读 Qq 和 Rr 并用 queen 和 rainbow 练习首音", "pages": [49] },
+        { "title": "听故事认出一组动物并进行复数问答", "pages": [50] }
+      ],
+      "terms": [
+        { "word": "bear", "meaning": "熊", "visual": "🐻" },
+        { "word": "bird", "meaning": "鸟", "visual": "🐦" },
+        { "word": "hippo", "meaning": "河马", "visual": "🦛" },
+        { "word": "crocodile", "meaning": "鳄鱼", "visual": "🐊" },
+        { "word": "tiger", "meaning": "老虎", "visual": "🐅" },
+        { "word": "monkey", "meaning": "猴子", "visual": "🐒" },
+        { "word": "elephant", "meaning": "大象", "visual": "🐘" },
+        { "word": "panda", "meaning": "熊猫", "visual": "🐼" },
+        { "word": "queen", "meaning": "女王", "visual": "👑" },
+        { "word": "rainbow", "meaning": "彩虹", "visual": "🌈" },
+        { "word": "thirteen", "meaning": "十三", "visual": "" },
+        { "word": "fourteen", "meaning": "十四", "visual": "" }
+      ],
+      "sentences": [
+        { "text": "Those are two hippos.", "meaning": "那是两只河马。" },
+        { "text": "The tigers sit by a log.", "meaning": "老虎坐在木头旁边。" },
+        { "text": "I can see thirteen birds.", "meaning": "我能看见十三只鸟。" },
+        { "text": "The bears are by the tree.", "meaning": "熊在树旁边。" }
+      ],
+      "listening": ["Point to the bears.", "Count fourteen birds."],
+      "dialogue": [
+        { "line": "What are those by the tree?", "reply": "They're pandas.", "distractor": "I'm new here.", "followUp": "How many can you see?", "followReply": "Two pandas.", "followDistractor": "At the park." },
+        { "line": "What are they in the water?", "reply": "They're ducks.", "distractor": "It's a sock.", "followUp": "Can you count the ducks?", "followReply": "Yes. I see four.", "followDistractor": "I'm hot." }
+      ],
+      "story": [
+        { "frames": ["Ben looks up.", "Two birds sit on a branch.", "A monkey sits below them."], "question": "哪种动物有两只？", "answer": "鸟", "distractor": "猴子", "evidence": 1 },
+        { "frames": ["Kit waits by a pond.", "Fourteen ducks swim past.", "He waves at the last duck."], "question": "游过来的鸭子有几只？", "answer": "十四只", "distractor": "十三只", "evidence": 1 }
+      ]
+    },
+    {
+      "title": "认识不同职业",
+      "lessons": [
+        { "title": "把学生、老师和其他工作人物的名称与图配对", "pages": [55] },
+        { "title": "询问一组人的职业并作肯定或否定回答", "pages": [56] },
+        { "title": "认读 Ss 并辨听 sofa 和 sock 的首音", "pages": [57] },
+        { "title": "认读十五和十六并数物品", "pages": [58] },
+        { "title": "认读 Tt 和 Uu 并把字母和示例图匹配", "pages": [59] },
+        { "title": "听故事找出人物职业并分角色问答", "pages": [60] }
+      ],
+      "terms": [
+        { "word": "teacher", "meaning": "老师", "visual": "🧑‍🏫" },
+        { "word": "pupil", "meaning": "学生", "visual": "" },
+        { "word": "waiter", "meaning": "餐厅服务员", "visual": "" },
+        { "word": "vet", "meaning": "兽医", "visual": "" },
+        { "word": "builder", "meaning": "建筑工人", "visual": "👷" },
+        { "word": "doctor", "meaning": "医生", "visual": "🧑‍⚕️" },
+        { "word": "pilot", "meaning": "飞行员", "visual": "🧑‍✈️" },
+        { "word": "firefighter", "meaning": "消防员", "visual": "🧑‍🚒" },
+        { "word": "sofa", "meaning": "沙发", "visual": "🛋️" },
+        { "word": "turtle", "meaning": "龟", "visual": "🐢" },
+        { "word": "umbrella", "meaning": "雨伞", "visual": "☂️" },
+        { "word": "fifteen", "meaning": "十五", "visual": "" },
+        { "word": "sixteen", "meaning": "十六", "visual": "" }
+      ],
+      "sentences": [
+        { "text": "Are those two people doctors?", "meaning": "那两个人是医生吗？" },
+        { "text": "No, they are vets.", "meaning": "不，他们是兽医。" },
+        { "text": "Our teacher has a red umbrella.", "meaning": "我们的老师有一把红雨伞。" },
+        { "text": "The pilot draws sixteen stars.", "meaning": "飞行员画了十六颗星星。" }
+      ],
+      "listening": ["Point to the vet.", "Count fifteen turtles."],
+      "dialogue": [
+        { "line": "Are those people teachers?", "reply": "Yes, they are.", "distractor": "It's under the sofa.", "followUp": "Where do they work?", "followReply": "At our school.", "followDistractor": "They're blue." },
+        { "line": "Are they firefighters?", "reply": "No, they're pilots.", "distractor": "I have two socks.", "followUp": "What do they fly?", "followReply": "They fly planes.", "followDistractor": "Sixteen bananas." }
+      ],
+      "story": [
+        { "frames": ["Ben sees two people.", "His mum says they're doctors.", "They wave to Ben."], "question": "妈妈说那两个人是什么职业？", "answer": "医生", "distractor": "老师", "evidence": 1 },
+        { "frames": ["A teacher looks for her bag.", "Her bag is by the sofa.", "Mia brings her the bag."], "question": "老师的包在哪里？", "answer": "沙发旁边", "distractor": "门外", "evidence": 1 }
+      ]
+    },
+    {
+      "title": "说说自己有什么衣服",
+      "lessons": [
+        { "title": "听辨并指出常见衣服", "pages": [61] },
+        { "title": "用 I've got 介绍自己有的衣服", "pages": [62] },
+        { "title": "认读 Vv 并辨听 violin 和 vase 的首音", "pages": [63] },
+        { "title": "认读十七和十八，数出相应数量", "pages": [64] },
+        { "title": "认读 Ww 和 Xx 并比较 wall 首音与 fox 尾音", "pages": [65] },
+        { "title": "听故事找出不同人物的衣物并练习介绍", "pages": [66] }
+      ],
+      "terms": [
+        { "word": "shirt", "meaning": "衬衫", "visual": "👔" },
+        { "word": "jumper", "meaning": "套头毛衣", "visual": "" },
+        { "word": "jacket", "meaning": "夹克", "visual": "🧥" },
+        { "word": "hat", "meaning": "帽子", "visual": "🧢" },
+        { "word": "belt", "meaning": "腰带", "visual": "" },
+        { "word": "dress", "meaning": "连衣裙", "visual": "👗" },
+        { "word": "skirt", "meaning": "短裙", "visual": "" },
+        { "word": "trousers", "meaning": "长裤", "visual": "👖" },
+        { "word": "sock", "meaning": "一只袜子", "visual": "🧦" },
+        { "word": "violin", "meaning": "小提琴", "visual": "🎻" },
+        { "word": "wall", "meaning": "墙", "visual": "🧱" },
+        { "word": "box", "meaning": "盒子", "visual": "📦" },
+        { "word": "fox", "meaning": "狐狸", "visual": "🦊" },
+        { "word": "seventeen", "meaning": "十七", "visual": "" },
+        { "word": "eighteen", "meaning": "十八", "visual": "" }
+      ],
+      "sentences": [
+        { "text": "I've got a green jacket.", "meaning": "我有一件绿色的夹克。" },
+        { "text": "I've got two white socks.", "meaning": "我有两只白袜子。" },
+        { "text": "My shirt is in the box.", "meaning": "我的衬衫在盒子里。" },
+        { "text": "Count eighteen shirts with me.", "meaning": "和我一起数十八件衬衫。" }
+      ],
+      "listening": ["Pick up the jacket.", "Touch the letter X."],
+      "dialogue": [
+        { "line": "What have you got in your bag?", "reply": "I've got a red dress.", "distractor": "The fox is hungry.", "followUp": "Can you show me the dress?", "followReply": "Yes. Here it is.", "followDistractor": "Eighteen, please." },
+        { "line": "What have you got for the show?", "reply": "I've got a blue shirt.", "distractor": "They're doctors.", "followUp": "Have you got shoes, too?", "followReply": "Yes, I have.", "followDistractor": "I'm behind you." }
+      ],
+      "story": [
+        { "frames": ["Ada and Mia get dressed.", "Ada puts on a red skirt.", "Mia puts on a yellow dress."], "question": "谁穿上了红色短裙？", "answer": "艾达", "distractor": "米娅", "evidence": 1 },
+        { "frames": ["Kit finds one sock.", "He wants to put on both socks.", "The other sock is in a box."], "question": "基特接下来最可能去哪里找袜子？", "answer": "盒子里", "distractor": "墙上", "evidence": 2 }
+      ]
+    },
+    {
+      "title": "说说喜欢的食物",
+      "lessons": [
+        { "title": "听辨常见食物和饮品名称", "pages": [67] },
+        { "title": "说出自己喜欢和不喜欢的食物", "pages": [68] },
+        { "title": "认读 Yy 并辨听 yogurt 和 yo-yo 的首音", "pages": [69] },
+        { "title": "认读十九和二十，数出相应数量", "pages": [70] },
+        { "title": "认读 Zz 并辨听 zebra 和 zoo 的首音", "pages": [71] },
+        { "title": "听故事分辨人物的食物喜好并分角色表达", "pages": [72] }
+      ],
+      "terms": [
+        { "word": "plum", "meaning": "李子", "visual": "" },
+        { "word": "raisin", "meaning": "葡萄干", "visual": "" },
+        { "word": "crisps", "meaning": "薯片", "visual": "" },
+        { "word": "cake", "meaning": "蛋糕", "visual": "🍰" },
+        { "word": "milkshake", "meaning": "奶昔", "visual": "🥤" },
+        { "word": "juice", "meaning": "果汁", "visual": "🧃" },
+        { "word": "banana", "meaning": "香蕉", "visual": "🍌" },
+        { "word": "yogurt", "meaning": "酸奶", "visual": "" },
+        { "word": "yo-yo", "meaning": "悠悠球", "visual": "🪀" },
+        { "word": "zebra", "meaning": "斑马", "visual": "🦓" },
+        { "word": "zoo", "meaning": "动物园", "visual": "" },
+        { "word": "nineteen", "meaning": "十九", "visual": "" },
+        { "word": "twenty", "meaning": "二十", "visual": "" }
+      ],
+      "sentences": [
+        { "text": "I like cold yogurt.", "meaning": "我喜欢凉酸奶。" },
+        { "text": "I don't like banana juice.", "meaning": "我不喜欢香蕉汁。" },
+        { "text": "Ada likes small plums.", "meaning": "艾达喜欢小李子。" },
+        { "text": "There are twenty raisins here.", "meaning": "这里有二十颗葡萄干。" },
+        { "text": "I want a small milkshake.", "meaning": "我想要一小杯奶昔。" }
+      ],
+      "listening": ["Point to the yogurt and the plums.", "Count nineteen raisins."],
+      "dialogue": [
+        { "line": "Do you like this yogurt?", "reply": "Yes, I like it.", "distractor": "It's eight o'clock.", "followUp": "Would you like a little more?", "followReply": "Yes, please.", "followDistractor": "She's a pilot." },
+        { "line": "Do you like this banana juice?", "reply": "No, I don't like it.", "distractor": "This is my sister.", "followUp": "What would you like?", "followReply": "Water, please.", "followDistractor": "It's my yo-yo." }
+      ],
+      "story": [
+        { "frames": ["Ada opens her lunch box.", "She eats a plum first.", "She saves her yogurt for later."], "question": "艾达先吃了什么？", "answer": "李子", "distractor": "酸奶", "evidence": 1 },
+        { "frames": ["Kit offers Mia some juice.", "Mia asks for water.", "Kit brings her a cup."], "question": "米娅想喝什么？", "answer": "水", "distractor": "果汁", "evidence": 1 }
+      ]
+    }
+  ]
+}

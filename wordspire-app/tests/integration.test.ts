@@ -10,8 +10,11 @@ import { readMigrationFiles } from "drizzle-orm/migrator";
 import SwaggerParser from "@apidevtools/swagger-parser";
 import { migrateDatabase } from "../src/lib/db/migrations";
 import { seedContent } from "../src/lib/content/service";
+import { installTextbookCurriculum } from "../src/lib/content/install-textbook-curriculum";
+import type { CompiledQuestion, CompiledStage } from "../src/lib/content/textbook-curriculum";
+import { loadTextbookCurricula } from "../scripts/textbooks/load-curriculum";
 import { signSessionValue } from "../src/lib/auth/session-codec";
-import { FRUIT_OPTIONS } from "../src/lib/child/seed";
+import { COURSE_SEED, FRUIT_OPTIONS, QUESTION_SEED, STAGE_SEED, getCorrectIndex, getOptionsForQuestion } from "../src/lib/child/seed";
 import * as schema from "../src/lib/db/schema";
 
 const base = process.env.TEST_BASE_URL!;
@@ -49,6 +52,22 @@ async function correctAnswer(sessionId: string) {
   return { questionId: question.id, optionId: FRUIT_OPTIONS.find(option => option.label === question.options[question.correct_index])!.id,
     latencyMs: 1000, idempotencyKey: `${sessionId}:${question.id}:test` };
 }
+
+async function seedLegacyContent(legacy: Pool) {
+  await legacy.query("insert into courses(id,kind,title,unit_ids) values ($1,$2,$3,$4)",
+    [COURSE_SEED.id, COURSE_SEED.kind, COURSE_SEED.title, JSON.stringify([COURSE_SEED.unitId])]);
+  await legacy.query("insert into units(id,course_id,title,\"order\",stage_ids) values ($1,$2,$3,1,$4)",
+    [COURSE_SEED.unitId, COURSE_SEED.id, COURSE_SEED.title, JSON.stringify(STAGE_SEED.map(stage => stage.id))]);
+  for (const stage of STAGE_SEED) {
+    await legacy.query("insert into stages(id,unit_id,title,\"order\",points_reward) values ($1,$2,$3,$4,$5)",
+      [stage.id, COURSE_SEED.unitId, stage.title, stage.order, stage.pointsReward]);
+  }
+  for (const question of QUESTION_SEED) {
+    await legacy.query("insert into questions(id,stage_id,type,difficulty,target_word,options,correct_index) values ($1,$2,$3,1,$4,$5,$6)",
+      [question.id, question.stageId, question.type, question.targetWord, JSON.stringify(getOptionsForQuestion(question).map(item => item.label)),
+        getCorrectIndex(question)]);
+  }
+}
 function expectStatus(result: { response: Response; data: unknown }, status = 200) {
   assert.equal(result.response.status, status, JSON.stringify(result.data));
 }
@@ -67,7 +86,7 @@ test("真实数据库：已有数据升级保留用户、档案、学习记录�
   const legacy = new Pool({ connectionString: process.env.TEST_LEGACY_DATABASE_URL, options: "-c timezone=UTC" });
   try {
     await legacy.query(await readFile("drizzle/0000_wordspire_base.sql", "utf8"));
-    await drizzle(legacy, { schema }).transaction(seedContent);
+    await seedLegacyContent(legacy);
     await legacy.query("insert into users(id,role,nickname) values ('legacy-user','child','旧账号')");
     await legacy.query("insert into child_profiles(id,user_id,age,grade) values ('legacy-child','legacy-user',7,'一年级')");
     await legacy.query("insert into star_wallets(id,child_profile_id,balance,total_earned) values ('legacy-wallet','legacy-child',8,8)");
@@ -633,3 +652,120 @@ test("真实 HTTP：老账号可学习新课程，跨单元解锁和复习结算
   assert.deepEqual(await progress(), beforeProgress);
   assert.deepEqual(await wallet(), beforeWallet);
 });
+
+test("真实课程验收：三册全册闯关、四种交互、复习与能力报告", { timeout: 180000 }, async () => {
+  const packs = await loadTextbookCurricula();
+  const content = drizzle(db, { schema });
+  const receipts = [];
+  for (const book of packs) {
+    const first = await content.transaction(tx => installTextbookCurriculum(tx, book));
+    const repeat = await content.transaction(tx => installTextbookCurriculum(tx, book));
+    assert.deepEqual(repeat, first);
+    receipts.push(first);
+  }
+  assert.equal(receipts.filter(receipt => receipt.courseId.startsWith("pep")).reduce((sum, item) => sum + item.stages, 0), 96);
+  assert.equal(receipts.find(item => item.courseId === "ff-starter")?.stages, 60);
+
+  const publicKinds = new Set<string>();
+  const curriculumIds = packs.map(pack => pack.id);
+  const staged = await db.query("select count(*)::int as count from stages s join units u on u.id=s.unit_id where u.course_id=any($1)", [curriculumIds]);
+  assert.equal(staged.rows[0].count, receipts.reduce((sum, item) => sum + item.stages, 0));
+
+  const runStage = async (learner: ReturnType<typeof client>, stage: CompiledStage, review: boolean, options?: { assisted?: boolean; fail?: boolean; replay?: boolean }) => {
+    const started = await learner.request("/api/learning/sessions", { stageId: stage.id, mode: review ? "review" : "learn" });
+    expectStatus(started, 201);
+    const exercises = review ? stage.review : stage.questions;
+    const sessionId = started.data.session.id;
+    assert.equal(started.data.session.totalQuestions, exercises.length);
+    let current = started.data.session.question;
+    for (const [index, question] of exercises.entries()) {
+      assert.equal(current.id, question.id);
+      if (question.activity) {
+        publicKinds.add(current.activity.kind);
+        assert.deepEqual(current.activity, JSON.parse(JSON.stringify(question.activity.view)));
+        assert.equal("answers" in current.activity, false);
+        assert.equal(current.options.length, 0);
+      }
+      const response = questionBody(question, sessionId, options);
+      const endpoint = "/api/learning/sessions/" + sessionId + "/attempts";
+      const answer = await learner.request(endpoint, response);
+      expectStatus(answer);
+      assert.equal(answer.data.correct, !options?.fail, question.id);
+      if (question.activity) {
+        assert.equal(answer.data.activityFeedback.correctSteps.every(Boolean), !options?.fail);
+        if (question.type === "listen_dispatch") assert.equal(answer.data.activityFeedback.usedTranscript, options?.assisted === true);
+      }
+      if (index === 0 && options?.replay) {
+        const replayed = await learner.request(endpoint, response);
+        expectStatus(replayed);
+        assert.deepEqual(replayed.data, answer.data);
+        expectStatus(await learner.request(endpoint, { ...response, latencyMs: 2001 }), 409);
+      }
+      assert.equal(answer.data.sessionComplete, index === exercises.length - 1);
+      current = answer.data.nextQuestion;
+    }
+    const path = "/api/learning/sessions/" + sessionId + "/complete";
+    const result = await learner.request(path, {});
+    expectStatus(result);
+    assert.equal(result.data.score, options?.fail ? 0 : 100);
+    assert.equal(result.data.passed, !options?.fail);
+    assert.equal(result.data.earnedStars, review || options?.fail ? 0 : 5);
+    if (options?.replay) {
+      const again = await learner.request(path, {});
+      expectStatus(again);
+      assert.deepEqual(again.data, result.data);
+    }
+  };
+
+  await Promise.all(packs.map(async book => {
+    const learner = client();
+    const childInfo = await learner.request("/api/auth", { action: "guest-signup", age: book.starter ? 5 : 8 });
+    expectStatus(childInfo);
+    const path = book.units.flatMap(unit => unit.stages);
+    expectStatus(await learner.request("/api/learning/sessions", { stageId: path[1].id }), 409);
+    expectStatus(await learner.request("/api/battle", { action: "create-ai", stageId: path[0].id }), 409);
+    const courses = await learner.request("/api/child/courses");
+    expectStatus(courses);
+    const selected = courses.data.courses.find((value: { id: string }) => value.id === book.id);
+    assert.deepEqual(selected.units.map((unit: { lessons: unknown }) => unit.lessons), book.units.map(unit => unit.lessons));
+    if (book.starter) {
+      await runStage(learner, path[0], false, { fail: true, replay: true });
+      expectStatus(await learner.request("/api/learning/sessions", { stageId: path[1].id }), 409);
+    }
+    for (const [index, stage] of path.entries()) {
+      await runStage(learner, stage, false, index === 0 ? { replay: true } : undefined);
+      await runStage(learner, stage, true, index === 0 ? { assisted: book.starter } : undefined);
+    }
+    const overview = await learner.request("/api/child/overview");
+    expectStatus(overview);
+    assert.equal(overview.data.overview.wallet.balance, path.length * 5);
+    const report = await learner.request("/api/report");
+    expectStatus(report);
+    assert.equal(report.data.report.abilities.length, 4);
+    const listening = report.data.report.abilityStats.find((item: { key: string }) => item.key === "listen_dispatch");
+    assert.equal(listening.assistedAttemptCount, book.starter ? path[0].review.length : 0);
+    assert.equal(listening.assistedCorrectCount, listening.assistedAttemptCount);
+    assert.ok(listening.independentAttemptCount > 0);
+  }));
+
+  assert.deepEqual([...publicKinds].sort(), ["dialogue_partner", "listen_dispatch", "sentence_repair", "storybook_clues"]);
+  process.stdout.write("三册教材验收 " + JSON.stringify(receipts) + "\n");
+});
+
+function questionBody(question: CompiledQuestion, sessionId: string, options?: { assisted?: boolean; fail?: boolean }) {
+  const common = { questionId: question.id, latencyMs: 2000, idempotencyKey: sessionId + ":" + question.id };
+  if (question.activity) {
+    const view = question.activity.view;
+    const selections = [...question.activity.answers[0]];
+    if (options?.fail) {
+      assert.equal(view.kind, "listen_dispatch");
+      selections[0] = view.choices.find(choice => !selections.includes(choice.id))!.id;
+    }
+    const activityAnswer = view.kind === "listen_dispatch"
+      ? { selections, replayCount: 1, usedTranscript: options?.assisted === true }
+      : { selections };
+    return { ...common, activityAnswer };
+  }
+  const label = question.options[question.correctIndex];
+  return { ...common, optionId: FRUIT_OPTIONS.find(option => option.label === label)?.id ?? label.toLowerCase() };
+}

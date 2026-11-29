@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { learningModeSchema } from "./contracts";
+import { activityAnswerSchema } from "@/lib/learning/activity-contract";
 export const syncItemSchema = z.object({
   id: z.string().min(1).max(256), childProfileId: z.string().min(1).max(21), entity: z.string().min(1).max(48),
   entityId: z.string().min(1).max(160), op: z.enum(["insert", "update"]), version: z.number().int().positive().max(2147483647),
@@ -18,7 +19,8 @@ const time = z.number().int().nonnegative();
 export const sessionDownlinkSchema = z.object({ stageId: z.string(), mode: learningModeSchema.optional(), startedAt: time, endedAt: time.nullable(),
   durationSec: z.number().int().nonnegative(), currentIndex: z.number().int().nonnegative(), totalQuestions: z.number().int().nonnegative(), earnedStars: z.number().int().nonnegative() });
 export const attemptDownlinkSchema = z.object({ sessionId: z.string(), questionId: z.string(), correct: z.boolean(), latencyMs: z.number().int().nonnegative(),
-  answeredAt: time, selectedIndex: z.number().int().nonnegative(), optionId: z.string().optional(), idempotencyKey: z.string().optional() });
+  answeredAt: time, selectedIndex: z.number().int().nonnegative(), optionId: z.string().optional(), activityAnswer: activityAnswerSchema.optional(),
+  idempotencyKey: z.string().optional() });
 export const proficiencyDownlinkSchema = z.object({ targetWord: z.string(), p: z.number().min(0).max(1), attempts: z.number().int().nonnegative(), lastSeenAt: time });
 export const progressDownlinkSchema = z.object({ stageId: z.string(), status: z.enum(["locked", "unlocked", "in_progress", "completed"]),
   completedStars: z.number().int().nonnegative(), updatedAt: time });

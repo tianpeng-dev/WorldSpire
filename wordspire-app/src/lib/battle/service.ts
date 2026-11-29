@@ -1,4 +1,4 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNull } from "drizzle-orm";
 import { db, type Transaction, type DatabaseExecutor } from "@/lib/db";
 import { attempts, battles, battleRounds, childProfiles, leaderboardEntries, stages, users } from "@/lib/db/schema";
 import { newId } from "@/lib/utils";
@@ -14,6 +14,7 @@ export async function createAiBattle(params: { childProfileId: string; stageId: 
   return childTransaction(params.childProfileId, async tx => {
     const stage = (await tx.select().from(stages).where(eq(stages.id, params.stageId)))[0];
     if (!stage) throw new AppError("STAGE_NOT_FOUND", 404);
+    if (stage.questionIds !== null) throw new AppError("STAGE_NOT_IN_BATTLE_POOL", 409);
     if (!(await getStageQuestions(stage.id, tx)).length) throw new AppError("STAGE_EMPTY", 409);
     const previous = (await tx.select().from(battles).where(and(eq(battles.childProfileId, params.childProfileId), eq(battles.stageId, stage.id), eq(battles.mode, "ai"), eq(battles.status, "in_progress"))).limit(1))[0];
     const battleId = previous?.id ?? newId();
@@ -109,7 +110,7 @@ async function recentAccuracy(childProfileId: string, executor: DatabaseExecutor
   return rows.length ? rows.filter(row => row.correct).length / rows.length : null;
 }
 export async function getBattleLobby(childProfileId: string) {
-  const stage = (await db.select().from(stages).orderBy(asc(stages.order)).limit(1))[0];
+  const stage = (await db.select().from(stages).where(isNull(stages.questionIds)).orderBy(asc(stages.order), asc(stages.id)).limit(1))[0];
   const challenge = (await db.select({ battle: battles, stage: stages }).from(battles).innerJoin(stages, eq(stages.id, battles.stageId))
     .where(and(eq(battles.childProfileId, childProfileId), eq(battles.mode, "parent_async"), eq(battles.status, "invited"))).orderBy(desc(battles.baseDate)).limit(1))[0];
   return { childAccuracy: await recentAccuracy(childProfileId), aiStageId: stage?.id ?? null, parentChallenge: challenge ? {

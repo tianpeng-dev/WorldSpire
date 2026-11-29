@@ -11,15 +11,19 @@ import { AppError } from "../http/errors";
 import type { Transaction } from "./index";
 import { getLatestSyncChange } from "./sync-records";
 import { decideSyncVersion } from "./sync-policy";
-import { learningModeSchema } from "../http/contracts";
+import { attemptFields, learningModeSchema, learningOptionSchema } from "../http/contracts";
+import { activityAnswerSchema } from "../learning/activity-contract";
 
 import { syncSchema } from "../http/sync-contracts";
 export { syncSchema } from "../http/sync-contracts";
 const eventTime = z.number().int().nonnegative().refine(value => value <= Date.now() + 300000, "时间超出允许范围");
 const sessionPayload = z.object({ stageId: z.string().min(1).max(21), mode: learningModeSchema.optional(),
   startedAt: eventTime.optional(), endedAt: eventTime.nullable().optional() });
-const attemptPayload = z.object({ sessionId: z.string().min(1).max(21), questionId: z.string().min(1).max(21), optionId: z.string().min(1).max(128),
-  latencyMs: z.number().int().min(0).max(120000), idempotencyKey: z.string().min(8).max(160).optional() });
+const queuedAttemptFields = attemptFields.extend({ sessionId: z.string().min(1).max(21), idempotencyKey: z.string().min(8).max(160).optional() });
+const attemptPayload = z.union([
+  queuedAttemptFields.extend({ optionId: learningOptionSchema, activityAnswer: z.never().optional() }),
+  queuedAttemptFields.extend({ activityAnswer: activityAnswerSchema, optionId: z.never().optional() }),
+]);
 
 export async function mergeSync(input: SyncRequest): Promise<SyncResponse> {
   const req = syncSchema.parse(input);

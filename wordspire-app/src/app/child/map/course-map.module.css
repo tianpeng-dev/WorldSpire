@@ -370,3 +370,31 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.lessons {
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--ws-border);
+  border-radius: var(--ws-radius-medium);
+  background: var(--ws-card);
+}
+
+.lessons summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  color: var(--ws-primary);
+  font-weight: 700;
+}
+
+.lessons ol {
+  padding: 0 0 0.65rem 1.5rem;
+  list-style: decimal;
+}
+
+.lessons li {
+  margin-top: 0.4rem;
+}
+
+.lessons small {
+  display: block;
+  color: var(--ws-muted-foreground);
+}

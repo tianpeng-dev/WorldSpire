@@ -1,0 +1,270 @@
+{
+  "bookKey": "pep3a",
+  "title": "人教版英语（精通）三年级上册",
+  "units": [
+    {
+      "title": "在校园里打招呼",
+      "lessons": [
+        { "title": "初次见面时问名字并介绍自己", "pages": [10, 11] },
+        { "title": "按时段问候并听懂起立、坐下指令", "pages": [12, 13] },
+        { "title": "读懂问候语，辨认并书写 Aa 至 Dd", "pages": [14, 15] },
+        { "title": "用手偶练习问候并区分姓氏和名字", "pages": [16, 17] },
+        { "title": "根据故事情节辨认说话者和问候时段", "pages": [18, 19] }
+      ],
+      "terms": [
+        { "word": "hello", "meaning": "你好", "visual": "👋" },
+        { "word": "name", "meaning": "名字", "visual": "" },
+        { "word": "morning", "meaning": "早上", "visual": "🌅" },
+        { "word": "afternoon", "meaning": "下午", "visual": "" },
+        { "word": "evening", "meaning": "傍晚", "visual": "🌆" },
+        { "word": "boy", "meaning": "男孩", "visual": "👦" },
+        { "word": "girl", "meaning": "女孩", "visual": "👧" },
+        { "word": "class", "meaning": "班级", "visual": "" },
+        { "word": "desk", "meaning": "课桌", "visual": "" },
+        { "word": "goodbye", "meaning": "再见", "visual": "👋" }
+      ],
+      "sentences": [
+        { "text": "My name is Ben Park.", "meaning": "我叫本·帕克。" },
+        { "text": "Good afternoon, Class Three!", "meaning": "三班的同学们，下午好！" },
+        { "text": "Please sit at this desk.", "meaning": "请坐在这张课桌前。" },
+        { "text": "Park is my family name.", "meaning": "帕克是我的姓。" },
+        { "text": "I can see a big D on the card.", "meaning": "我看到卡片上有一个大写字母 D。" }
+      ],
+      "listening": ["Stand up by your desk.", "Wave to the girl at the door.", "Point to the big letter B.", "Put the A card beside the C card."],
+      "dialogue": [
+        {
+          "line": "Good morning! What's your name?", "reply": "I'm Ben Park.", "distractor": "See you tomorrow!",
+          "followUp": "Which part is your family name?", "followReply": "Park is my family name.", "followDistractor": "Ben is my family name."
+        },
+        {
+          "line": "Good afternoon, Mia! Is this your desk?", "reply": "Yes, that's my desk.", "distractor": "I'm seven years old.",
+          "followUp": "Please sit at your desk.", "followReply": "OK. I'll sit here.", "followDistractor": "OK. I'll stand at the door."
+        }
+      ],
+      "story": [
+        { "frames": ["The sun comes up.", "Ben sees his teacher at the gate.", "He waves to Miss Bell."], "question": "本接下来最适合用哪句问候？", "answer": "Good morning!", "distractor": "Good evening!", "evidence": 0 },
+        { "frames": ["Mina makes two hand puppets.", "The blue puppet is called Dot.", "Mina puts Dot on her desk."], "question": "蓝色的手偶叫什么名字？", "answer": "多特", "distractor": "米娜", "evidence": 1 }
+      ]
+    },
+    {
+      "title": "认识文具和礼貌借用",
+      "lessons": [
+        { "title": "辨认常见文具并说出自己带了什么", "pages": [22, 23] },
+        { "title": "听懂借文具的请求，练习答应和道谢", "pages": [24, 25] },
+        { "title": "从图文中找出文具，辨认并书写 Ee 至 Hh", "pages": [26, 27] },
+        { "title": "用文具宾果练习听辨并认识文房四宝", "pages": [28, 29] },
+        { "title": "根据故事中的用途辨认不同文具", "pages": [30, 31] }
+      ],
+      "terms": [
+        { "word": "pencil", "meaning": "铅笔", "visual": "✏️" },
+        { "word": "sharpener", "meaning": "卷笔刀", "visual": "" },
+        { "word": "pencil box", "meaning": "文具盒", "visual": "" },
+        { "word": "schoolbag", "meaning": "书包", "visual": "🎒" },
+        { "word": "eraser", "meaning": "橡皮", "visual": "" },
+        { "word": "crayon", "meaning": "蜡笔", "visual": "🖍️" },
+        { "word": "pen", "meaning": "笔", "visual": "🖊️" },
+        { "word": "ruler", "meaning": "直尺", "visual": "📏" },
+        { "word": "glue", "meaning": "胶水", "visual": "" },
+        { "word": "brush", "meaning": "毛笔", "visual": "🖌️" }
+      ],
+      "sentences": [
+        { "text": "I have two blue crayons in my schoolbag.", "meaning": "我的书包里有两支蓝色蜡笔。" },
+        { "text": "Can I use that green ruler?", "meaning": "我可以用那把绿色的尺子吗？" },
+        { "text": "Thanks for lending me your pen.", "meaning": "谢谢你把笔借给我。" },
+        { "text": "I draw a line with my ruler.", "meaning": "我用尺子画一条线。" },
+        { "text": "I can write the letter H with this brush.", "meaning": "我可以用这支毛笔写字母 H。" }
+      ],
+      "listening": ["Put the crayon in the bag.", "Find the ruler and the eraser.", "Circle the letter E.", "Point to the letters F and G."],
+      "dialogue": [
+        {
+          "line": "Can I use your green ruler for my picture?", "reply": "Yes. It's beside the clock.", "distractor": "My picture is yellow.",
+          "followUp": "Is the ruler in your bag?", "followReply": "No, it's beside the clock.", "followDistractor": "Yes, it's in my bag."
+        },
+        {
+          "line": "I have some crayons. What do you need?", "reply": "A red crayon, please.", "distractor": "My name is Nina.",
+          "followUp": "Here's the red one.", "followReply": "Thank you for the crayon.", "followDistractor": "It's still in your bag."
+        }
+      ],
+      "story": [
+        { "frames": ["Leo's pencil mark is in the wrong box.", "Ava gives Leo an eraser.", "Leo cleans the box and writes again."], "question": "阿娃给利奥什么来擦掉铅笔印？", "answer": "橡皮", "distractor": "蜡笔", "evidence": 1 },
+        { "frames": ["Nina finds a brush on the art table.", "She uses it to write a big E.", "Her friend puts the letter card on the wall."], "question": "妮娜用毛笔写了哪个字母？", "answer": "E", "distractor": "H", "evidence": 1 }
+      ]
+    },
+    {
+      "title": "介绍玩具并和同伴分享",
+      "lessons": [
+        { "title": "辨认玩具并用指示问句询问是什么", "pages": [34, 35] },
+        { "title": "介绍新玩具并邀请朋友一起玩", "pages": [36, 37] },
+        { "title": "从短文中找出人物的玩具，辨认并书写 Ii 至 Ll", "pages": [38, 39] },
+        { "title": "商量如何分享物品并记录分享选择", "pages": [40, 41] },
+        { "title": "根据故事图片和文字判断物品是什么", "pages": [42, 43] }
+      ],
+      "terms": [
+        { "word": "ball", "meaning": "球", "visual": "⚽" },
+        { "word": "doll", "meaning": "玩偶", "visual": "🪆" },
+        { "word": "kite", "meaning": "风筝", "visual": "🪁" },
+        { "word": "jigsaw", "meaning": "拼图", "visual": "🧩" },
+        { "word": "toy", "meaning": "玩具", "visual": "🧸" },
+        { "word": "gift", "meaning": "礼物", "visual": "🎁" },
+        { "word": "share", "meaning": "分享", "visual": "" },
+        { "word": "toy bus", "meaning": "玩具公交车", "visual": "🚌" },
+        { "word": "lend", "meaning": "借给", "visual": "" },
+        { "word": "inside", "meaning": "在里面", "visual": "" }
+      ],
+      "sentences": [
+        { "text": "Is this a toy bus?", "meaning": "这是玩具公交车吗？" },
+        { "text": "Kai has a new paper kite.", "meaning": "凯有一只新的纸风筝。" },
+        { "text": "We can share the puzzle pieces.", "meaning": "我们可以一起用这些拼图块。" },
+        { "text": "Let's roll the ball to Jo.", "meaning": "我们把球滚给乔吧。" },
+        { "text": "The little doll is inside the box.", "meaning": "小玩偶在盒子里面。" }
+      ],
+      "listening": ["Put the doll in the box.", "Roll the ball to your friend.", "Pick up the kite card.", "Touch the letters I and J.", "Put the K card beside the L card."],
+      "dialogue": [
+        {
+          "line": "What is inside the gift bag?", "reply": "A little toy bus.", "distractor": "I'm glad it's Friday.",
+          "followUp": "Is the gift a ball?", "followReply": "No, it's a toy bus.", "followDistractor": "Yes, it's a ball."
+        },
+        {
+          "line": "Can we play with your new jigsaw?", "reply": "Sure. Let's share the pieces.", "distractor": "It's time to brush my teeth.",
+          "followUp": "Which bit can I start with?", "followReply": "Try the blue corner piece.", "followDistractor": "Try calling me Kai."
+        }
+      ],
+      "story": [
+        { "frames": ["Jo opens a bag at the park.", "There is a kite inside the bag.", "Jo and Kai fly the kite together."], "question": "两个人在公园里一起做什么？", "answer": "放风筝", "distractor": "踢足球", "evidence": 2 },
+        { "frames": ["Mina puts a ball in her schoolbag.", "Her friend has no ball at playtime.", "Mina shares her red ball with her friend."], "question": "米娜主动和朋友分享了什么？", "answer": "红球", "distractor": "红色玩具公交车", "evidence": 2 }
+      ]
+    },
+    {
+      "title": "描述并介绍我的朋友",
+      "lessons": [
+        { "title": "在拼脸游戏中辨认五官并描述长短大小", "pages": [50, 51] },
+        { "title": "介绍朋友并用代词描述外貌", "pages": [52, 53] },
+        { "title": "从描述中找出对应人物，辨认并书写 Mm 至 Pp", "pages": [54, 55] },
+        { "title": "向小组介绍同伴并讨论朋友间如何互助", "pages": [56, 57] },
+        { "title": "根据外貌或动作线索辨认故事人物", "pages": [58, 59] }
+      ],
+      "terms": [
+        { "word": "face", "meaning": "脸", "visual": "🙂" },
+        { "word": "hair", "meaning": "头发", "visual": "" },
+        { "word": "eye", "meaning": "眼睛", "visual": "👁️" },
+        { "word": "ear", "meaning": "耳朵", "visual": "👂" },
+        { "word": "nose", "meaning": "鼻子", "visual": "👃" },
+        { "word": "mouth", "meaning": "嘴巴", "visual": "👄" },
+        { "word": "tall", "meaning": "高的", "visual": "" },
+        { "word": "long", "meaning": "长的", "visual": "" },
+        { "word": "short", "meaning": "短的", "visual": "" },
+        { "word": "piece", "meaning": "一片或一块", "visual": "" }
+      ],
+      "sentences": [
+        { "text": "My friend Bo is tall.", "meaning": "我的朋友小伯个子高。" },
+        { "text": "Mina has short hair and big eyes.", "meaning": "米娜留着短发，眼睛很大。" },
+        { "text": "His name is Leo.", "meaning": "他叫利奥。" },
+        { "text": "Can you find the small nose?", "meaning": "你能找到那个小鼻子吗？" },
+        { "text": "My friend helps me find the mouth piece.", "meaning": "我的朋友帮我找到嘴巴的拼图块。" }
+      ],
+      "listening": ["Put two eyes on the paper face.", "Touch your nose and your ears.", "Point to the letters M and O.", "Put the N card beside the P card."],
+      "dialogue": [
+        {
+          "line": "Who is your friend by the door?", "reply": "That's Mina. She has short hair.", "distractor": "The door is next to the window.",
+          "followUp": "Does Mina have long hair?", "followReply": "No, she has short hair.", "followDistractor": "Yes, she has long hair."
+        },
+        {
+          "line": "Let's make a paper face. What do we need next?", "reply": "We need a mouth piece.", "distractor": "We need three cups of tea.",
+          "followUp": "Where does the mouth go?", "followReply": "It goes under the nose.", "followDistractor": "It goes above the eyes."
+        }
+      ],
+      "story": [
+        { "frames": ["Bo and Mina are in the class photo.", "Bo is tall and has short hair.", "Mina holds a paper flower."], "question": "照片里高个子、短头发的人是谁？", "answer": "小伯", "distractor": "米娜", "evidence": 1 },
+        { "frames": ["A paper face has no nose.", "Leo finds a little nose behind the box.", "Mina helps Leo put it on the face."], "question": "利奥在哪里找到了小鼻子？", "answer": "盒子后面", "distractor": "纸脸下面", "evidence": 1 }
+      ]
+    },
+    {
+      "title": "挑选饮品和水果",
+      "lessons": [
+        { "title": "辨认饮品并商量买什么", "pages": [62, 63] },
+        { "title": "询问水果和饮品喜好并作出肯定或否定回答", "pages": [64, 65] },
+        { "title": "从图文中找出人物喜好，辨认并书写 Qq 至 Uu", "pages": [66, 67] },
+        { "title": "询问家人喜好并按顺序说出做水果沙拉的动作", "pages": [68, 69] },
+        { "title": "根据故事线索区分人物选择的水果和甜食", "pages": [70, 71] }
+      ],
+      "terms": [
+        { "word": "milk", "meaning": "牛奶", "visual": "🥛" },
+        { "word": "water", "meaning": "水", "visual": "💧" },
+        { "word": "tea", "meaning": "茶", "visual": "🍵" },
+        { "word": "juice", "meaning": "果汁", "visual": "🧃" },
+        { "word": "apple", "meaning": "苹果", "visual": "🍎" },
+        { "word": "banana", "meaning": "香蕉", "visual": "🍌" },
+        { "word": "grape", "meaning": "葡萄", "visual": "🍇" },
+        { "word": "orange", "meaning": "橙子", "visual": "🍊" },
+        { "word": "bowl", "meaning": "碗", "visual": "🥣" },
+        { "word": "mix", "meaning": "混合、拌匀", "visual": "" }
+      ],
+      "sentences": [
+        { "text": "Let's buy some milk for the picnic.", "meaning": "我们买些牛奶带去野餐吧。" },
+        { "text": "Do you like green grapes?", "meaning": "你喜欢青葡萄吗？" },
+        { "text": "No, I want apple juice.", "meaning": "不，我想要苹果汁。" },
+        { "text": "Dad likes bananas in his fruit salad.", "meaning": "爸爸喜欢水果沙拉里放香蕉。" },
+        { "text": "Put the orange pieces in the bowl and mix them.", "meaning": "把橙子块放进碗里拌匀。" }
+      ],
+      "listening": ["Put the banana pieces in the bowl.", "Pick up the juice and the water.", "Point to the big letter Q.", "Circle the letters R and S.", "Touch the cards for T and U."],
+      "dialogue": [
+        {
+          "line": "What shall we drink at the picnic?", "reply": "Let's buy apple juice.", "distractor": "The grapes are on the table.",
+          "followUp": "Is the drink for the picnic tea?", "followReply": "No, it's apple juice.", "followDistractor": "Yes, it's tea."
+        },
+        {
+          "line": "Do you like oranges in your fruit salad?", "reply": "Yes. But I don't like grapes in it.", "distractor": "My plate is round.",
+          "followUp": "Should I add grapes to your bowl?", "followReply": "No, just add the oranges.", "followDistractor": "Yes, add grapes instead of oranges."
+        }
+      ],
+      "story": [
+        { "frames": ["Mom puts candy on the table.", "Jo asks for an orange instead.", "Jo puts the orange pieces in the bowl."], "question": "乔最后选了什么放进碗里？", "answer": "橙子", "distractor": "糖果", "evidence": 2 },
+        { "frames": ["Mina takes milk to the picnic.", "Bo brings two cups of water.", "They both choose water after running."], "question": "运动后，两个人都选了什么饮品？", "answer": "水", "distractor": "牛奶", "evidence": 2 }
+      ]
+    },
+    {
+      "title": "为一餐挑选食物",
+      "lessons": [
+        { "title": "辨认一餐中的食物并礼貌地招待同伴", "pages": [74, 75] },
+        { "title": "表达饥饿和想吃的食物并提出用餐选项", "pages": [76, 77] },
+        { "title": "从短文中找出食物偏好，辨认并书写 Vv 至 Zz", "pages": [78, 79] },
+        { "title": "模拟询问、点餐和上菜并认识不同餐具", "pages": [80, 81] },
+        { "title": "根据故事发展辨认食物选择及其结果", "pages": [82, 83] }
+      ],
+      "terms": [
+        { "word": "bread", "meaning": "面包", "visual": "🍞" },
+        { "word": "rice", "meaning": "米饭", "visual": "🍚" },
+        { "word": "noodles", "meaning": "面条", "visual": "🍜" },
+        { "word": "soup", "meaning": "汤", "visual": "🥣" },
+        { "word": "egg", "meaning": "鸡蛋", "visual": "🥚" },
+        { "word": "fish", "meaning": "鱼或鱼肉", "visual": "🐟" },
+        { "word": "tomato", "meaning": "西红柿", "visual": "🍅" },
+        { "word": "vegetable", "meaning": "蔬菜", "visual": "🥬" },
+        { "word": "hungry", "meaning": "饿的", "visual": "" },
+        { "word": "chopsticks", "meaning": "筷子", "visual": "🥢" }
+      ],
+      "sentences": [
+        { "text": "I'm hungry. Can I have some soup?", "meaning": "我饿了。我可以喝些汤吗？" },
+        { "text": "Would you like fish with your rice?", "meaning": "你想用鱼肉配米饭吗？" },
+        { "text": "We need two tomatoes for our soup.", "meaning": "我们需要两个西红柿来煮汤。" },
+        { "text": "I eat these noodles with chopsticks.", "meaning": "我用筷子吃这些面条。" },
+        { "text": "I like eggs, but I don't like fish.", "meaning": "我喜欢鸡蛋，但我不喜欢鱼肉。" }
+      ],
+      "listening": ["Put the egg beside the rice.", "Touch the soup, then touch the chopsticks.", "Point to the letter V.", "Pick up the W and X cards.", "Circle the letters Y and Z."],
+      "dialogue": [
+        {
+          "line": "What would you like for dinner?", "reply": "Rice and tomato soup, please.", "distractor": "Dinner is at six o'clock.",
+          "followUp": "Do you want noodles tonight?", "followReply": "No, I'd like rice.", "followDistractor": "Yes, I only want noodles."
+        },
+        {
+          "line": "Would you like an egg with your noodles?", "reply": "Yes, please. Can I have chopsticks too?", "distractor": "Noodles are on the menu.",
+          "followUp": "Here are the noodles and chopsticks.", "followReply": "Thank you. I can eat now.", "followDistractor": "Thanks for the apple and the fork."
+        }
+      ],
+      "story": [
+        { "frames": ["Leo is hungry after playing.", "He asks for rice and an egg.", "His dad brings both to the table."], "question": "利奥点了什么？", "answer": "米饭和鸡蛋", "distractor": "面条和鱼肉", "evidence": 1 },
+        { "frames": ["Kai brings soup to the table.", "Mina wants a bowl of noodles.", "Kai gives her noodles and chopsticks."], "question": "凯拿什么餐具给米娜吃面条？", "answer": "筷子", "distractor": "勺子", "evidence": 2 }
+      ]
+    }
+  ]
+}

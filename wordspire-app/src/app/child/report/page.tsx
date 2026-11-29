@@ -13,17 +13,17 @@ import {
 import { addDemoQuery, useChildQuery } from "@/components/child/useChildQuery";
 import { apiOrDemo } from "@/lib/child/api";
 import { DEMO_REPORT } from "@/lib/child/catalog";
-import type { ReportDTO } from "@/types";
+import type { ReportWithAbilityStats } from "@/lib/report/ability-report";
 
 export default function ReportPage() {
   const { ready, demo } = useChildQuery();
-  const [report, setReport] = useState<ReportDTO | null>(null);
+  const [report, setReport] = useState<ReportWithAbilityStats | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!ready) return;
-    void apiOrDemo<{ report?: ReportDTO } | ReportDTO>("/api/report", DEMO_REPORT, demo)
-      .then((payload) => setReport("report" in payload && payload.report ? payload.report : payload as ReportDTO))
+    void apiOrDemo<{ report?: ReportWithAbilityStats } | ReportWithAbilityStats>("/api/report", DEMO_REPORT, demo)
+      .then((payload) => setReport("report" in payload && payload.report ? payload.report : payload as ReportWithAbilityStats))
       .catch(() => setError("报告还在路上，请再试一次。"));
   }, [demo, ready]);
 
@@ -31,6 +31,8 @@ export default function ReportPage() {
   if (error) return <ChildShell active="home"><ErrorState message={error} /></ChildShell>;
   if (!report || report.status === "empty") return <ChildShell active="home"><PageHeader title="学习报告" backHref={addDemoQuery("/child", demo)} /><EmptyState message="完成一次闯关后，这里就会出现你的学习报告。" /></ChildShell>;
   if (report.status === "generating") return <ChildShell active="home"><PageHeader title="学习报告" backHref={addDemoQuery("/child", demo)} /><LoadingState label="小塔正在生成报告…" /></ChildShell>;
+
+  const abilityRows = report.abilityStats ?? report.abilities.map(({ key, label, value }) => ({ key, label, independentAccuracy: value }));
 
   return (
     <ChildShell active="home">
@@ -48,11 +50,24 @@ export default function ReportPage() {
         </WSCard>
 
         <WSCard className="report-section-card">
-          <h2 className="report-section-title">能力趋势</h2>
-          {report.abilities.map((ability) => (
+          <h2 className="report-section-title">能力表现</h2>
+          {report.abilityStats && report.abilityStats.length > 0 && <p>这里显示你自己答题的正确率。</p>}
+          {abilityRows.length === 0 && <p>完成听力、对话、组句或阅读练习后，这里会显示你的表现。</p>}
+          {abilityRows.map((ability) => (
             <div className="report-ability-item" key={ability.key}>
-              <div className="report-ability-header"><span>{ability.label}</span><span className="report-ability-value">{Math.round(ability.value * 100)}%</span></div>
-              <ProgressBar value={ability.value} />
+              <div className="report-ability-header">
+                <span>{ability.label}</span>
+                <span className="report-ability-value">
+                  {ability.independentAccuracy === null ? "还没有独立作答" : `${Math.round(ability.independentAccuracy * 100)}%`}
+                </span>
+              </div>
+              {ability.independentAccuracy !== null && <ProgressBar value={ability.independentAccuracy} />}
+              {"independentAttemptCount" in ability && (
+                <p>
+                  自己答了 {ability.independentAttemptCount} 次，答对 {ability.independentCorrectCount} 次。
+                  {ability.assistedAttemptCount > 0 && `借助听力文本答了 ${ability.assistedAttemptCount} 次。`}
+                </p>
+              )}
             </div>
           ))}
         </WSCard>

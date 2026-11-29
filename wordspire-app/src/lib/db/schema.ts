@@ -12,6 +12,7 @@ import {
   numeric,
   timestamp,
   json,
+  jsonb,
   varchar,
   index,
   uniqueIndex,
@@ -19,7 +20,9 @@ import {
   bigint,
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
-import type { LearningMode, QuestionDTO } from "@/types";
+import type { LearningMode, LessonReference, QuestionDTO } from "@/types";
+import type { ActivityAnswer } from "@/lib/learning/activity-contract";
+import type { StoredActivity } from "@/lib/learning/activity";
 
 // ── 用户与关系 ───────────────────────────────────────────────────
 
@@ -129,6 +132,7 @@ export const units = pgTable(
     title: varchar("title", { length: 128 }).notNull(),
     order: integer("order").notNull(),
     stageIds: json("stage_ids").notNull().$type<string[]>(),
+    lessonReferences: jsonb("lesson_references").$type<LessonReference[]>(),
   },
   (table) => ({
     courseIdx: index("units_course_idx").on(table.courseId),
@@ -144,10 +148,14 @@ export const stages = pgTable(
     title: varchar("title", { length: 128 }).notNull(),
     order: integer("order").notNull(),
     pointsReward: integer("points_reward").notNull().default(5),
+    passPercent: integer("pass_percent"),
+    questionIds: jsonb("question_ids").$type<string[]>(),
+    reviewQuestionIds: jsonb("review_question_ids").$type<string[]>(),
   },
   (table) => ({
     unitIdx: index("stages_unit_idx").on(table.unitId),
     valuesCheck: check("stages_values_check", sql`${table.order} > 0 and ${table.pointsReward} >= 0`),
+    passCheck: check("stages_pass_percent_check", sql`${table.passPercent} between 1 and 100`),
   })
 );
 
@@ -182,12 +190,21 @@ export const questions = pgTable(
     imageAssetUrl: varchar("image_asset_url", { length: 512 }),
     options: json("options").notNull().$type<string[]>(),
     correctIndex: integer("correct_index").notNull(),
+    activity: jsonb("activity").$type<StoredActivity>(),
   },
   (table) => ({
     stageIdx: index("questions_stage_idx").on(table.stageId),
     targetIdx: index("questions_target_word_idx").on(table.targetWord),
     valuesCheck: check("questions_values_check", sql`${table.difficulty} between 1 and 5 and ${table.correctIndex} >= 0 and ${table.correctIndex} < json_array_length(${table.options})`),
-    typeCheck: check("questions_type_check", sql`${table.type} in ('picture_pick','spell','meaning_match','letter_sound','cvc','blend')`),
+    typeCheck: check("questions_type_check", sql`${table.type} in ('picture_pick','spell','meaning_match','letter_sound','cvc','blend',
+      'listen_dispatch','dialogue_partner','sentence_repair','storybook_clues')`),
+    activityCheck: check("questions_activity_check", sql`(
+      ${table.type} in ('listen_dispatch','dialogue_partner','sentence_repair','storybook_clues')
+      and (${table.activity} #>> '{view,kind}') is not distinct from ${table.type}
+    ) or (
+      ${table.type} not in ('listen_dispatch','dialogue_partner','sentence_repair','storybook_clues')
+      and ${table.activity} is null
+    )`),
   })
 );
 
@@ -200,6 +217,9 @@ export const sessions = pgTable(
     childProfileId: varchar("child_profile_id", { length: 21 }).notNull().references(() => childProfiles.id),
     stageId: varchar("stage_id", { length: 21 }).notNull().references(() => stages.id),
     mode: varchar("mode", { length: 8 }).$type<LearningMode>().notNull().default("learn"),
+    questionIds: jsonb("question_ids").$type<string[]>(),
+    passPercent: integer("pass_percent"),
+    passed: boolean("passed"),
     startedAt: timestamp("started_at").notNull(),
     endedAt: timestamp("ended_at"),
     durationSec: integer("duration_sec").default(0),
@@ -226,6 +246,7 @@ export const attempts = pgTable(
     latencyMs: integer("latency_ms").notNull(),
     answeredAt: timestamp("answered_at").notNull(),
     selectedIndex: integer("selected_index").notNull().default(0),
+    activityAnswer: jsonb("activity_answer").$type<ActivityAnswer>(),
     idempotencyKey: varchar("idempotency_key", { length: 160 }),
     version: integer("version").notNull().default(1),
   },
@@ -486,3 +507,4 @@ export const cronAttempts = pgTable("cron_attempts", {
 }, table => [index("cron_attempts_run_idx").on(table.runId), check("cron_attempts_status_check", sql`${table.status} in ('running','completed','failed')`)]);
 
 export * from "./textbook-schema";
+export * from "./textbook-sections-schema";

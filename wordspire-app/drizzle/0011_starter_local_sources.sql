@@ -1,0 +1,2 @@
+ALTER TABLE "textbook_private"."books" DROP CONSTRAINT "books_grade_check";--> statement-breakpoint
+ALTER TABLE "textbook_private"."books" ADD CONSTRAINT "books_grade_check" CHECK ("textbook_private"."books"."grade" between 0 and 12);
